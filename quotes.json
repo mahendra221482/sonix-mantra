@@ -1,0 +1,1830 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-25",
+  "quotes": {
+    "te": [
+      {
+        "id": 1,
+        "text": "కోట్ 1: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 1"
+      },
+      {
+        "id": 2,
+        "text": "కోట్ 2: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 2"
+      },
+      {
+        "id": 3,
+        "text": "కోట్ 3: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 3"
+      },
+      {
+        "id": 4,
+        "text": "కోట్ 4: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 4"
+      },
+      {
+        "id": 5,
+        "text": "కోట్ 5: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 5"
+      },
+      {
+        "id": 6,
+        "text": "కోట్ 6: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 6"
+      },
+      {
+        "id": 7,
+        "text": "కోట్ 7: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 7"
+      },
+      {
+        "id": 8,
+        "text": "కోట్ 8: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 8"
+      },
+      {
+        "id": 9,
+        "text": "కోట్ 9: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 9"
+      },
+      {
+        "id": 10,
+        "text": "కోట్ 10: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 10"
+      },
+      {
+        "id": 11,
+        "text": "కోట్ 11: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 11"
+      },
+      {
+        "id": 12,
+        "text": "కోట్ 12: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 12"
+      },
+      {
+        "id": 13,
+        "text": "కోట్ 13: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 13"
+      },
+      {
+        "id": 14,
+        "text": "కోట్ 14: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 14"
+      },
+      {
+        "id": 15,
+        "text": "కోట్ 15: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 15"
+      },
+      {
+        "id": 16,
+        "text": "కోట్ 16: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 16"
+      },
+      {
+        "id": 17,
+        "text": "కోట్ 17: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 17"
+      },
+      {
+        "id": 18,
+        "text": "కోట్ 18: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 18"
+      },
+      {
+        "id": 19,
+        "text": "కోట్ 19: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 19"
+      },
+      {
+        "id": 20,
+        "text": "కోట్ 20: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 20"
+      },
+      {
+        "id": 21,
+        "text": "కోట్ 21: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 21"
+      },
+      {
+        "id": 22,
+        "text": "కోట్ 22: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 22"
+      },
+      {
+        "id": 23,
+        "text": "కోట్ 23: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 23"
+      },
+      {
+        "id": 24,
+        "text": "కోట్ 24: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 24"
+      },
+      {
+        "id": 25,
+        "text": "కోట్ 25: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 25"
+      },
+      {
+        "id": 26,
+        "text": "కోట్ 26: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 26"
+      },
+      {
+        "id": 27,
+        "text": "కోట్ 27: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 27"
+      },
+      {
+        "id": 28,
+        "text": "కోట్ 28: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 28"
+      },
+      {
+        "id": 29,
+        "text": "కోట్ 29: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 29"
+      },
+      {
+        "id": 30,
+        "text": "కోట్ 30: నిత్య మంత్ర సాధన మరియు ప్రశాంతమైన మనస్సు జీవితంలో అద్భుతమైన విజయాన్ని, శాంతిని అందిస్తాయి.",
+        "author": "సాధన వాణి 30"
+      }
+    ],
+    "en": [
+      {
+        "id": 1,
+        "text": "Quote 1: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30: Daily mantra chanting and a calm mind bring inner peace, clarity, and lasting success.",
+        "author": "Sadhana Wisdom 30"
+      }
+    ],
+    "hi": [
+      {
+        "id": 1,
+        "text": "कोट 1: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 1"
+      },
+      {
+        "id": 2,
+        "text": "कोट 2: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 2"
+      },
+      {
+        "id": 3,
+        "text": "कोट 3: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 3"
+      },
+      {
+        "id": 4,
+        "text": "कोट 4: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 4"
+      },
+      {
+        "id": 5,
+        "text": "कोट 5: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 5"
+      },
+      {
+        "id": 6,
+        "text": "कोट 6: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 6"
+      },
+      {
+        "id": 7,
+        "text": "कोट 7: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 7"
+      },
+      {
+        "id": 8,
+        "text": "कोट 8: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 8"
+      },
+      {
+        "id": 9,
+        "text": "कोट 9: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 9"
+      },
+      {
+        "id": 10,
+        "text": "कोट 10: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 10"
+      },
+      {
+        "id": 11,
+        "text": "कोट 11: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 11"
+      },
+      {
+        "id": 12,
+        "text": "कोट 12: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 12"
+      },
+      {
+        "id": 13,
+        "text": "कोट 13: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 13"
+      },
+      {
+        "id": 14,
+        "text": "कोट 14: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 14"
+      },
+      {
+        "id": 15,
+        "text": "कोट 15: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 15"
+      },
+      {
+        "id": 16,
+        "text": "कोट 16: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 16"
+      },
+      {
+        "id": 17,
+        "text": "कोट 17: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 17"
+      },
+      {
+        "id": 18,
+        "text": "कोट 18: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 18"
+      },
+      {
+        "id": 19,
+        "text": "कोट 19: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 19"
+      },
+      {
+        "id": 20,
+        "text": "कोट 20: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 20"
+      },
+      {
+        "id": 21,
+        "text": "कोट 21: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 21"
+      },
+      {
+        "id": 22,
+        "text": "कोट 22: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 22"
+      },
+      {
+        "id": 23,
+        "text": "कोट 23: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 23"
+      },
+      {
+        "id": 24,
+        "text": "कोट 24: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 24"
+      },
+      {
+        "id": 25,
+        "text": "कोट 25: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 25"
+      },
+      {
+        "id": 26,
+        "text": "कोट 26: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 26"
+      },
+      {
+        "id": 27,
+        "text": "कोट 27: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 27"
+      },
+      {
+        "id": 28,
+        "text": "कोट 28: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 28"
+      },
+      {
+        "id": 29,
+        "text": "कोट 29: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 29"
+      },
+      {
+        "id": 30,
+        "text": "कोट 30: नित्य मंत्र साधना और शांत मन जीवन में अद्भुत शांति और सफलता लाते हैं।",
+        "author": "साधना वाणी 30"
+      }
+    ],
+    "ta": [
+      {
+        "id": 1,
+        "text": "Quote 1 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (TA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "kn": [
+      {
+        "id": 1,
+        "text": "Quote 1 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (KN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "ml": [
+      {
+        "id": 1,
+        "text": "Quote 1 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (ML): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "mr": [
+      {
+        "id": 1,
+        "text": "Quote 1 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (MR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "gu": [
+      {
+        "id": 1,
+        "text": "Quote 1 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (GU): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "bn": [
+      {
+        "id": 1,
+        "text": "Quote 1 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (BN): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "or": [
+      {
+        "id": 1,
+        "text": "Quote 1 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (OR): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "pa": [
+      {
+        "id": 1,
+        "text": "Quote 1 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (PA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ],
+    "sa": [
+      {
+        "id": 1,
+        "text": "Quote 1 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 1"
+      },
+      {
+        "id": 2,
+        "text": "Quote 2 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 2"
+      },
+      {
+        "id": 3,
+        "text": "Quote 3 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 3"
+      },
+      {
+        "id": 4,
+        "text": "Quote 4 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 4"
+      },
+      {
+        "id": 5,
+        "text": "Quote 5 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 5"
+      },
+      {
+        "id": 6,
+        "text": "Quote 6 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 6"
+      },
+      {
+        "id": 7,
+        "text": "Quote 7 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 7"
+      },
+      {
+        "id": 8,
+        "text": "Quote 8 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 8"
+      },
+      {
+        "id": 9,
+        "text": "Quote 9 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 9"
+      },
+      {
+        "id": 10,
+        "text": "Quote 10 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 10"
+      },
+      {
+        "id": 11,
+        "text": "Quote 11 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 11"
+      },
+      {
+        "id": 12,
+        "text": "Quote 12 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 12"
+      },
+      {
+        "id": 13,
+        "text": "Quote 13 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 13"
+      },
+      {
+        "id": 14,
+        "text": "Quote 14 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 14"
+      },
+      {
+        "id": 15,
+        "text": "Quote 15 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 15"
+      },
+      {
+        "id": 16,
+        "text": "Quote 16 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 16"
+      },
+      {
+        "id": 17,
+        "text": "Quote 17 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 17"
+      },
+      {
+        "id": 18,
+        "text": "Quote 18 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 18"
+      },
+      {
+        "id": 19,
+        "text": "Quote 19 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 19"
+      },
+      {
+        "id": 20,
+        "text": "Quote 20 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 20"
+      },
+      {
+        "id": 21,
+        "text": "Quote 21 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 21"
+      },
+      {
+        "id": 22,
+        "text": "Quote 22 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 22"
+      },
+      {
+        "id": 23,
+        "text": "Quote 23 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 23"
+      },
+      {
+        "id": 24,
+        "text": "Quote 24 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 24"
+      },
+      {
+        "id": 25,
+        "text": "Quote 25 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 25"
+      },
+      {
+        "id": 26,
+        "text": "Quote 26 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 26"
+      },
+      {
+        "id": 27,
+        "text": "Quote 27 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 27"
+      },
+      {
+        "id": 28,
+        "text": "Quote 28 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 28"
+      },
+      {
+        "id": 29,
+        "text": "Quote 29 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 29"
+      },
+      {
+        "id": 30,
+        "text": "Quote 30 (SA): Daily mantra chanting brings inner peace and focus.",
+        "author": "SONIX MANTRA 30"
+      }
+    ]
+  }
+}
