@@ -1,0 +1,3000 @@
+<!--
+=============================================================================
+  SONIX MANTRA AI - ప్రధాన యాప్ ఫైల్ (index.html)
+  వెర్షన్: v11 (సింగిల్ రిక్వెస్ట్ ఫిక్స్ + తెలుగు వివరణలతో)
+=============================================================================
+  ఈ ఫైల్ ఎందుకు "index.html" అని మార్చబడింది?
+  - GitHub Pages లో ఫైల్ పేరు index.html గా ఉంటే, మీ లైవ్ లింక్ చిన్నగా
+    https://mahendra221482.github.io/sonix-mantra/ అని నేరుగా ఓపెన్ అవుతుంది.
+
+  ఈ HTML ఫైల్‌లో ప్రధాన భాగాలు (ఏది ఎందుకు పనిచేస్తుందో):
+  1. <style> ... </style>   : యాప్ రంగులు, థీమ్‌లు (Dark/AMOLED/Light), బటన్ల డిజైన్.
+  2. #splash-screen         : యాప్ ఓపెన్ అవ్వగానే కనిపించే 'ఓం' యానిమేటెడ్ లోగో పేజీ.
+  3. #loginModalBackdrop    : ఇంగ్లీష్ లాగిన్ పేజీ (పేరు & 10 అంకెల మొబైల్ నంబర్).
+  4. 5 ట్యాబ్‌లు (Views)     : Today, లైబ్రరీ, సెటప్, ప్లేయర్, సెట్టింగ్స్ పేజీలు.
+  5. <script> ... </script> : యాప్ లాజిక్ అంతా ఇక్కడే ఉంటుంది (Google Sheet లాగిన్,
+                              GitHub నుండి mantras.json & quotes.json లోడ్ చేయడం,
+                              4-ఆడియో ప్లేయర్, Daily Streak, తంబురా, అలారం).
+=============================================================================
+-->
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONIX MANTRA AI - Free Test Edition (Dynamic Library)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #101829;
+      --card-2: #152036;
+      --nav-bg: rgba(10, 15, 28, 0.97);
+      --primary: #22d3ee;
+      --secondary: #a855f7;
+      --pink: #f472b6;
+      --green: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(168, 85, 247, 0.35);
+    }
+
+    body.theme-amoled {
+      --bg: #000000;
+      --card: #090d16;
+      --card-2: #111827;
+      --nav-bg: #000000;
+      --primary: #22d3ee;
+      --secondary: #a855f7;
+      --border: rgba(34, 211, 238, 0.25);
+    }
+
+    body.theme-light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --nav-bg: #ffffff;
+      --primary: #d97706;
+      --secondary: #7c3aed;
+      --pink: #db2777;
+      --green: #16a34a;
+      --warn: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 88px;
+      transition: background 0.25s, color 0.25s;
+    }
+    .app-container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--primary); }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-ghost {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 11px; font-weight: 600; cursor: pointer; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .card-primary { border-color: var(--primary); }
+
+    .section-title {
+      font-size: 14px; font-weight: 700; color: var(--primary);
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .heading-input, .text-input {
+      width: 100%; background: var(--card-2); color: var(--text);
+      border: 1px solid var(--primary); border-radius: 10px; padding: 9px 12px;
+      font-size: 14px; font-weight: 600;
+    }
+    textarea {
+      width: 100%; min-height: 70px; background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-size: 13px; resize: vertical;
+    }
+    .note-box {
+      background: rgba(168,85,247,0.12); border-left: 3px solid var(--secondary);
+      padding: 10px 12px; border-radius: 8px; font-size: 13px; color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .slot-item {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    }
+    .slot-item.recording { border: 2px solid var(--danger); }
+    .slot-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .slot-label { font-weight: 700; font-size: 13px; }
+    .slot-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .slot-controls { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .file-name { font-size: 12px; color: var(--primary); margin-top: 6px; word-break: break-all; }
+    .file-warn { font-size: 11px; color: var(--warn); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-size: 13px; font-weight: 600;
+    }
+
+    .time-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(168,85,247,0.14));
+      border: 1px solid var(--primary); border-radius: 14px; padding: 12px;
+      margin-top: 10px;
+    }
+    .time-box { text-align: center; }
+    .time-box:first-child { border-right: 1px solid var(--border); padding-right: 8px; }
+    .time-title { font-size: 11px; color: var(--muted); }
+    .time-val { font-size: 16px; font-weight: 800; color: var(--primary); margin-top: 3px; }
+    .time-val.bal { color: var(--pink); }
+
+    .page-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .page-card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 3px 8px;
+      border-radius: 999px; background: rgba(34,211,238,0.15); color: var(--primary);
+      margin-top: 6px; margin-right: 5px; font-weight: 600;
+    }
+
+    .player-status {
+      text-align: center; padding: 16px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--secondary); margin-bottom: 12px;
+    }
+    .rep-big { font-size: 34px; font-weight: 900; color: var(--primary); margin: 6px 0; }
+    .phase-text { font-size: 13px; color: var(--pink); font-weight: 700; }
+
+    .japamala-pad {
+      background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(34,211,238,0.22));
+      border: 1px solid var(--secondary); border-radius: 12px;
+      padding: 12px; text-align: center; cursor: pointer; margin-top: 12px;
+      user-select: none;
+    }
+    .japamala-pad:active { transform: scale(0.98); }
+
+    .chip-scroll {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .chip {
+      white-space: nowrap; padding: 7px 12px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .lang-btn {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 4px; text-align: center; cursor: pointer; color: var(--text);
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--nav-bg); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 7px 2px; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 10px; font-weight: 700; cursor: pointer; padding: 6px 6px;
+      border-radius: 10px; flex: 1;
+    }
+    .nav-btn.active { color: var(--primary); background: rgba(34,211,238,0.14); }
+    .hidden { display: none !important; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .today-header {
+      background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(168,85,247,0.2));
+      border: 1px solid var(--primary); border-radius: 14px;
+      padding: 13px; margin-bottom: 12px;
+    }
+    .today-date { font-size: 12px; color: var(--primary); font-weight: 700; }
+    .today-sub { font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .quote-text { font-size: 14px; font-style: italic; line-height: 1.5; margin: 6px 0; }
+    .quote-author { font-size: 12px; color: var(--pink); font-weight: 700; text-align: right; }
+
+    /* ==========================================
+       SPLASH SCREEN (ANIMATED LOGO PAGE)
+       ========================================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #131c31 0%, #070b14 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: splashScaleIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashScaleIn {
+      0% { transform: scale(0.45); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .splash-logo-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .splash-pulse-bg {
+      position: absolute;
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.12);
+      animation: splashPulse 1.6s ease-in-out infinite alternate;
+    }
+    .splash-ring-outer {
+      position: absolute;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: conic-gradient(#22d3ee, #a855f7, #f472b6, #22d3ee);
+      padding: 4px;
+      animation: splashSpin 7s linear infinite;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #fff calc(100% - 4px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #fff calc(100% - 4px));
+    }
+    .splash-ring-inner {
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(245, 158, 11, 0.8);
+      animation: splashSpinRev 5s linear infinite;
+    }
+    .splash-core {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #0a0f1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.25);
+    }
+    .splash-om {
+      font-size: 56px;
+      font-weight: 800;
+      color: #22d3ee;
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.65);
+      animation: splashPulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes splashSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes splashSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes splashPulse {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+    .splash-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f8fafc;
+    }
+    .splash-title span {
+      color: #22d3ee;
+    }
+    .splash-tagline {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    .card-new-pack {
+      border: 1.5px solid #f472b6 !important;
+      background: linear-gradient(135deg, rgba(244,114,182,0.12), rgba(245,158,11,0.08)), var(--card) !important;
+      box-shadow: 0 0 18px rgba(244,114,182,0.22);
+    }
+    .badge-new {
+      display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 0.5px;
+      padding: 2px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #f472b6, #f59e0b);
+      color: #fff; margin-left: 6px; vertical-align: middle;
+      box-shadow: 0 2px 8px rgba(244,114,182,0.4);
+    }
+    .added-date-label {
+      font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .added-date-label.is-new { color: #f472b6; }
+
+    /* ==========================================
+       LOGIN / PROFILE MODAL & STREAK CARD
+       ========================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9998;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); border: 1.5px solid var(--primary);
+      border-radius: 18px; padding: 20px; max-width: 420px; width: 100%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+      text-align: center;
+    }
+    .streak-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .streak-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .streak-val { font-size: 20px; font-weight: 900; color: var(--primary); }
+    .streak-val.fire { color: #f59e0b; }
+    .streak-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* Download Progress Bar */
+    .dl-progress-wrap {
+      margin-top: 8px; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px;
+    }
+    .dl-progress-bar-bg {
+      height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-top: 6px;
+    }
+    .dl-progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--green));
+      border-radius: 999px; transition: width 0.25s ease;
+    }
+    .dl-progress-text { font-size: 11px; color: var(--primary); font-weight: 700; text-align: center; }
+
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+      color: var(--text); cursor: pointer;
+    }
+    body.not-logged-in .app-container,
+    body.not-logged-in .bottom-nav {
+      display: none !important;
+    }
+    #loginModalBackdrop {
+      z-index: 9998;
+      background: radial-gradient(circle at center, #131c31 0%, #070b14 85%) !important;
+    }
+  </style>
+</head>
+<body class="not-logged-in">
+  <!-- ANIMATED LOGO SPLASH SCREEN -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <div class="splash-pulse-bg"></div>
+        <div class="splash-ring-outer"></div>
+        <div class="splash-ring-inner"></div>
+        <div class="splash-core">
+          <div class="splash-om">ॐ</div>
+        </div>
+      </div>
+      <div class="splash-title">SONIX <span>MANTRA AI</span></div>
+      <div class="splash-tagline">Sacred Sound • Daily Discipline • Inner Peace</div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="brand">SONIX <span>MANTRA AI</span></div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="user-chip" id="userProfileChip" onclick="openLoginModal(true)">👤 Login</button>
+        <button type="button" class="btn" id="btnNewPage" onclick="switchTab('library')">+ లైబ్రరీ</button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 1: TODAY PREVIEW, DAILY QUOTE & SAVED PAGES
+         ========================================== -->
+    <div id="view-home">
+      <div class="today-header">
+        <div class="today-date" id="todayDateLabel">TODAY PREVIEW</div>
+        <div class="today-sub" id="todayGreetingLabel">ఈరోజు జపం & కస్టమ్ ఆడియో పేజీల ప్రివ్యూ</div>
+        <div id="homeAlarmBanner" class="hidden" style="font-size:12px; color:var(--green); font-weight:700; margin-top:6px;"></div>
+      </div>
+
+      <!-- DAILY STREAK & LIFETIME CHANTS CARD -->
+      <div class="card">
+        <div class="section-title">
+          <span>🔥 మీ సాధన ప్రోగ్రెస్ (Daily Streak)</span>
+          <span style="font-size:11px; color:var(--muted);" id="lastChantDateLbl"></span>
+        </div>
+        <div class="streak-grid">
+          <div class="streak-box">
+            <div class="streak-val fire" id="streakDaysVal">0 Days</div>
+            <div class="streak-lbl">వరుస రోజులు (Streak)</div>
+          </div>
+          <div class="streak-box">
+            <div class="streak-val" id="lifetimeChantsVal">0</div>
+            <div class="streak-lbl">మొత్తం మంత్రాలు (Lifetime)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY QUOTE CARD (రోజుకో మంచి మాట) -->
+      <div class="card">
+        <div class="section-title">
+          <span id="dailyQuoteTitle">✨ ఈరోజు మంచి మాట (Daily Quote)</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-ghost" onclick="nextDailyQuote()" id="btnNextQuote">మరొకటి ↻</button>
+            <button type="button" class="btn-ghost" onclick="shareDailyQuote()" id="btnShareQuote">షేర్</button>
+          </div>
+        </div>
+        <div class="quote-text" id="dailyQuoteText"></div>
+        <div class="quote-author" id="dailyQuoteAuthor"></div>
+      </div>
+
+      <!-- EXACT RESUME BANNER -->
+      <div id="resumeBanner" class="card card-primary hidden">
+        <div class="section-title"><span id="resumeTitle">⏸ ఆగిన చోటు నుంచే రెస్యూమ్ (Exact Resume)</span></div>
+        <div id="resumeInfo" style="font-size:13px; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="resumeSavedSession()" id="btnResumeSaved">▶ ఎక్కడ ఆగిందో అక్కడి నుంచే కొనసాగించు</button>
+      </div>
+
+      <!-- SAVED PAGES LIST -->
+      <div class="card">
+        <div class="section-title">
+          <span id="savedPagesTitle">సేవ్ చేసిన మంత్ర / మ్యూజిక్ పేజీలు</span>
+          <button type="button" class="btn-ghost" id="btnFromLibrary" onclick="switchTab('library')">+ లైబ్రరీ నుండి</button>
+        </div>
+        <div id="savedPagesList"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: WEB MANTRA LIBRARY (4-AUDIO PACKS)
+         ========================================== -->
+    <div id="view-library" class="hidden">
+      <div class="card card-primary">
+        <div class="section-title"><span id="libTitle">🌐 వెబ్ మంత్ర లైబ్రరీ (4-Audio Packs)</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="libSub">
+          మీ అవసరానికి తగిన 4-ఆడియో మంత్ర సెట్స్ డౌన్లోడ్ చేసుకొని యాప్‌లో యాడ్ చేసుకోండి
+        </div>
+        <div id="autoSyncStatus" style="font-size:12px; color:var(--green); font-weight:700; margin-top:4px;">🔄 లైబ్రరీ ఆటోమేటిక్‌గా అప్‌డేట్ అవుతోంది...</div>
+      </div>
+
+      <div class="chip-scroll" id="categoryChips"></div>
+      <div id="webPacksList"></div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: SETUP / EDIT PAGE + VOICE RECORDER
+         ========================================== -->
+    <div id="view-setup" class="hidden">
+      <div class="card card-primary">
+        <div class="section-title">
+          <span id="setupHeadingTitle">పేజీ హెడ్డింగ్ & నోట్ (మంత్ర ఉపయోగాలు)</span>
+          <button type="button" class="btn-ghost" onclick="toggleNoteEditor()">📝 Note</button>
+        </div>
+        <input id="pageHeadingInput" class="heading-input" type="text" placeholder="పేజీ హెడ్డింగ్ పేరు రాయండి" oninput="onConfigChange()" style="margin-bottom:8px;" />
+        <div id="noteEditorBox" class="hidden" style="margin-bottom:8px;">
+          <textarea id="pageNoteInput" placeholder="ఈ మంత్రం వల్ల కలిగే ఉపయోగాలు / నోట్ ఇక్కడ రాయండి..." oninput="onConfigChange()"></textarea>
+        </div>
+        <div class="note-box" id="pageNoteDisplay">మంత్రం ఉపయోగాలు / నోట్ ఇక్కడ కనిపిస్తాయి...</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span id="setupSlotsTitle">1, 2, 3 ఆడియో ఫైల్స్ (Start / Middle / Last)</span></div>
+
+        <!-- SLOT 1: START -->
+        <div class="slot-item" id="slot-box-start">
+          <div class="slot-header">
+            <div>
+              <div class="slot-label">1. Starting Audio</div>
+              <div class="slot-sub" id="slotSubStart">సెషన్ ప్రారంభంలో ప్లే అవుతుంది</div>
+            </div>
+          </div>
+          <div class="slot-controls" style="font-size:11px; color:var(--green); font-weight:700;">🔒 ఈ ఆడియో ఫైల్ లైబ్రరీ ప్యాక్‌లో లాక్ చేయబడింది (మార్చడానికి కుదరదు)</div>
+          <div class="file-name" id="name-start">ఫైల్ ఎంచుకోలేదు (డెమో సౌండ్ సిద్ధం)</div>
+        </div>
+
+        <!-- SLOT 2: MIDDLE -->
+        <div class="slot-item" id="slot-box-middle">
+          <div class="slot-header">
+            <div>
+              <div class="slot-label">2. Middle Audio</div>
+              <div class="slot-sub" id="slotSubMiddle">మొత్తం రిపీటేషన్లలో కరెక్ట్‌గా సగం (50%) వద్ద ప్లే అవుతుంది</div>
+            </div>
+          </div>
+          <div class="slot-controls" style="font-size:11px; color:var(--green); font-weight:700;">🔒 ఈ ఆడియో ఫైల్ లైబ్రరీ ప్యాక్‌లో లాక్ చేయబడింది (మార్చడానికి కుదరదు)</div>
+          <div class="file-name" id="name-middle">ఫైల్ ఎంచుకోలేదు (డెమో బెల్ సౌండ్ సిద్ధం)</div>
+        </div>
+
+        <!-- SLOT 3: LAST -->
+        <div class="slot-item" id="slot-box-last">
+          <div class="slot-header">
+            <div>
+              <div class="slot-label">3. Last Audio</div>
+              <div class="slot-sub" id="slotSubLast">సెషన్ చివర్లో ప్లే అవుతుంది</div>
+            </div>
+          </div>
+          <div class="slot-controls" style="font-size:11px; color:var(--green); font-weight:700;">🔒 ఈ ఆడియో ఫైల్ లైబ్రరీ ప్యాక్‌లో లాక్ చేయబడింది (మార్చడానికి కుదరదు)</div>
+          <div class="file-name" id="name-last">ఫైల్ ఎంచుకోలేదు (డెమో సౌండ్ సిద్ధం)</div>
+        </div>
+      </div>
+
+      <!-- SLOT 4: MAIN MANTRA & COUNTERS -->
+      <div class="card">
+        <div class="section-title"><span id="setupMainTitle">4. Select Mantra Audio (ప్రధాన మంత్రం)</span></div>
+        <div class="slot-item" id="slot-box-mantra" style="border-color: var(--secondary);">
+          <div class="slot-header">
+            <div>
+              <div class="slot-label" id="slotLblMantra">ప్రధాన మంత్రం ఆడియో</div>
+              <div class="slot-sub" id="slotSubMantra">రిపీటేషన్లలో లూప్ అయ్యే ఆడియో (లేదా 🎙️ Rec నొక్కి మీ గొంతు రికార్డ్ చేయండి)</div>
+            </div>
+          </div>
+          <div class="slot-controls" style="font-size:11px; color:var(--green); font-weight:700;">🔒 ఈ ఆడియో ఫైల్ లైబ్రరీ ప్యాక్‌లో లాక్ చేయబడింది (మార్చడానికి కుదరదు)</div>
+          <div class="file-name" id="name-mantra">ఫైల్ ఎంచుకోలేదు (డెమో 432Hz ఓం టోన్ సిద్ధం)</div>
+        </div>
+
+        <!-- AUTO-COUNT CALCULATOR (TIME-BASED MODE) -->
+        <div class="slot-item" style="border-color: var(--primary); margin-bottom: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--primary);" id="setupAutoTitle">⏱️ ఆటో-కౌంట్ కాలిక్యులేటర్ (Time Mode)</div>
+              <div style="font-size:10px; color:var(--muted);" id="setupAutoSub">OFF: రిపీటేషన్లు | ON: సెలెక్ట్ చేసిన నిమిషాలు ప్లే అవుతుంది</div>
+            </div>
+            <input type="checkbox" id="setupAutoCountChk" onchange="toggleAutoCountMode(this.checked)" style="width:20px; height:20px; accent-color:var(--primary);" />
+          </div>
+          <div id="setupAutoCountControls" class="hidden" style="margin-top:10px;">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:6px;" id="setupSelectMinLbl">సమయం ఎంచుకోండి (Minutes):</div>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <button type="button" class="btn-ghost" style="flex:1;" id="setup-min-15" onclick="selectTargetMinutes(15)">15m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="setup-min-30" onclick="selectTargetMinutes(30)">30m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="setup-min-45" onclick="selectTargetMinutes(45)">45m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="setup-min-60" onclick="selectTargetMinutes(60)">60m</button>
+            </div>
+            <div id="autoCountSummary" style="font-size:11px; color:var(--green); font-weight:700;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label id="lblRepsCount">మంత్రం రిపీటేషన్లు (Count)</label>
+            <input id="repsInput" type="number" min="1" value="108" oninput="onConfigChange()" />
+          </div>
+          <div class="field">
+            <label id="lblBreakEvery">ఎన్ని రిపీటేషన్ల తర్వాత బ్రేక్?</label>
+            <input id="breakEveryInput" type="number" min="0" value="27" oninput="onConfigChange()" />
+          </div>
+          <div class="field">
+            <label id="lblBreakSec">బ్రేక్ సమయం (సెకన్లలో)</label>
+            <input id="breakSecInput" type="number" min="0" value="120" oninput="onConfigChange()" />
+          </div>
+          <div class="field">
+            <label id="lblSilenceGap">మంత్రాల మధ్య గ్యాప్ (Silence Sec)</label>
+            <input id="silenceGapInput" type="number" min="0" value="0" oninput="onConfigChange()" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label id="lblFallbackSec">ఒక్కో మంత్రం అంచనా సెకన్లు (ఫైల్ లేకపోతే)</label>
+          <input id="fallbackSecInput" type="number" min="1" value="15" oninput="onConfigChange()" />
+        </div>
+
+        <div class="time-strip">
+          <div class="time-box">
+            <div class="time-title" id="setupTotalLabel">మొత్తం సమయం (Total Time)</div>
+            <div class="time-val" id="calcTotalTime">00h 00m 00s</div>
+          </div>
+          <div class="time-box">
+            <div class="time-title" id="setupBalLabel">బ్యాలెన్స్ టైం (Balance Time)</div>
+            <div class="time-val bal" id="calcBalanceTime">00h 00m 00s</div>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn" style="flex:1" onclick="saveCurrentPage()" id="btnSavePage">💾 పేజీ సేవ్ చెయ్</button>
+          <button type="button" class="btn btn-green" style="flex:1" onclick="saveAndStartSession()" id="btnSaveStart">▶ సేవ్ చేసి ప్రారంభించు</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 4: ACTIVE PLAYER + JAPAMALA + TANPURA + SLEEP TIMER
+         ========================================== -->
+    <div id="view-player" class="hidden">
+      <div class="card card-primary">
+        <div class="section-title"><span id="playerPageTitle">మంత్ర జపం ప్లేయర్</span><span id="playerStatusBadge">READY</span></div>
+        <div class="note-box" id="playerNoteBox" style="margin-bottom:12px;"></div>
+
+        <div class="player-status">
+          <div class="phase-text" id="playerPhaseText">సిద్ధంగా ఉంది</div>
+          <div class="rep-big" id="playerRepCounter">0 / 108</div>
+          <div style="display:flex; justify-content:center; align-items:center; gap:6px; margin:6px 0 8px 0;">
+            <span style="font-size:11px; color:var(--muted);" id="playerTargetLbl">లక్ష్యం (Reps):</span>
+            <input type="number" id="playerRepsEditInput" min="1" value="108" style="width:74px; text-align:center; background:var(--card); color:var(--primary); border:1px solid var(--primary); border-radius:8px; padding:4px 6px; font-weight:800; font-size:13px;" onchange="updateRepsFromPlayer(this.value)" />
+            <button type="button" class="btn-ghost" id="btnPlayerUpdateReps" style="padding:4px 9px; font-size:11px;" onclick="updateRepsFromPlayer(document.getElementById('playerRepsEditInput').value)">✓ మార్చు</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted);" id="playerTrackName">Track: -</div>
+          <div class="file-warn" id="playerWarningMsg"></div>
+        </div>
+
+        <div class="time-strip">
+          <div class="time-box">
+            <div class="time-title" id="playerTotalLbl">మొత్తం సమయం<br>(Total Time)</div>
+            <div class="time-val" id="playerTotalTime">00h 00m 00s</div>
+          </div>
+          <div class="time-box">
+            <div class="time-title" id="playerBalLbl">బ్యాలెన్స్ టైం<br>(Balance Time)</div>
+            <div class="time-val bal" id="playerBalanceTime">00h 00m 00s</div>
+          </div>
+        </div>
+
+        <!-- DIGITAL JAPAMALA PAD -->
+        <div class="japamala-pad" onclick="manualJapamalaTap()">
+          <div style="font-weight:800; font-size:13px;" id="japamalaTitle">📿 డిజిటల్ జపమాల (Tap Here / Spacebar)</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="japamalaSub">ఆడియో లేకుండా మౌన జపం చేసేటప్పుడు ఇక్కడ నొక్కండి (వైబ్రేషన్‌తో కౌంట్ అవుతుంది)</div>
+        </div>
+
+        <!-- BACKGROUND TANPURA / 432Hz OM DRONE -->
+        <div class="slot-item" style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:700;" id="tanpuraTitle">🎶 బ్యాక్‌గ్రౌండ్ తంబురా / 432Hz ఓం శ్రుతి</span>
+            <input type="checkbox" id="tanpuraChk" onchange="toggleTanpuraDrone()" style="width:18px; height:18px; accent-color:var(--primary);" />
+          </div>
+          <div id="tanpuraVolRow" class="hidden" style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+            <span style="font-size:11px; color:var(--muted);" id="tanpuraVolText">వాల్యూమ్:</span>
+            <input type="range" id="tanpuraVolSlider" min="0.05" max="0.8" step="0.05" value="0.25" oninput="updateTanpuraVolume(this.value)" style="flex:1;" />
+            <span id="tanpuraVolLabel" style="font-size:11px; color:var(--primary); font-weight:700;">25%</span>
+          </div>
+        </div>
+
+        <!-- TIME-BASED AUTO-COUNT MODE IN PLAYER -->
+        <div class="slot-item" style="border-color: var(--primary);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size:12px; font-weight:700;" id="playerAutoTitle">⏱️ ఆటో-కౌంట్ టైం మోడ్ (15m/30m/45m/60m)</span>
+              <div style="font-size:10px; color:var(--muted);" id="playerAutoSub">ఆఫ్: నార్మల్ రిపీటేషన్లు | ఆన్: సెలెక్ట్ చేసిన టైం ప్లే అవుతుంది</div>
+            </div>
+            <input type="checkbox" id="playerAutoCountChk" onchange="toggleAutoCountMode(this.checked)" style="width:18px; height:18px; accent-color:var(--primary);" />
+          </div>
+          <div id="playerAutoCountControls" class="hidden" style="margin-top:8px;">
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-ghost" style="flex:1;" id="player-min-15" onclick="selectTargetMinutes(15)">15m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="player-min-30" onclick="selectTargetMinutes(30)">30m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="player-min-45" onclick="selectTargetMinutes(45)">45m</button>
+              <button type="button" class="btn-ghost" style="flex:1;" id="player-min-60" onclick="selectTargetMinutes(60)">60m</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLEEP TIMER -->
+        <div class="slot-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:700;" id="sleepTimerTitle">😴 స్లీప్ టైమర్ (Auto Pause):</span>
+            <span id="sleepRemainingLabel" style="font-size:11px; color:var(--pink); font-weight:700;"></span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-ghost" style="flex:1;" id="sleep-0" onclick="setSleepTimer(0)">Off</button>
+            <button type="button" class="btn-ghost" style="flex:1;" id="sleep-15" onclick="setSleepTimer(15)">15m</button>
+            <button type="button" class="btn-ghost" style="flex:1;" id="sleep-30" onclick="setSleepTimer(30)">30m</button>
+            <button type="button" class="btn-ghost" style="flex:1;" id="sleep-45" onclick="setSleepTimer(45)">45m</button>
+            <button type="button" class="btn-ghost" style="flex:1;" id="sleep-60" onclick="setSleepTimer(60)">60m</button>
+          </div>
+        </div>
+
+        <div class="row-actions" style="flex-direction:column; margin-top:14px;">
+          <button type="button" class="btn btn-green" style="width:100%; padding:12px;" onclick="startOrResumePlayback()">▶ --------- Start / Resume ---------</button>
+          <button type="button" class="btn btn-warn" style="width:100%; padding:12px;" onclick="pausePlayback()">⏸ ------ Pause (Exact Save) ------</button>
+          <button type="button" class="btn-ghost" style="width:100%;" onclick="resetCurrentSession()">↺ Reset Session</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 5: COMPREHENSIVE SETTINGS (ALARM, THEME, LANGUAGES, BACKUP)
+         ========================================== -->
+    <div id="view-settings" class="hidden">
+      <!-- MANTRA ALARM & REMINDER -->
+      <div class="card card-primary">
+        <div class="section-title"><span id="alarmSectionTitle">⏰ మంత్ర అలారం & సాధన రిమైండర్</span></div>
+        <div class="field" style="margin-bottom:10px;">
+          <label id="alarmTimeLabel">ఉదయపు మంత్ర అలారం సమయం (Auto Chanting)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="time" id="alarmTimeInput" value="05:30" onchange="saveAlarmConfig()" style="flex:1;" />
+            <label style="display:flex; align-items:center; gap:5px; font-size:12px; color:var(--text); margin:0;">
+              <input type="checkbox" id="alarmEnabledChk" onchange="saveAlarmConfig()" /> <span id="alarmOnLabel">ఆన్ (ON)</span>
+            </label>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label id="alarmPageLabel">అలారంగా ప్లే అవ్వాల్సిన మంత్ర పేజీ:</label>
+          <select id="alarmPageSelect" onchange="saveAlarmConfig()"></select>
+        </div>
+        <div class="field">
+          <label id="reminderTimeLabel">🕉️ రోజువారీ సాధన రిమైండర్ సమయం</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="time" id="reminderTimeInput" value="18:30" onchange="saveAlarmConfig()" style="flex:1;" />
+            <label style="display:flex; align-items:center; gap:5px; font-size:12px; color:var(--text); margin:0;">
+              <input type="checkbox" id="reminderEnabledChk" onchange="saveAlarmConfig()" /> <span id="reminderOnLabel">ఆన్ (ON)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEME MODE -->
+      <div class="card">
+        <div class="section-title"><span id="themeTitle">యాప్ థీమ్ (Theme Mode)</span></div>
+        <div class="grid-3">
+          <button type="button" class="btn-ghost" id="theme-btn-DARK" onclick="setThemeMode('DARK')">Neon Dark</button>
+          <button type="button" class="btn-ghost" id="theme-btn-AMOLED" onclick="setThemeMode('AMOLED')">AMOLED Black</button>
+          <button type="button" class="btn-ghost" id="theme-btn-LIGHT" onclick="setThemeMode('LIGHT')">Light Mode</button>
+        </div>
+      </div>
+
+      <!-- 12 INDIAN LANGUAGES -->
+      <div class="card">
+        <div class="section-title"><span id="langTitle">యాప్ భాష (12 Indian Languages)</span></div>
+        <div class="grid-3" id="languageGrid"></div>
+      </div>
+
+      <!-- AUDIO, DISPLAY & BACKUP -->
+      <div class="card">
+        <div class="section-title"><span id="settingsTitle">ఆడియో & బ్యాకప్ సెట్టింగ్స్</span></div>
+        <div class="field" style="margin-bottom:12px;">
+          <label id="speedLabel">ప్లేబ్యాక్ వేగం (Playback Speed / Tempo)</label>
+          <select id="speedSelect" onchange="saveSettings()">
+            <option value="0.8">0.8x (Slow)</option>
+            <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x (Normal)</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.25">1.25x (Fast)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label style="display:flex; align-items:center; gap:8px; color:var(--text); font-size:13px;">
+            <input type="checkbox" id="exactSaveChk" checked onchange="saveSettings()" style="width:auto;" />
+            <span id="exactSaveLabel">మధ్యలో పాజ్ చేసినప్పుడు ఎగ్జాక్ట్ సెకను & రిపీటేషన్ సేవ్ చెయ్</span>
+          </label>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label style="display:flex; align-items:center; gap:8px; color:var(--text); font-size:13px;">
+            <input type="checkbox" id="keepScreenChk" checked onchange="saveSettings()" style="width:auto;" />
+            <span id="keepScreenLabel">జపం జరిగేటప్పుడు స్క్రీన్ ఆఫ్ అవ్వకుండా ఉంచు (Wake Lock)</span>
+          </label>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label style="display:flex; align-items:center; gap:8px; color:var(--text); font-size:13px;">
+            <input type="checkbox" id="backgroundPlayChk" checked onchange="saveSettings()" style="width:auto;" />
+            <span id="backgroundPlayLabel">ఫోన్ స్టాండ్ బై / స్క్రీన్ ఆఫ్‌లో ఉన్నా ప్లే అవ్వాలి (Background Play)</span>
+          </label>
+        </div>
+        <div class="row-actions" style="flex-direction:column;">
+          <button type="button" class="btn-ghost" style="width:100%;" onclick="exportBackup()" id="btnExportBackup">⬇ అన్ని పేజీల బ్యాకప్ డౌన్‌లోడ్ (.json)</button>
+          <label class="btn-ghost" style="width:100%; justify-content:center;" id="btnImportBackup">
+            <span id="btnImportBackupText">⬆ పాత బ్యాకప్ రీస్టోర్ / ఇంపోర్ట్ (.json)</span>
+            <input type="file" accept=".json,application/json" hidden onchange="importBackupFile(this)" />
+          </label>
+          <button type="button" class="btn-ghost" style="width:100%; color:var(--danger);" onclick="clearAllData()" id="btnResetAll">🗑 అన్ని డేటా రీసెట్ చెయ్</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-TAB BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">📅 Today</button>
+    <button type="button" class="nav-btn" id="nav-library" onclick="switchTab('library')">📚 లైబ్రరీ</button>
+    <button type="button" class="nav-btn" id="nav-setup" onclick="switchTab('setup')">⚙ సెటప్</button>
+    <button type="button" class="nav-btn" id="nav-player" onclick="switchTab('player')">🎵 ప్లేయర్</button>
+    <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">🛠 సెట్టింగ్స్</button>
+  </div>
+
+  <audio id="audioEl" preload="auto" playsinline></audio>
+  <audio id="audioMiddleEl" preload="auto" playsinline></audio>
+  <audio id="keepAliveAudio" loop preload="auto" playsinline></audio>
+
+  <!-- 1. SIMPLE NAME / MOBILE LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModalBackdrop">
+    <div class="modal-card">
+      <div style="font-size:32px; margin-bottom:6px;">ॐ</div>
+      <div style="font-size:18px; font-weight:800; color:var(--primary);">SONIX MANTRA AI</div>
+      <div style="font-size:12px; color:var(--muted); margin:6px 0 14px 0;">
+        Enter your name and mobile number to save your personal chanting streak and count
+      </div>
+      <div class="field" style="text-align:left; margin-bottom:10px;">
+        <label>Full Name</label>
+        <input id="loginNameInput" class="text-input" type="text" placeholder="e.g. Mahendra" />
+      </div>
+      <div class="field" style="text-align:left; margin-bottom:14px;">
+        <label>Mobile Number (10 digits)</label>
+        <input id="loginPhoneInput" class="text-input" type="tel" maxlength="10" placeholder="e.g. 9876543210" />
+      </div>
+      <button type="button" class="btn btn-green" style="width:100%; padding:11px; font-size:13px;" onclick="submitUserLogin()">✅ Login / Continue</button>
+      <button type="button" class="btn-ghost hidden" id="btnLogoutUser" style="width:100%; margin-top:8px; color:var(--danger);" onclick="logoutUser()">🚪 Logout / Switch Account</button>
+    </div>
+  </div>
+
+  <!-- 2. SESSION COMPLETION CARD & WHATSAPP SHARE MODAL -->
+  <div class="modal-backdrop" id="completionModalBackdrop">
+    <div class="modal-card">
+      <div style="font-size:44px; margin-bottom:6px;">🎉</div>
+      <div style="font-size:18px; font-weight:800; color:var(--green);" id="compModalTitle">అభినందనలు!</div>
+      <div style="font-size:14px; color:var(--text); margin:10px 0; line-height:1.5;" id="compModalMsg">
+        మీరు ఈరోజు 108 మంత్ర జపం విజయవంతంగా పూర్తి చేశారు!
+      </div>
+      <div class="streak-grid" style="margin:12px 0;">
+        <div class="streak-box">
+          <div class="streak-val fire" id="compStreakVal">🔥 1 Day</div>
+          <div class="streak-lbl">ప్రస్తుత స్ట్రీక్</div>
+        </div>
+        <div class="streak-box">
+          <div class="streak-val" id="compTotalVal">108</div>
+          <div class="streak-lbl">మొత్తం మంత్రాలు</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-green" style="width:100%; padding:11px; margin-bottom:8px;" onclick="shareCompletionWhatsApp()">📤 WhatsApp లో షేర్ చేయండి</button>
+      <button type="button" class="btn-ghost" style="width:100%;" onclick="closeCompletionModal()">సరే (Close)</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       జావాస్క్రిప్ట్ (<script>): యాప్ యొక్క మెదడు (అన్ని ఫంక్షన్లు ఇక్కడే ఉన్నాయి)
+       ------------------------------------------------------------------------
+       • GOOGLE_SHEET_WEB_APP_URL : లాగిన్ అయిన యూజర్ డేటా వెళ్లే మీ షీట్ లింక్.
+       • submitUserLogin()        : లాగిన్ బటన్ నొక్కినప్పుడు డేటాను చెక్ చేసి షీట్‌కు పంపుతుంది.
+       • autoSyncFromGitHub()     : GitHub నుండి కొత్త మంత్రాలు & కొటేషన్లు తెస్తుంది.
+       • startOrResumePlayback()  : Start -> Mantra -> Middle -> Mantra -> Last ప్లే చేస్తుంది.
+       ======================================================================== -->
+  <script>
+    const STORAGE_KEY = "sonix_mantra_free_test_v1";
+    const SESSION_KEY = "sonix_session_free_test_v1";
+    const ALARM_KEY = "sonix_alarm_complete_v3";
+    const DB_NAME = "SonixMantraFreeTestAudioDB";
+    const DB_STORE = "audioBlobs";
+
+    // ==========================================
+    // USER PROFILE (NAME/MOBILE), STREAK & COMPLETION
+    // ==========================================
+    const USER_KEY = "sonix_active_user_v1";
+    const STATS_PREFIX = "sonix_user_stats_v1_";
+    let currentUser = null; // { name, phone }
+    let userStats = { streakDays: 0, totalLifetimeChants: 0, lastChantDate: "" };
+    let lastCompletedSummary = { title: "", reps: 0 };
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function getYesterdayDateKey() {
+      const d = new Date(Date.now() - 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function loadUserProfileAndStats() {
+      try {
+        const raw = localStorage.getItem(USER_KEY);
+        if (raw) currentUser = JSON.parse(raw);
+      } catch (e) {}
+
+      if (currentUser && currentUser.phone) {
+        try {
+          const sRaw = localStorage.getItem(STATS_PREFIX + currentUser.phone);
+          if (sRaw) userStats = { ...userStats, ...JSON.parse(sRaw) };
+        } catch (e) {}
+      } else {
+        userStats = { streakDays: 0, totalLifetimeChants: 0, lastChantDate: "" };
+      }
+      renderUserHeaderAndStreak();
+      if (!currentUser || !currentUser.phone) {
+        document.body.classList.add("not-logged-in");
+        openLoginModal(false);
+      } else {
+        document.body.classList.remove("not-logged-in");
+        closeLoginModal();
+      }
+    }
+
+    function saveUserStats() {
+      const key = (currentUser && currentUser.phone) ? (STATS_PREFIX + currentUser.phone) : (STATS_PREFIX + "guest");
+      localStorage.setItem(key, JSON.stringify(userStats));
+    }
+
+    function renderUserHeaderAndStreak() {
+      const chip = document.getElementById("userProfileChip");
+      const greet = document.getElementById("todayGreetingLabel");
+      if (currentUser && currentUser.name) {
+        if (chip) chip.textContent = `👤 ${currentUser.name}`;
+        if (greet) greet.textContent = `నమస్కారం, ${currentUser.name} గారు! మీ ఈరోజు సాధన`;
+      } else {
+        if (chip) chip.textContent = "👤 Login";
+        const dict = I18N[state.settings.languageCode || "te"] || I18N["en"];
+        if (greet) greet.textContent = dict.today_sub || "ఈరోజు జపం & కస్టమ్ ఆడియో పేజీల ప్రివ్యూ";
+      }
+
+      const sd = document.getElementById("streakDaysVal");
+      const lc = document.getElementById("lifetimeChantsVal");
+      const ld = document.getElementById("lastChantDateLbl");
+      if (sd) sd.textContent = `${userStats.streakDays || 0} ${userStats.streakDays === 1 ? "Day" : "Days"}`;
+      if (lc) lc.textContent = String(userStats.totalLifetimeChants || 0);
+      if (ld) ld.textContent = userStats.lastChantDate ? `చివరి జపం: ${userStats.lastChantDate}` : "";
+    }
+
+    function openLoginModal(isManual = false) {
+      const bd = document.getElementById("loginModalBackdrop");
+      if (!bd) return;
+      document.getElementById("loginNameInput").value = (currentUser && currentUser.name) ? currentUser.name : "";
+      document.getElementById("loginPhoneInput").value = (currentUser && currentUser.phone) ? currentUser.phone : "";
+      document.getElementById("btnLogoutUser").classList.toggle("hidden", !(currentUser && currentUser.phone));
+      bd.classList.add("open");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModalBackdrop")?.classList.remove("open");
+    }
+
+    const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyzpOuynKHh2aybWDyQ1kqDfCs1PQG4r1fpwir81G3VD0e9-L47wvPRTQsnaSO9DVJKEg/exec";
+
+    function submitUserLogin() {
+      const name = document.getElementById("loginNameInput").value.trim();
+      const phone = document.getElementById("loginPhoneInput").value.replace(/\D/g, "");
+      if (!name) return alert("Please enter your name.");
+      if (phone.length !== 10) return alert("Please enter a valid 10-digit mobile number.");
+
+      currentUser = { name, phone };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+
+      // ============================================================
+      // యూజర్ లాగిన్ డేటాను Google Sheet కు పంపే కోడ్ (సింగిల్ రిక్వెస్ట్)
+      // ------------------------------------------------------------
+      // • ఇంతకుముందు new Image() మరియు fetch() రెండూ ఒకేసారి వాడటం వల్ల
+      //   Google Sheet లో ఒకే డేటా 2 సార్లు (Double Row) పడుతుండేది.
+      // • ఇప్పుడు కేవలం fetch() మాత్రమే ఉంచాము — దీనివల్ల ఒకేసారి ఒక వరుస మాత్రమే సేవ్ అవుతుంది.
+      // • mode: "no-cors" వల్ల బ్రౌజర్ భద్రతా అడ్డంకులు (CORS) లేకుండా డేటా నేరుగా షీట్‌కు వెళ్తుంది.
+      // ============================================================
+      try {
+        const params = `?name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}&version=v11&t=${Date.now()}`;
+        const url = GOOGLE_SHEET_WEB_APP_URL + params;
+        fetch(url, { mode: "no-cors" }).catch(() => {});
+      } catch (e) {}
+
+      document.body.classList.remove("not-logged-in");
+      loadUserProfileAndStats();
+      closeLoginModal();
+      switchTab('home');
+    }
+
+    function logoutUser() {
+      if (!confirm("Do you want to log out and switch accounts?")) return;
+      localStorage.removeItem(USER_KEY);
+      currentUser = null;
+      loadUserProfileAndStats();
+      openLoginModal(false);
+    }
+
+    function recordSessionCompletion(pageTitle, repsDone) {
+      const reps = Math.max(1, Number(repsDone) || 1);
+      const today = getTodayDateKey();
+      const yesterday = getYesterdayDateKey();
+
+      if (userStats.lastChantDate === today) {
+        // Already chanted today -> keep streak same
+      } else if (userStats.lastChantDate === yesterday) {
+        userStats.streakDays = (userStats.streakDays || 0) + 1;
+      } else {
+        userStats.streakDays = 1;
+      }
+      userStats.totalLifetimeChants = (userStats.totalLifetimeChants || 0) + reps;
+      userStats.lastChantDate = today;
+      saveUserStats();
+      renderUserHeaderAndStreak();
+
+      lastCompletedSummary = { title: pageTitle || "మంత్ర జపం", reps };
+      document.getElementById("compModalMsg").textContent =
+        `మీరు ఈరోజు "${lastCompletedSummary.title}" (${reps} సార్లు) విజయవంతంగా పూర్తి చేశారు!`;
+      document.getElementById("compStreakVal").textContent = `🔥 ${userStats.streakDays} ${userStats.streakDays === 1 ? "Day" : "Days"}`;
+      document.getElementById("compTotalVal").textContent = String(userStats.totalLifetimeChants);
+      document.getElementById("completionModalBackdrop")?.classList.add("open");
+    }
+
+    function closeCompletionModal() {
+      document.getElementById("completionModalBackdrop")?.classList.remove("open");
+    }
+
+    function shareCompletionWhatsApp() {
+      const nameTxt = (currentUser && currentUser.name) ? currentUser.name : "నేను";
+      const msg = `🎉 అభినందనలు! ${nameTxt} ఈరోజు SONIX MANTRA AI యాప్‌లో "${lastCompletedSummary.title}" (${lastCompletedSummary.reps} సార్లు) పూర్తి చేశాను! 🔥 Streak: ${userStats.streakDays} రోజులు | మొత్తం జపాలు: ${userStats.totalLifetimeChants}.`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+
+
+    const DEFAULT_CATALOG_URL = "https://mahendra221482.github.io/sonix-mantra/mantras.json";
+    const DEFAULT_QUOTES_URL = "https://mahendra221482.github.io/sonix-mantra/quotes.json";
+    let remoteQuotes = null;
+
+    async function autoSyncFromGitHub() {
+      const statusEl = document.getElementById("autoSyncStatus");
+      // 1. Auto-fetch mantras.json (with cache-busting ?t= so updates appear instantly)
+      try {
+        const res = await fetch(DEFAULT_CATALOG_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+            webPacks = data.packs;
+            renderLibrary();
+            if (statusEl) statusEl.textContent = `✅ లైబ్రరీ అప్‌డేట్ అయింది (${data.packs.length} సెట్స్)`;
+          }
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "ℹ️ ఆఫ్‌లైన్ మోడ్ (డిఫాల్ట్ సెట్స్ చూపిస్తున్నాము)";
+      }
+
+      // 2. Auto-fetch quotes.json
+      try {
+        const qRes = await fetch(DEFAULT_QUOTES_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (qRes.ok) {
+          const qData = await qRes.json();
+          if (qData && qData.quotes) {
+            remoteQuotes = qData.quotes;
+            renderDailyQuote();
+          }
+        }
+      } catch (e) {}
+    }
+
+
+    const LANGUAGES = [
+      { code: "te", native: "తెలుగు", en: "Telugu" },
+      { code: "en", native: "English", en: "English" },
+      { code: "hi", native: "हिन्दी", en: "Hindi" },
+      { code: "ta", native: "தமிழ்", en: "Tamil" },
+      { code: "kn", native: "ಕನ್ನಡ", en: "Kannada" },
+      { code: "ml", native: "മലയാളം", en: "Malayalam" },
+      { code: "mr", native: "मराठी", en: "Marathi" },
+      { code: "gu", native: "ગુજરાતી", en: "Gujarati" },
+      { code: "bn", native: "বাংলা", en: "Bengali" },
+      { code: "or", native: "ଓଡ଼ିଆ", en: "Odia" },
+      { code: "pa", native: "ਪੰਜਾਬੀ", en: "Punjabi" },
+      { code: "sa", native: "संस्कृतम्", en: "Sanskrit" }
+    ];
+
+    const I18N = {
+      te: {
+        new_page: "+ కొత్త పేజీ", tab_home: "📅 Today", tab_library: "📚 లైబ్రరీ", tab_setup: "⚙ సెటప్", tab_player: "🎵 ప్లేయర్", tab_settings: "🛠 సెట్టింగ్స్",
+        today_sub: "ఈరోజు జపం & కస్టమ్ ఆడియో పేజీల ప్రివ్యూ", daily_quote_title: "✨ ఈరోజు మంచి మాట (Daily Quote)", next_quote: "మరొకటి ↻", share_quote: "షేర్",
+        resume_title: "⏸ ఆగిన చోటు నుంచే రెస్యూమ్ (Exact Resume)", resume_btn: "▶ ఎక్కడ ఆగిందో అక్కడి నుంచే కొనసాగించు", saved_pages: "సేవ్ చేసిన మంత్ర / మ్యూజిక్ పేజీలు",
+        lib_title: "🌐 వెబ్ మంత్ర లైబ్రరీ (4-Audio Packs)", lib_sub: "మీ అవసరానికి తగిన 4-ఆడియో మంత్ర సెట్స్ డౌన్లోడ్ చేసుకొని యాప్‌లో యాడ్ చేసుకోండి",
+        setup_heading: "పేజీ హెడ్డింగ్ & నోట్ (మంత్ర ఉపయోగాలు)", setup_slots: "1, 2, 3 ఆడియో ఫైల్స్ (Start / Middle / Last)", setup_main: "4. Select Mantra Audio (ప్రధాన మంత్రం)",
+        setup_total: "మొత్తం సమయం (Total Time)", setup_bal: "బ్యాలెన్స్ టైం (Balance Time)", save_page: "💾 పేజీ సేవ్ చెయ్", save_start: "▶ సేవ్ చేసి ప్రారంభించు",
+        theme_title: "యాప్ థీమ్ (Theme Mode)", lang_title: "యాప్ భాష (12 Indian Languages)", settings_title: "ఆడియో & బ్యాకప్ సెట్టింగ్స్",
+        speed_label: "ప్లేబ్యాక్ వేగం (Playback Speed / Tempo)", exact_save: "మధ్యలో పాజ్ చేసినప్పుడు ఎగ్జాక్ట్ సెకను & రిపీటేషన్ సేవ్ చెయ్",
+        keep_screen: "జపం జరిగేటప్పుడు స్క్రీన్ ఆఫ్ అవ్వకుండా ఉంచు (Wake Lock)", bg_play: "ఫోన్ స్టాండ్ బై / స్క్రీన్ ఆఫ్‌లో ఉన్నా ప్లే అవ్వాలి (Background Play)",
+        export_btn: "⬇ అన్ని పేజీల బ్యాకప్ డౌన్‌లోడ్ (.json)", import_btn: "⬆ Restore / Import Backup (.json)", reset_all: "🗑 అన్ని డేటా రీసెట్ చెయ్", from_lib: "+ లైబ్రరీ నుండి", btn_edit: "✏ ఎడిట్", btn_start: "▶ స్టార్ట్", sync_web: "🔄 వెబ్ పేజీ లోడ్ చెయ్", default_sets: "డిఫాల్ట్ సెట్స్", dl_add: "⬇ డౌన్లోడ్ & యాప్‌లో యాడ్ చెయ్", pick_file: "📁 ఫైల్ ఎంచుకో", pick_mantra: "📁 మంత్రం ఎంచుకో", btn_update: "✓ మార్చు", alarm_title: "⏰ మంత్ర అలారం & సాధన రిమైండర్", alarm_time: "ఉదయపు మంత్ర అలారం సమయం (Auto Chanting)", alarm_page: "అలారంగా ప్లే అవ్వాల్సిన మంత్ర పేజీ:", reminder_time: "🕉️ రోజువారీ సాధన రిమైండర్ సమయం", on_label: "ఆన్ (ON)", cat_all: "అన్నీ (All)", cat_peace: "🕊️ మనశ్శాంతి", cat_wealth: "💰 సంపద & దరిద్ర నివారణ", cat_study: "🎓 చదువు & జ్ఞాపకశక్తి", cat_health: "🛡️ ఆరోగ్యం & రక్షణ", cat_energy: "🥁 ఉత్సాహం & దప్పు", slot_sub_start: "సెషన్ ప్రారంభంలో ప్లే అవుతుంది", slot_sub_mid: "మొత్తం రిపీటేషన్లలో కరెక్ట్‌గా సగం (50%) వద్ద ప్లే అవుతుంది", slot_sub_last: "సెషన్ చివర్లో ప్లే అవుతుంది", slot_lbl_mantra: "ప్రధాన మంత్రం ఆడియో", slot_sub_mantra: "రిపీటేషన్లలో లూప్ అయ్యే ఆడియో (లేదా 🎙️ Rec నొక్కి మీ గొంతు రికార్డ్ చేయండి)", auto_title: "⏱️ ఆటో-కౌంట్ కాలిక్యులేటర్ (Time Mode)", auto_sub: "OFF: రిపీటేషన్లు | ON: సెలెక్ట్ చేసిన నిమిషాలు ప్లే అవుతుంది", select_min: "సమయం ఎంచుకోండి (Minutes):", lbl_reps: "మంత్రం రిపీటేషన్లు (Count)", lbl_break_every: "ఎన్ని రిపీటేషన్ల తర్వాత బ్రేక్?", lbl_break_sec: "బ్రేక్ సమయం (సెకన్లలో)", lbl_silence: "మంత్రాల మధ్య గ్యాప్ (Silence Sec)", lbl_fallback: "ఒక్కో మంత్రం అంచనా సెకన్లు (ఫైల్ లేకపోతే)", ph_heading: "పేజీ హెడ్డింగ్ పేరు రాయండి", ph_note: "ఈ మంత్రం వల్ల కలిగే ఉపయోగాలు / నోట్ ఇక్కడ రాయండి...", player_target: "లక్ష్యం (Reps):", japamala_title: "📿 డిజిటల్ జపమాల (Tap Here / Spacebar)", japamala_sub: "ఆడియో లేకుండా మౌన జపం చేసేటప్పుడు ఇక్కడ నొక్కండి (వైబ్రేషన్‌తో కౌంట్ అవుతుంది)", tanpura_title: "🎶 బ్యాక్‌గ్రౌండ్ తంబురా / 432Hz ఓం శ్రుతి", vol_lbl: "వాల్యూమ్:", player_auto_title: "⏱️ ఆటో-కౌంట్ టైం మోడ్ (15m/30m/45m/60m)", player_auto_sub: "ఆఫ్: నార్మల్ రిపీటేషన్లు | ఆన్: సెలెక్ట్ చేసిన టైం ప్లే అవుతుంది", sleep_title: "😴 స్లీప్ టైమర్ (Auto Pause):", ready_txt: "సిద్ధంగా ఉంది"
+      },
+      en: {
+        new_page: "+ New Page", tab_home: "📅 Today", tab_library: "📚 Library", tab_setup: "⚙ Setup", tab_player: "🎵 Player", tab_settings: "🛠 Settings",
+        today_sub: "Today's Chanting & Custom Audio Pages Preview", daily_quote_title: "✨ Daily Thought / Quote", next_quote: "Next ↻", share_quote: "Share",
+        resume_title: "⏸ Exact Resume From Last Position", resume_btn: "▶ Continue Exactly Where Paused", saved_pages: "Saved Mantra / Music Pages",
+        lib_title: "🌐 Web Mantra Library (4-Audio Packs)", lib_sub: "Download ready-made 4-audio mantra sets for your specific goal",
+        setup_heading: "Page Heading & Note (Benefits)", setup_slots: "1, 2, 3 Audio Files (Start / Middle / Last)", setup_main: "4. Select Mantra Audio (Main Mantra)",
+        setup_total: "Total Time", setup_bal: "Balance Time", save_page: "💾 Save Page", save_start: "▶ Save & Start",
+        theme_title: "App Theme Mode", lang_title: "App Language (12 Indian Languages)", settings_title: "Audio & Backup Settings",
+        speed_label: "Playback Speed / Tempo", exact_save: "Save exact second & repetition when paused",
+        keep_screen: "Keep screen on during chanting (Wake Lock)", bg_play: "Keep playing in Standby / Screen Off (Background Play)",
+        export_btn: "⬇ Download All Pages Backup (.json)", import_btn: "⬆ Restore / Import Backup (.json)", reset_all: "🗑 Reset All Data", from_lib: "+ From Library", btn_edit: "✏ Edit", btn_start: "▶ Start", sync_web: "🔄 Load Web Page", default_sets: "Default Sets", dl_add: "⬇ Download & Add to App", pick_file: "📁 Select File", pick_mantra: "📁 Select Mantra", btn_update: "✓ Update", alarm_title: "⏰ Mantra Alarm & Sadhana Reminder", alarm_time: "Morning Mantra Alarm Time (Auto Chanting)", alarm_page: "Mantra Page for Alarm:", reminder_time: "🕉️ Daily Practice Reminder Time", on_label: "ON", cat_all: "All", cat_peace: "🕊️ Peace", cat_wealth: "💰 Wealth", cat_study: "🎓 Study & Memory", cat_health: "🛡️ Health & Protection", cat_energy: "🥁 Energy", slot_sub_start: "Plays at the beginning of the session", slot_sub_mid: "Plays at exactly halfway (50%) of repetitions", slot_sub_last: "Plays at the end of the session", slot_lbl_mantra: "Main Mantra Audio", slot_sub_mantra: "Audio to loop in repetitions (or tap 🎙️ Rec to record your voice)", auto_title: "⏱️ Auto-Count Calculator (Time Mode)", auto_sub: "OFF: Repetitions | ON: Plays for selected minutes", select_min: "Select Time (Minutes):", lbl_reps: "Mantra Repetitions (Count)", lbl_break_every: "Break after how many repetitions?", lbl_break_sec: "Break duration (seconds)", lbl_silence: "Gap between mantras (Silence Sec)", lbl_fallback: "Estimated seconds per mantra (if no file)", ph_heading: "Enter page heading name", ph_note: "Write benefits / notes for this mantra here...", player_target: "Target (Reps):", japamala_title: "📿 Digital Japamala (Tap Here / Spacebar)", japamala_sub: "Tap here for silent chanting without audio (counts with vibration)", tanpura_title: "🎶 Background Tanpura / 432Hz Om Drone", vol_lbl: "Volume:", player_auto_title: "⏱️ Auto-Count Time Mode (15m/30m/45m/60m)", player_auto_sub: "OFF: Normal repetitions | ON: Plays for selected time", sleep_title: "😴 Sleep Timer (Auto Pause):", ready_txt: "Ready"
+      },
+      hi: {
+        new_page: "+ नया पेज", tab_home: "📅 आज", tab_library: "📚 लाइब्रेरी", tab_setup: "⚙ सेटअप", tab_player: "🎵 प्लेयर", tab_settings: "🛠 सेटिंग्स",
+        today_sub: "आज का जप और कस्टम ऑडियो पेज", daily_quote_title: "✨ आज का सुविचार (Daily Quote)", next_quote: "अगला ↻", share_quote: "शेयर",
+        resume_title: "⏸ जहाँ रुके थे वहीं से शुरू करें", resume_btn: "▶ वहीं से जारी रखें", saved_pages: "सेव किए गए मंत्र पेज",
+        lib_title: "🌐 वेब मंत्र लाइब्रेरी (Mantra Packs)", lib_sub: "अपनी आवश्यकता के अनुसार 4-ऑडियो मंत्र सेट डाउनलोड करें",
+        setup_heading: "पेज शीर्षक और नोट (मंत्र के लाभ)", setup_slots: "1, 2, 3 ऑडियो फाइलें (Start / Middle / Last)", setup_main: "4. मुख्य मंत्र ऑडियो चुनें",
+        setup_total: "कुल समय (Total Time)", setup_bal: "शेष समय (Balance Time)", save_page: "💾 पेज सेव करें", save_start: "▶ सेव करें और शुरू करें",
+        theme_title: "ऐप थीम (Theme Mode)", lang_title: "ऐप की भाषा (12 Indian Languages)", settings_title: "ऑडियो और बैकअप सेटिंग्स",
+        speed_label: "प्लेबैक गति (Speed / Tempo)", exact_save: "पॉज़ करने पर सही सेकंड और गिनती सेव करें",
+        keep_screen: "जप के दौरान स्क्रीन चालू रखें (Wake Lock)", bg_play: "स्क्रीन बंद होने पर भी प्ले करें (Background Play)",
+        export_btn: "⬇ बैकअप डाउनलोड करें (.json)", import_btn: "⬆ बैकअप रिस्टोर करें (.json)", reset_all: "🗑 सारा डेटा रीसेट करें", from_lib: "+ लाइब्रेरी से", btn_edit: "✏ एडिट", btn_start: "▶ शुरू", sync_web: "🔄 वेब पेज लोड करें", default_sets: "डिफ़ॉल्ट सेट्स", dl_add: "⬇ डाउनलोड और ऐप में जोड़ें", pick_file: "📁 फ़ाइल चुनें", pick_mantra: "📁 मंत्र चुनें", btn_update: "✓ बदलें", alarm_title: "⏰ मंत्र अलार्म और साधना रिमाइंडर", alarm_time: "सुबह का मंत्र अलार्म समय (Auto Chanting)", alarm_page: "अलार्म के लिए मंत्र पेज:", reminder_time: "🕉️ दैनिक साधना रिमाइंडर समय", on_label: "ऑन (ON)", cat_all: "सभी (All)", cat_peace: "🕊️ मन की शांति", cat_wealth: "💰 धन और समृद्धि", cat_study: "🎓 पढ़ाई और स्मृति", cat_health: "🛡️ स्वास्थ्य और रक्षा", cat_energy: "🥁 ऊर्जा और उत्साह", slot_sub_start: "सत्र की शुरुआत में चलता है", slot_sub_mid: "कुल दोहराव के ठीक आधे (50%) पर चलता है", slot_sub_last: "सत्र के अंत में चलता है", slot_lbl_mantra: "मुख्य मंत्र ऑडियो", slot_sub_mantra: "दोहराव में लूप होने वाला ऑडियो (या 🎙️ Rec दबाकर अपनी आवाज़ रिकॉर्ड करें)", auto_title: "⏱️ ऑटो-काउंट कैलकुलेटर (Time Mode)", auto_sub: "OFF: दोहराव | ON: चुने हुए मिनट तक चलेगा", select_min: "समय चुनें (Minutes):", lbl_reps: "मंत्र दोहराव (Count)", lbl_break_every: "कितने दोहराव के बाद ब्रेक?", lbl_break_sec: "ब्रेक का समय (सेकंड में)", lbl_silence: "मंत्रों के बीच अंतराल (Silence Sec)", lbl_fallback: "प्रति मंत्र अनुमानित सेकंड (यदि फ़ाइल न हो)", ph_heading: "पेज का शीर्षक लिखें", ph_note: "इस मंत्र के लाभ / नोट यहाँ लिखें...", player_target: "लक्ष्य (Reps):", japamala_title: "📿 डिजिटल जपमाला (यहाँ टैप करें / Spacebar)", japamala_sub: "बिना ऑडियो के मौन जप के लिए यहाँ टैप करें (वाइब्रेशन के साथ गिनती)", tanpura_title: "🎶 बैकग्राउंड तानपुरा / 432Hz ॐ श्रुति", vol_lbl: "वॉल्यूम:", player_auto_title: "⏱️ ऑटो-काउंट टाइम मोड (15m/30m/45m/60m)", player_auto_sub: "OFF: सामान्य दोहराव | ON: चुना हुआ समय चलेगा", sleep_title: "😴 स्लीप टाइमर (Auto Pause):", ready_txt: "तैयार है"
+      },
+      ta: {
+        new_page: "+ புதிய பக்கம்", tab_home: "📅 இன்று", tab_library: "📚 நூலகம்", tab_setup: "⚙ அமைப்பு", tab_player: "🎵 பிளேயர்", tab_settings: "🛠 செட்டிங்ஸ்",
+        today_sub: "இன்றைய ஜபம் & ஆடியோ பக்கங்கள்", daily_quote_title: "✨ இன்றைய சிந்தனை (Daily Quote)", next_quote: "அடுத்தது ↻", share_quote: "பகிர்",
+        resume_title: "⏸ நின்ற இடத்திலிருந்து தொடரவும்", resume_btn: "▶ மீண்டும் தொடங்கு", saved_pages: "சேமிக்கப்பட்ட மந்திரப் பக்கங்கள்",
+        lib_title: "🌐 இணைய மந்திர நூலகம்", lib_sub: "உங்கள் தேவைக்கேற்ப 4-ஆடியோ மந்திரத் தொகுப்புகளைப் பதிவிறக்கவும்",
+        setup_heading: "பக்கத் தலைப்பு & குறிப்பு", setup_slots: "1, 2, 3 ஆடியோ கோப்புகள்", setup_main: "4. முக்கிய மந்திர ஆடியோ",
+        setup_total: "மொத்த நேரம்", setup_bal: "மீதமுள்ள நேரம்", save_page: "💾 சேமி", save_start: "▶ சேமி & தொடங்கு",
+        theme_title: "செயலி தீம்", lang_title: "மொழி (12 Indian Languages)", settings_title: "ஆடியோ & காப்பு அமைப்புகள்",
+        speed_label: "வேகம் (Playback Speed)", exact_save: "நிறுத்திய இடத்தைத் துல்லியமாகச் சேமி",
+        keep_screen: "திரையை ஆன்-இல் வைத்திரு", bg_play: "திரை ஆஃப் ஆனாலும் இயக்கு",
+        export_btn: "⬇ காப்புப் பிரதி பதிவிறக்கு (.json)", import_btn: "⬆ காப்புப் பிரதியை மீட்டெடு (.json)", reset_all: "🗑 அனைத்தையும் அழி", from_lib: "+ நூலகத்திலிருந்து", btn_edit: "✏ திருத்து", btn_start: "▶ தொடங்கு", sync_web: "🔄 இணையப் பக்கத்தை ஏற்று", default_sets: "இயல்புநிலை தொகுப்புகள்", dl_add: "⬇ பதிவிறக்கி சேர்", pick_file: "📁 கோப்பைத் தேர்ந்தெடு", pick_mantra: "📁 மந்திரம் தேர்ந்தெடு", btn_update: "✓ மாற்று", alarm_title: "⏰ மந்திர அலாரம் & நினைவூட்டல்", alarm_time: "காலை மந்திர அலாரம் நேரம்", alarm_page: "அலாரத்திற்கான மந்திரப் பக்கம்:", reminder_time: "🕉️ தினசரி சாதனை நினைவூட்டல் நேரம்", on_label: "ஆன் (ON)", cat_all: "அனைத்தும்", cat_peace: "🕊️ மன அமைதி", cat_wealth: "💰 செல்வம்", cat_study: "🎓 கல்வி & நினைவாற்றல்", cat_health: "🛡️ ஆரோக்கியம்", cat_energy: "🥁 ஆற்றல்", slot_sub_start: "அமர்வின் தொடக்கத்தில் ஒலிக்கும்", slot_sub_mid: "மொத்த எண்ணிக்கையின் பாதியில் (50%) ஒலிக்கும்", slot_sub_last: "அமர்வின் முடிவில் ஒலிக்கும்", slot_lbl_mantra: "முக்கிய மந்திர ஆடியோ", slot_sub_mantra: "லூப் ஆகும் ஆடியோ (அல்லது 🎙️ Rec மூலம் உங்கள் குரலைப் பதிவு செய்யுங்கள்)", auto_title: "⏱️ ஆட்டோ-கவுண்ட் கணிப்பான் (Time Mode)", auto_sub: "OFF: எண்ணிக்கை | ON: தேர்ந்தெடுத்த நிமிடங்கள் ஒலிக்கும்", select_min: "நேரத்தைத் தேர்ந்தெடுக்கவும் (Minutes):", lbl_reps: "மந்திர எண்ணிக்கை (Count)", lbl_break_every: "எத்தனை முறைக்குப் பிறகு இடைவேளை?", lbl_break_sec: "இடைவேளை நேரம் (வினாடிகள்)", lbl_silence: "மந்திரங்களுக்கு இடையே இடைவெளி (Sec)", lbl_fallback: "ஒரு மந்திரத்தின் உத்தேச வினாடிகள்", ph_heading: "பக்கத் தலைப்பை உள்ளிடவும்", ph_note: "இந்த மந்திரத்தின் பயன்கள் / குறிப்பு...", player_target: "இலக்கு (Reps):", japamala_title: "📿 டிஜிட்டல் ஜபமாலை (இங்கே தட்டவும்)", japamala_sub: "ஆடியோ இல்லாமல் மௌன ஜபம் செய்ய இங்கே தட்டவும்", tanpura_title: "🎶 பின்னணி தம்புரா / 432Hz ஓம் ஸ்ருதி", vol_lbl: "ஒலி அளவு:", player_auto_title: "⏱️ ஆட்டோ-கவுண்ட் டைம் மோட்", player_auto_sub: "OFF: சாதாரண எண்ணிக்கை | ON: தேர்ந்தெடுத்த நேரம்", sleep_title: "😴 ஸ்லீப் டைமர் (Auto Pause):", ready_txt: "தயாராக உள்ளது"
+      },
+      kn: {
+        new_page: "+ ಹೊಸ ಪುಟ", tab_home: "📅 ಇಂದು", tab_library: "📚 ಗ್ರಂಥಾಲಯ", tab_setup: "⚙ ಸೆಟಪ್", tab_player: "🎵 ಪ್ಲೇಯರ್", tab_settings: "🛠 ಸೆಟ್ಟಿಂಗ್ಸ್",
+        today_sub: "ಇಂದಿನ ಜಪ & ಆಡಿಯೋ ಪುಟಗಳು", daily_quote_title: "✨ ಇಂದಿನ ಸುಭಾಷಿತ", next_quote: "ಮುಂದೆ ↻", share_quote: "ಹಂಚಿ",
+        resume_title: "⏸ ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಮುಂದುವರಿಸಿ", resume_btn: "▶ ಮುಂದುವರಿಸಿ", saved_pages: "ಉಳಿಸಿದ ಮಂತ್ರ ಪುಟಗಳು",
+        lib_title: "🌐 ವೆಬ್ ಮಂತ್ರ ಗ್ರಂಥಾಲಯ", lib_sub: "4-ಆಡಿಯೋ ಮಂತ್ರ ಸೆಟ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+        setup_heading: "ಪುಟದ ಶೀರ್ಷಿಕೆ & ಟಿಪ್ಪಣಿ", setup_slots: "1, 2, 3 ಆಡಿಯೋ ಫೈಲ್‌ಗಳು", setup_main: "4. ಮುಖ್ಯ ಮಂತ್ರ ಆಡಿಯೋ",
+        setup_total: "ಒಟ್ಟು ಸಮಯ", setup_bal: "ಬಾಕಿ ಸಮಯ", save_page: "💾 ಉಳಿಸಿ", save_start: "▶ ಉಳಿಸಿ & ಪ್ರಾರಂಭಿಸಿ",
+        theme_title: "ಆಪ್ ಥೀಮ್", lang_title: "ಭಾಷೆ (12 Indian Languages)", settings_title: "ಆಡಿಯೋ & ಬ್ಯಾಕಪ್ ಸೆಟ್ಟಿಂಗ್ಸ್",
+        speed_label: "ವೇಗ (Playback Speed)", exact_save: "ನಿಲ್ಲಿಸಿದ ಸೆಕೆಂಡ್ ಉಳಿಸಿ",
+        keep_screen: "ಸ್ಕ್ರೀನ್ ಆನ್ ಇರಲಿ", bg_play: "ಸ್ಕ್ರೀನ್ ಆಫ್ ಇದ್ದರೂ ಪ್ಲೇ ಆಗಲಿ",
+        export_btn: "⬇ ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ (.json)", import_btn: "⬆ ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ (.json)", reset_all: "🗑 ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಿ", from_lib: "+ ಗ್ರಂಥಾಲಯದಿಂದ", btn_edit: "✏ ಸಂಪಾದಿಸಿ", btn_start: "▶ ಪ್ರಾರಂಭಿಸಿ", sync_web: "🔄 ವೆಬ್ ಪುಟ ಲೋಡ್ ಮಾಡಿ", default_sets: "ಡೀಫಾಲ್ಟ್ ಸೆಟ್‌ಗಳು", dl_add: "⬇ ಡೌನ್‌ಲೋಡ್ & ಸೇರಿಸಿ", pick_file: "📁 ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ", pick_mantra: "📁 ಮಂತ್ರ ಆಯ್ಕೆಮಾಡಿ", btn_update: "✓ ಬದಲಾಯಿಸಿ", alarm_title: "⏰ ಮಂತ್ರ ಅಲಾರಾಂ & ಜ್ಞಾಪನೆ", alarm_time: "ಬೆಳಗಿನ ಮಂತ್ರ ಅಲಾರಾಂ ಸಮಯ", alarm_page: "ಅಲಾರಾಂ ಮಂತ್ರ ಪುಟ:", reminder_time: "🕉️ ದೈನಂದಿನ ಸಾಧನಾ ಜ್ಞಾಪನೆ ಸಮಯ", on_label: "ಆನ್ (ON)", cat_all: "ಎಲ್ಲಾ", cat_peace: "🕊️ ಮನಃಶಾಂತಿ", cat_wealth: "💰 ಸಂಪತ್ತು", cat_study: "🎓 ಅಧ್ಯಯನ & ಸ್ಮರಣೆ", cat_health: "🛡️ ಆರೋಗ್ಯ", cat_energy: "🥁 ಶಕ್ತಿ", slot_sub_start: "ಸೆಷನ್ ಆರಂಭದಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ", slot_sub_mid: "ಒಟ್ಟು ಪುನರಾವರ್ತನೆಗಳ ಅರ್ಧದಲ್ಲಿ (50%) ಪ್ಲೇ ಆಗುತ್ತದೆ", slot_sub_last: "ಸೆಷನ್ ಕೊನೆಯಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ", slot_lbl_mantra: "ಮುಖ್ಯ ಮಂತ್ರ ಆಡಿಯೋ", slot_sub_mantra: "ಲೂಪ್ ಆಗುವ ಆಡಿಯೋ (ಅಥವಾ 🎙️ Rec ಒತ್ತಿ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ)", auto_title: "⏱️ ಆಟೋ-ಕೌಂಟ್ ಕ್ಯಾಲ್ಕುಲೇಟರ್ (Time Mode)", auto_sub: "OFF: ಪುನರಾವರ್ತನೆಗಳು | ON: ಆಯ್ಕೆಮಾಡಿದ ನಿಮಿಷಗಳು", select_min: "ಸಮಯ ಆಯ್ಕೆಮಾಡಿ (Minutes):", lbl_reps: "ಮಂತ್ರ ಪುನರಾವರ್ತನೆಗಳು (Count)", lbl_break_every: "ಎಷ್ಟು ಬಾರಿಯ ನಂತರ ವಿರಾಮ?", lbl_break_sec: "ವಿರಾಮ ಸಮಯ (ಸೆಕೆಂಡುಗಳಲ್ಲಿ)", lbl_silence: "ಮಂತ್ರಗಳ ನಡುವಿನ ಅಂತರ (Sec)", lbl_fallback: "ಪ್ರತಿ ಮಂತ್ರದ ಅಂದಾಜು ಸೆಕೆಂಡುಗಳು", ph_heading: "ಪುಟದ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ", ph_note: "ಈ ಮಂತ್ರದ ಪ್ರಯೋಜನಗಳು / ಟಿಪ್ಪಣಿ...", player_target: "ಗುರಿ (Reps):", japamala_title: "📿 ಡಿಜಿಟಲ್ ಜಪಮಾಲೆ (ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ)", japamala_sub: "ಆಡಿಯೋ ಇಲ್ಲದೆ ಮೌನ ಜಪ ಮಾಡಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ", tanpura_title: "🎶 ಹಿನ್ನೆಲೆ ತಂಬೂರಿ / 432Hz ಓಂ ಶ್ರುತಿ", vol_lbl: "ಧ್ವನಿ:", player_auto_title: "⏱️ ಆಟೋ-ಕೌಂಟ್ ಟೈಮ್ ಮೋಡ್", player_auto_sub: "OFF: ಸಾಮಾನ್ಯ ಎಣಿಕೆ | ON: ಆಯ್ಕೆಮಾಡಿದ ಸಮಯ", sleep_title: "😴 ಸ್ಲೀಪ್ ಟೈಮರ್ (Auto Pause):", ready_txt: "ಸಿದ್ಧವಾಗಿದೆ"
+      },
+      ml: {
+        new_page: "+ പുതിയ പേജ്", tab_home: "📅 ഇന്ന്", tab_library: "📚 ലൈബ്രറി", tab_setup: "⚙ സെറ്റപ്പ്", tab_player: "🎵 പ്ലെയർ", tab_settings: "🛠 സെറ്റിംഗ്സ്",
+        today_sub: "ഇന്നത്തെ ജപം & ഓഡിയോ പേജുകൾ", daily_quote_title: "✨ ഇന്നത്തെ ചിന്ത", next_quote: "അടുത്തത് ↻", share_quote: "പങ്കിടുക",
+        resume_title: "⏸ നിർത്തിയ ഇടത്തുനിന്ന് തുടരുക", resume_btn: "▶ തുടരുക", saved_pages: "സേവ് ചെയ്ത മന്ത്ര പേജുകൾ",
+        lib_title: "🌐 വെബ് മന്ത്ര ലൈബ്രറി", lib_sub: "4-ഓഡിയോ മന്ത്ര സെറ്റുകൾ ഡൗൺലോഡ് ചെയ്യുക",
+        setup_heading: "പേജ് ഹെഡിംഗ് & കുറിപ്പ്", setup_slots: "1, 2, 3 ഓഡിയോ ഫയലുകൾ", setup_main: "4. പ്രധാന മന്ത്ര ഓഡിയോ",
+        setup_total: "ആകെ സമയം", setup_bal: "ബാക്കി സമയം", save_page: "💾 സേവ് ചെയ്യുക", save_start: "▶ സേവ് & ആരംഭിക്കുക",
+        theme_title: "ആപ്പ് തീം", lang_title: "ഭാഷ (12 Indian Languages)", settings_title: "ഓഡിയോ & ബാക്കപ്പ് സെറ്റിംഗ്സ്",
+        speed_label: "വേഗത (Playback Speed)", exact_save: "നിർത്തിയ സെക്കൻഡ് സേവ് ചെയ്യുക",
+        keep_screen: "സ്ക്രീൻ ഓൺ ആയി നിലനിർത്തുക", bg_play: "സ്ക്രീൻ ഓഫ് ആയാലും പ്ലേ ചെയ്യുക",
+        export_btn: "⬇ ബാക്കപ്പ് ഡൗൺലോഡ് (.json)", import_btn: "⬆ ബാക്കപ്പ് റീസ്റ്റോർ (.json)", reset_all: "🗑 എല്ലാം റീസെറ്റ് ചെയ്യുക", from_lib: "+ ലൈബ്രറിയിൽ നിന്ന്", btn_edit: "✏ എഡിറ്റ്", btn_start: "▶ ആരംഭിക്കുക", sync_web: "🔄 വെബ് പേജ് ലോഡ് ചെയ്യുക", default_sets: "ഡിഫോൾട്ട് സെറ്റുകൾ", dl_add: "⬇ ഡൗൺലോഡ് & ചേർക്കുക", pick_file: "📁 ഫയൽ തിരഞ്ഞെടുക്കുക", pick_mantra: "📁 മന്ത്രം തിരഞ്ഞെടുക്കുക", btn_update: "✓ മാറ്റുക", alarm_title: "⏰ മന്ത്ര അലാറം & ഓർമ്മപ്പെടുത്തൽ", alarm_time: "രാവിലെ മന്ത്ര അലാറം സമയം", alarm_page: "അലാറത്തിനുള്ള മന്ത്ര പേജ്:", reminder_time: "🕉️ പ്രതിദിന സാധന ഓർമ്മപ്പെടുത്തൽ സമയം", on_label: "ഓൺ (ON)", cat_all: "എല്ലാം", cat_peace: "🕊️ മനഃസമാധാനം", cat_wealth: "💰 സമ്പത്ത്", cat_study: "🎓 പഠനം & ഓർമ്മ", cat_health: "🛡️ ആരോഗ്യം", cat_energy: "🥁 ഊർജ്ജം", slot_sub_start: "സെഷന്റെ തുടക്കത്തിൽ പ്ലേ ചെയ്യുന്നു", slot_sub_mid: "ആവർത്തനങ്ങളുടെ പകുതിയിൽ (50%) പ്ലേ ചെയ്യുന്നു", slot_sub_last: "സെഷന്റെ അവസാനത്തിൽ പ്ലേ ചെയ്യുന്നു", slot_lbl_mantra: "പ്രധാന മന്ത്ര ഓഡിയോ", slot_sub_mantra: "ലൂപ്പ് ചെയ്യേണ്ട ഓഡിയോ (അല്ലെങ്കിൽ 🎙️ Rec അമർത്തി ശബ്ദം റെക്കോർഡ് ചെയ്യുക)", auto_title: "⏱️ ഓട്ടോ-കൗണ്ട് കാൽക്കുലേറ്റർ (Time Mode)", auto_sub: "OFF: ആവർത്തനങ്ങൾ | ON: തിരഞ്ഞെടുത്ത മിനിറ്റ്", select_min: "സമയം തിരഞ്ഞെടുക്കുക (Minutes):", lbl_reps: "മന്ത്ര ആവർത്തനങ്ങൾ (Count)", lbl_break_every: "എത്ര തവണയ്ക്ക് ശേഷം ഇടവേള?", lbl_break_sec: "ഇടവേള സമയം (സെക്കൻഡ്)", lbl_silence: "മന്ത്രങ്ങൾക്കിടയിലെ ഇടവേള (Sec)", lbl_fallback: "ഒരു മന്ത്രത്തിന്റെ ഏകദേശ സെക്കൻഡ്", ph_heading: "പേജിന്റെ പേര് നൽകുക", ph_note: "ഈ മന്ത്രത്തിന്റെ ഗുണങ്ങൾ / കുറിപ്പ്...", player_target: "ലക്ഷ്യം (Reps):", japamala_title: "📿 ഡിജിറ്റൽ ജപമാല (ഇവിടെ ടാപ്പ് ചെയ്യുക)", japamala_sub: "ഓഡിയോ ഇല്ലാതെ മൗനജപം ചെയ്യാൻ ഇവിടെ അമർത്തുക", tanpura_title: "🎶 പശ്ചാത്തല തംബുരു / 432Hz ഓം ശ്രുതി", vol_lbl: "ശബ്ദം:", player_auto_title: "⏱️ ഓട്ടോ-കൗണ്ട് ടൈം മോഡ്", player_auto_sub: "OFF: സാധാരണ എണ്ണം | ON: തിരഞ്ഞെടുത്ത സമയം", sleep_title: "😴 സ്ലീപ്പ് ടൈമർ (Auto Pause):", ready_txt: "തയ്യാറാണ്"
+      },
+      mr: {
+        new_page: "+ नवीन पान", tab_home: "📅 आज", tab_library: "📚 लायब्ररी", tab_setup: "⚙ सेटअप", tab_player: "🎵 प्लेयर", tab_settings: "🛠 सेटिंग्ज",
+        today_sub: "आजचा जप आणि ऑडिओ पाने", daily_quote_title: "✨ आजचा सुविचार", next_quote: "पुढील ↻", share_quote: "शेअर",
+        resume_title: "⏸ थांबलेल्या ठिकाणाहून सुरू करा", resume_btn: "▶ पुढे चालू ठेवा", saved_pages: "सेव्ह केलेली मंत्र पाने",
+        lib_title: "🌐 वेब मंत्र लायब्ररी", lib_sub: "4-ऑडिओ मंत्र संच डाउनलोड करा",
+        setup_heading: "पानाचे शीर्षक आणि टीप", setup_slots: "1, 2, 3 ऑडिओ फाइल्स", setup_main: "4. मुख्य मंत्र ऑडिओ",
+        setup_total: "एकूण वेळ", setup_bal: "उर्वरित वेळ", save_page: "💾 सेव्ह करा", save_start: "▶ सेव्ह आणि सुरू करा",
+        theme_title: "अॅप थीम", lang_title: "भाषा (12 Indian Languages)", settings_title: "ऑडिओ आणि बॅकअप सेटिंग्ज",
+        speed_label: "वेग (Playback Speed)", exact_save: "थांबलेला सेकंद सेव्ह करा",
+        keep_screen: "स्क्रीन चालू ठेवा", bg_play: "स्क्रीन बंद असतानाही प्ले करा",
+        export_btn: "⬇ बॅकअप डाउनलोड (.json)", import_btn: "⬆ बॅकअप रिस्टोअर (.json)", reset_all: "🗑 सर्व डेटा रीसेट करा", from_lib: "+ लायब्ररीमधून", btn_edit: "✏ संपादित करा", btn_start: "▶ सुरू करा", sync_web: "🔄 वेब पान लोड करा", default_sets: "डीफॉल्ट संच", dl_add: "⬇ डाउनलोड करा आणि जोडा", pick_file: "📁 फाइल निवडा", pick_mantra: "📁 मंत्र निवडा", btn_update: "✓ बदला", alarm_title: "⏰ मंत्र अलार्म आणि स्मरणपत्र", alarm_time: "सकाळच्या मंत्र अलार्मची वेळ", alarm_page: "अलार्मसाठी मंत्र पान:", reminder_time: "🕉️ दैनिक साधना स्मरणपत्र वेळ", on_label: "चालू (ON)", cat_all: "सर्व", cat_peace: "🕊️ मनःशांती", cat_wealth: "💰 संपत्ती", cat_study: "🎓 अभ्यास आणि स्मरणशक्ती", cat_health: "🛡️ आरोग्य", cat_energy: "🥁 ऊर्जा", slot_sub_start: "सत्राच्या सुरुवातीला प्ले होते", slot_sub_mid: "एकूण जपाच्या निम्म्या (50%) वेळी प्ले होते", slot_sub_last: "सत्राच्या शेवटी प्ले होते", slot_lbl_mantra: "मुख्य मंत्र ऑडिओ", slot_sub_mantra: "लूप होणारा ऑडिओ (किंवा 🎙️ Rec दाबून आवाज रेकॉर्ड करा)", auto_title: "⏱️ ऑटो-काउंट कॅल्क्युलेटर (Time Mode)", auto_sub: "OFF: पुनरावृत्ती | ON: निवडलेला वेळ प्ले होईल", select_min: "वेळ निवडा (Minutes):", lbl_reps: "मंत्र संख्या (Count)", lbl_break_every: "किती वेळेनंतर ब्रेक?", lbl_break_sec: "ब्रेकचा वेळ (सेकंदांत)", lbl_silence: "मंत्रांमधील अंतर (Sec)", lbl_fallback: "एका मंत्राचे अंदाजे सेकंद", ph_heading: "पानाचे नाव लिहा", ph_note: "या मंत्राचे फायदे / टीप येथे लिहा...", player_target: "लक्ष्य (Reps):", japamala_title: "📿 डिजिटल जपमाळ (येथे टॅप करा)", japamala_sub: "ऑडिओशिवाय मौन जपासाठी येथे क्लिक करा", tanpura_title: "🎶 बॅकग्राउंड तानपुरा / 432Hz ॐ श्रुती", vol_lbl: "आवाज:", player_auto_title: "⏱️ ऑटो-काउंट टाइम मोड", player_auto_sub: "OFF: सामान्य संख्या | ON: निवडलेला वेळ", sleep_title: "😴 स्लीप टाइमर (Auto Pause):", ready_txt: "तयार आहे"
+      },
+      gu: {
+        new_page: "+ નવું પેજ", tab_home: "📅 આજે", tab_library: "📚 લાયબ્રેરી", tab_setup: "⚙ સેટઅપ", tab_player: "🎵 પ્લેયર", tab_settings: "🛠 સેટિંગ્સ",
+        today_sub: "આજનો જપ અને ઓડિયો પેજ", daily_quote_title: "✨ આજનો સુવિચાર", next_quote: "આગળ ↻", share_quote: "શેર",
+        resume_title: "⏸ અટકેલી જગ્યાએથી શરૂ કરો", resume_btn: "▶ આગળ વધારો", saved_pages: "સેવ કરેલા મંત્ર પેજ",
+        lib_title: "🌐 વેબ મંત્ર લાયબ્રેરી", lib_sub: "4-ઓડિયો મંત્ર સેટ ડાઉનલોડ કરો",
+        setup_heading: "પેજ હેડિંગ અને નોંધ", setup_slots: "1, 2, 3 ઓડિયો ફાઇલો", setup_main: "4. મુખ્ય મંત્ર ઓડિયો",
+        setup_total: "કુલ સમય", setup_bal: "બાકી સમય", save_page: "💾 સેવ કરો", save_start: "▶ સેવ અને શરૂ કરો",
+        theme_title: "એપ થીમ", lang_title: "ભાષા (12 Indian Languages)", settings_title: "ઓડિયો અને બેકઅપ સેટિંગ્સ",
+        speed_label: "ગતિ (Playback Speed)", exact_save: "પોઝ કરેલી સેકન્ડ સેવ કરો",
+        keep_screen: "સ્ક્રીન ચાલુ રાખો", bg_play: "સ્ક્રીન બંધ હોય તો પણ પ્લે કરો",
+        export_btn: "⬇ બેકઅપ ડાઉનલોડ (.json)", import_btn: "⬆ બેકઅપ રિસ્ટોર (.json)", reset_all: "🗑 બધો ડેટા રીસેટ કરો", from_lib: "+ લાયબ્રેરીમાંથી", btn_edit: "✏ એડિટ", btn_start: "▶ શરૂ કરો", sync_web: "🔄 વેબ પેજ લોડ કરો", default_sets: "ડિફોલ્ટ સેટ્સ", dl_add: "⬇ ડાઉનલોડ અને ઉમેરો", pick_file: "📁 ફાઇલ પસંદ કરો", pick_mantra: "📁 મંત્ર પસંદ કરો", btn_update: "✓ બદલો", alarm_title: "⏰ મંત્ર એલાર્મ અને રિમાઇન્ડર", alarm_time: "સવારનો મંત્ર એલાર્મ સમય", alarm_page: "એલાર્મ માટે મંત્ર પેજ:", reminder_time: "🕉️ દૈનિક સાધના રિમાઇન્ડર સમય", on_label: "ચાલુ (ON)", cat_all: "બધા", cat_peace: "🕊️ માનસિક શાંતિ", cat_wealth: "💰 સંપત્તિ", cat_study: "🎓 અભ્યાસ અને યાદશક્તિ", cat_health: "🛡️ આરોગ્ય", cat_energy: "🥁 ઊર્જા", slot_sub_start: "સત્રની શરૂઆતમાં પ્લે થાય છે", slot_sub_mid: "કુલ પુનરાવર્તનના અડધા (50%) પર પ્લે થાય છે", slot_sub_last: "સત્રના અંતે પ્લે થાય છે", slot_lbl_mantra: "મુખ્ય મંત્ર ઓડિયો", slot_sub_mantra: "લૂપ થતો ઓડિયો (અથવા 🎙️ Rec દબાવીને અવાજ રેકોર્ડ કરો)", auto_title: "⏱️ ઓટો-કાઉન્ટ કેલ્ક્યુલેટર (Time Mode)", auto_sub: "OFF: પુનરાવર્તન | ON: પસંદ કરેલો સમય", select_min: "સમય પસંદ કરો (Minutes):", lbl_reps: "મંત્ર સંખ્યા (Count)", lbl_break_every: "કેટલી વાર પછી બ્રેક?", lbl_break_sec: "બ્રેક સમય (સેકંડમાં)", lbl_silence: "મંત્રો વચ્ચેનું અંતર (Sec)", lbl_fallback: "એક મંત્રની અંદાજિત સેકંડ", ph_heading: "પેજનું નામ લખો", ph_note: "આ મંત્રના ફાયદા / નોંધ અહીં લખો...", player_target: "લક્ષ્ય (Reps):", japamala_title: "📿 ડિજિટલ જપમાળા (અહીં ટેપ કરો)", japamala_sub: "ઓડિયો વગર મૌન જપ માટે અહીં દબાવો", tanpura_title: "🎶 બેકગ્રાઉન્ડ તાનપુરા / 432Hz ઓમ શ્રુતિ", vol_lbl: "વોલ્યુમ:", player_auto_title: "⏱️ ઓટો-કાઉન્ટ ટાઇમ મોડ", player_auto_sub: "OFF: સામાન્ય ગણતરી | ON: પસંદ કરેલો સમય", sleep_title: "😴 સ્લીપ ટાઇમર (Auto Pause):", ready_txt: "તૈયાર છે"
+      },
+      bn: {
+        new_page: "+ নতুন পেজ", tab_home: "📅 আজ", tab_library: "📚 লাইব্রেরি", tab_setup: "⚙ সেটআপ", tab_player: "🎵 প্লেয়ার", tab_settings: "🛠 সেটিংস",
+        today_sub: "আজকের জপ ও অডিও পেজ", daily_quote_title: "✨ আজকের বাণী", next_quote: "পরবর্তী ↻", share_quote: "শেয়ার",
+        resume_title: "⏸ থামার জায়গা থেকে শুরু করুন", resume_btn: "▶ চালিয়ে যান", saved_pages: "সেভ করা মন্ত্র পেজ",
+        lib_title: "🌐 ওয়েব মন্ত্র লাইব্রেরি", lib_sub: "4-অডিও মন্ত্র সেট ডাউনলোড করুন",
+        setup_heading: "পেজ শিরোনাম ও নোট", setup_slots: "1, 2, 3 অডিও ফাইল", setup_main: "4. মূল মন্ত্র অডিও",
+        setup_total: "মোট সময়", setup_bal: "বাকি সময়", save_page: "💾 সেভ করুন", save_start: "▶ সেভ ও শুরু করুন",
+        theme_title: "অ্যাপ থিম", lang_title: "ভাষা (12 Indian Languages)", settings_title: "অডিও ও ব্যাকআপ সেটিংস",
+        speed_label: "গতি (Playback Speed)", exact_save: "থামার সেকেন্ড সেভ করুন",
+        keep_screen: "স্ক্রিন চালু রাখুন", bg_play: "স্ক্রিন বন্ধ থাকলেও প্লে করুন",
+        export_btn: "⬇ ব্যাকআপ ডাউনলোড (.json)", import_btn: "⬆ ব্যাকআপ রিস্টোর (.json)", reset_all: "🗑 সব ডেটা রিসেট করুন", from_lib: "+ লাইব্রেরি থেকে", btn_edit: "✏ এডিট", btn_start: "▶ শুরু", sync_web: "🔄 ওয়েব পেজ লোড করুন", default_sets: "ডিফল্ট সেট", dl_add: "⬇ ডাউনলোড ও যোগ করুন", pick_file: "📁 ফাইল বাছুন", pick_mantra: "📁 মন্ত্র বাছুন", btn_update: "✓ পরিবর্তন", alarm_title: "⏰ মন্ত্র অ্যালার্ম ও রিমাইন্ডার", alarm_time: "সকালের মন্ত্র অ্যালার্ম সময়", alarm_page: "অ্যালার্মের জন্য মন্ত্র পেজ:", reminder_time: "🕉️ দৈনিক সাধনা রিমাইন্ডার সময়", on_label: "অন (ON)", cat_all: "সব", cat_peace: "🕊️ মানসিক শান্তি", cat_wealth: "💰 সম্পদ", cat_study: "🎓 পড়াশোনা ও স্মৃতিশক্তি", cat_health: "🛡️ স্বাস্থ্য", cat_energy: "🥁 শক্তি", slot_sub_start: "সেশনের শুরুতে প্লে হয়", slot_sub_mid: "মোট জপের ঠিক অর্ধেকে (50%) প্লে হয়", slot_sub_last: "সেশনের শেষে প্লে হয়", slot_lbl_mantra: "মূল মন্ত্র অডিও", slot_sub_mantra: "লুপ হওয়ার অডিও (অথবা 🎙️ Rec চেপে কণ্ঠ রেকর্ড করুন)", auto_title: "⏱️ অটো-কাউন্ট ক্যালকুলেটর (Time Mode)", auto_sub: "OFF: সংখ্যা | ON: নির্বাচিত সময় চলবে", select_min: "সময় নির্বাচন করুন (Minutes):", lbl_reps: "মন্ত্র সংখ্যা (Count)", lbl_break_every: "কতবার পর বিরতি?", lbl_break_sec: "বিরতির সময় (সেকেন্ড)", lbl_silence: "মন্ত্রের মাঝে ফাঁকা সময় (Sec)", lbl_fallback: "প্রতি মন্ত্রের আনুমানিক সেকেন্ড", ph_heading: "পেজের নাম লিখুন", ph_note: "এই মন্ত্রের উপকারিতা / নোট এখানে লিখুন...", player_target: "লক্ষ্য (Reps):", japamala_title: "📿 ডিজিটাল জপমালা (এখানে ট্যাপ করুন)", japamala_sub: "অডিও ছাড়া নীরব জপের জন্য এখানে চাপুন", tanpura_title: "🎶 ব্যাকগ্রাউন্ড তানপুরা / 432Hz ওম শ্রুতি", vol_lbl: "ভলিউম:", player_auto_title: "⏱️ অটো-কাউন্ট টাইম মোড", player_auto_sub: "OFF: সাধারণ গণনা | ON: নির্বাচিত সময়", sleep_title: "😴 স্লিপ টাইমার (Auto Pause):", ready_txt: "প্রস্তুত"
+      },
+      or: {
+        new_page: "+ ନୂଆ ପୃଷ୍ଠା", tab_home: "📅 ଆଜି", tab_library: "📚 ଲାଇବ୍ରେରୀ", tab_setup: "⚙ ସେଟଅପ୍", tab_player: "🎵 ପ୍ଲେୟାର", tab_settings: "🛠 ସେଟିଂସ୍",
+        today_sub: "ଆଜିର ଜପ ଓ ଅଡିଓ ପୃଷ୍ଠା", daily_quote_title: "✨ ଆଜିର ସୁବିଚାର", next_quote: "ପରବର୍ତ୍ତୀ ↻", share_quote: "ସେୟାର୍",
+        resume_title: "⏸ ଅଟକିଥିବା ସ୍ଥାନରୁ ଆରମ୍ଭ କରନ୍ତୁ", resume_btn: "▶ ଜାରି ରଖନ୍ତୁ", saved_pages: "ସେଭ୍ ହୋଇଥିବା ମନ୍ତ୍ର ପୃଷ୍ଠା",
+        lib_title: "🌐 ୱେବ୍ ମନ୍ତ୍ର ଲାଇବ୍ରେରୀ", lib_sub: "4-ଅଡିଓ ମନ୍ତ୍ର ସେଟ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+        setup_heading: "ପୃଷ୍ଠା ଶୀର୍ଷକ ଓ ନୋଟ୍", setup_slots: "1, 2, 3 ଅଡିଓ ଫାଇଲ୍", setup_main: "4. ମୁଖ୍ୟ ମନ୍ତ୍ର ଅଡିଓ",
+        setup_total: "ମୋଟ ସମୟ", setup_bal: "ବାକି ସମୟ", save_page: "💾 ସେଭ୍ କରନ୍ତୁ", save_start: "▶ ସେଭ୍ ଓ ଆରମ୍ଭ କରନ୍ତୁ",
+        theme_title: "ଆପ୍ ଥିମ୍", lang_title: "ଭାଷା (12 Indian Languages)", settings_title: "ଅଡିଓ ଓ ବ୍ୟାକଅପ୍ ସେଟିଂସ୍",
+        speed_label: "ଗତି (Playback Speed)", exact_save: "ଅଟକିଥିବା ସେକେଣ୍ଡ ସେଭ୍ କରନ୍ତୁ",
+        keep_screen: "ସ୍କ୍ରିନ୍ ଚାଲୁ ରଖନ୍ତୁ", bg_play: "ସ୍କ୍ରିନ୍ ବନ୍ଦ ଥିଲେ ବି ପ୍ଲେ କରନ୍ତୁ",
+        export_btn: "⬇ ବ୍ୟାକଅପ୍ ଡାଉନଲୋଡ୍ (.json)", import_btn: "⬆ ବ୍ୟାକଅପ୍ ରିଷ୍ଟୋର୍ (.json)", reset_all: "🗑 ସବୁ ଡାଟା ରିସେଟ୍ କରନ୍ତୁ", from_lib: "+ ଲାଇବ୍ରେରୀରୁ", btn_edit: "✏ ଏଡିଟ୍", btn_start: "▶ ଆରମ୍ଭ", sync_web: "🔄 ୱେବ୍ ପୃଷ୍ଠା ଲୋଡ୍ କରନ୍ତୁ", default_sets: "ଡିଫଲ୍ଟ ସେଟ୍", dl_add: "⬇ ଡାଉନଲୋଡ୍ ଓ ଯୋଡ଼ନ୍ତୁ", pick_file: "📁 ଫାଇଲ୍ ବାଛନ୍ତୁ", pick_mantra: "📁 ମନ୍ତ୍ର ବାଛନ୍ତୁ", btn_update: "✓ ବଦଳାନ୍ତୁ", alarm_title: "⏰ ମନ୍ତ୍ର ଆଲାର୍ମ ଓ ରିମାଇଣ୍ଡର", alarm_time: "ସକାଳର ମନ୍ତ୍ର ଆଲାର୍ମ ସମୟ", alarm_page: "ଆଲାର୍ମ ପାଇଁ ମନ୍ତ୍ର ପୃଷ୍ଠା:", reminder_time: "🕉️ ଦୈନିକ ସାଧନା ରିମାଇଣ୍ଡର ସମୟ", on_label: "ଅନ୍ (ON)", cat_all: "ସବୁ", cat_peace: "🕊️ ମାନସିକ ଶାନ୍ତି", cat_wealth: "💰 ସମ୍ପଦ", cat_study: "🎓 ପାଠ ଓ ସ୍ମରଣଶକ୍ତି", cat_health: "🛡️ ସ୍ୱାସ୍ଥ୍ୟ", cat_energy: "🥁 ଶକ୍ତି", slot_sub_start: "ସେସନ୍ ଆରମ୍ଭରେ ପ୍ଲେ ହୁଏ", slot_sub_mid: "ମୋଟ ଜପର ଅଧାରେ (50%) ପ୍ଲେ ହୁଏ", slot_sub_last: "ସେସନ୍ ଶେଷରେ ପ୍ଲେ ହୁଏ", slot_lbl_mantra: "ମୁଖ୍ୟ ମନ୍ତ୍ର ଅଡିଓ", slot_sub_mantra: "ଲୁପ୍ ହେଉଥିବା ଅଡିଓ (କିମ୍ବା 🎙️ Rec ଦବାଇ ରେକର୍ଡ କରନ୍ତୁ)", auto_title: "⏱️ ଅଟୋ-କାଉଣ୍ଟ କ୍ୟାଲକୁଲେଟର (Time Mode)", auto_sub: "OFF: ସଂଖ୍ୟା | ON: ବଛାଯାଇଥିବା ସମୟ ଚାଲିବ", select_min: "ସମୟ ବାଛନ୍ତୁ (Minutes):", lbl_reps: "ମନ୍ତ୍ର ସଂଖ୍ୟା (Count)", lbl_break_every: "କେତେ ଥର ପରେ ବ୍ରେକ୍?", lbl_break_sec: "ବ୍ରେକ୍ ସମୟ (ସେକେଣ୍ଡ)", lbl_silence: "ମନ୍ତ୍ର ମଝିରେ ଗ୍ୟାପ୍ (Sec)", lbl_fallback: "ପ୍ରତି ମନ୍ତ୍ରର ଆନୁମାନିକ ସେକେଣ୍ଡ", ph_heading: "ପୃଷ୍ଠାର ନାମ ଲେଖନ୍ତୁ", ph_note: "ଏହି ମନ୍ତ୍ରର ଉପକାରିତା / ନୋଟ୍ ଏଠାରେ ଲେଖନ୍ତୁ...", player_target: "ଲକ୍ଷ୍ୟ (Reps):", japamala_title: "📿 ଡିଜିଟାଲ୍ ଜପମାଳା (ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ)", japamala_sub: "ଅଡିଓ ବିନା ନୀରବ ଜପ ପାଇଁ ଏଠାରେ ଦବାନ୍ତୁ", tanpura_title: "🎶 ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ତାନପୁରା / 432Hz ଓମ୍ ଶ୍ରୁତି", vol_lbl: "ଭଲ୍ୟୁମ୍:", player_auto_title: "⏱️ ଅଟୋ-କାଉଣ୍ଟ ଟାଇମ୍ ମୋଡ୍", player_auto_sub: "OFF: ସାଧାରଣ ଗଣନା | ON: ବଛାଯାଇଥିବା ସମୟ", sleep_title: "😴 ସ୍ଲିପ୍ ଟାଇମର୍ (Auto Pause):", ready_txt: "ପ୍ରସ୍ତୁତ"
+      },
+      pa: {
+        new_page: "+ ਨਵਾਂ ਪੰਨਾ", tab_home: "📅 ਅੱਜ", tab_library: "📚 ਲਾਇਬ੍ਰੇਰੀ", tab_setup: "⚙ ਸੈੱਟਅੱਪ", tab_player: "🎵 ਪਲੇਅਰ", tab_settings: "🛠 ਸੈਟਿੰਗਾਂ",
+        today_sub: "ਅੱਜ ਦਾ ਜਾਪ ਅਤੇ ਆਡੀਓ ਪੰਨੇ", daily_quote_title: "✨ ਅੱਜ ਦਾ ਵਿਚਾਰ", next_quote: "ਅੱਗੇ ↻", share_quote: "ਸ਼ੇਅਰ",
+        resume_title: "⏸ ਰੁਕੀ ਹੋਈ ਥਾਂ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ", resume_btn: "▶ ਜਾਰੀ ਰੱਖੋ", saved_pages: "ਸੇਵ ਕੀਤੇ ਮੰਤਰ ਪੰਨੇ",
+        lib_title: "🌐 ਵੈੱਬ ਮੰਤਰ ਲਾਇਬ੍ਰੇਰੀ", lib_sub: "4-ਆਡੀਓ ਮੰਤਰ ਸੈੱਟ ਡਾਊਨਲੋਡ ਕਰੋ",
+        setup_heading: "ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਨੋਟ", setup_slots: "1, 2, 3 ਆਡੀਓ ਫਾਈਲਾਂ", setup_main: "4. ਮੁੱਖ ਮੰਤਰ ਆਡੀਓ",
+        setup_total: "ਕੁੱਲ ਸਮਾਂ", setup_bal: "ਬਾਕੀ ਸਮਾਂ", save_page: "💾 ਸੇਵ ਕਰੋ", save_start: "▶ ਸੇਵ ਅਤੇ ਸ਼ੁਰੂ ਕਰੋ",
+        theme_title: "ਐਪ ਥੀਮ", lang_title: "ਭਾਸ਼ਾ (12 Indian Languages)", settings_title: "ਆਡੀਓ ਅਤੇ ਬੈਕਅੱਪ ਸੈਟਿੰਗਾਂ",
+        speed_label: "ਰਫ਼ਤਾਰ (Playback Speed)", exact_save: "ਰੁਕੀ ਹੋਈ ਸਕਿੰਟ ਸੇਵ ਕਰੋ",
+        keep_screen: "ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖੋ", bg_play: "ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ ਤੇ ਵੀ ਚਲਾਓ",
+        export_btn: "⬇ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ (.json)", import_btn: "⬆ ਬੈਕਅੱਪ ਰੀਸਟੋਰ (.json)", reset_all: "🗑 ਸਾਰਾ ਡਾਟਾ ਰੀਸੈਟ ਕਰੋ", from_lib: "+ ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ", btn_edit: "✏ ਐਡਿਟ", btn_start: "▶ ਸ਼ੁਰੂ", sync_web: "🔄 ਵੈੱਬ ਪੰਨਾ ਲੋਡ ਕਰੋ", default_sets: "ਡਿਫਾਲਟ ਸੈੱਟ", dl_add: "⬇ ਡਾਊਨਲੋਡ ਅਤੇ ਸ਼ਾਮਲ ਕਰੋ", pick_file: "📁 ਫਾਈਲ ਚੁਣੋ", pick_mantra: "📁 ਮੰਤਰ ਚੁਣੋ", btn_update: "✓ ਬਦਲੋ", alarm_title: "⏰ ਮੰਤਰ ਅਲਾਰਮ ਅਤੇ ਰੀਮਾਈਂਡਰ", alarm_time: "ਸਵੇਰ ਦਾ ਮੰਤਰ ਅਲਾਰਮ ਸਮਾਂ", alarm_page: "ਅਲਾਰਮ ਲਈ ਮੰਤਰ ਪੰਨਾ:", reminder_time: "🕉️ ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਰੀਮਾਈਂਡਰ ਸਮਾਂ", on_label: "ਚਾਲੂ (ON)", cat_all: "ਸਾਰੇ", cat_peace: "🕊️ ਮਾਨਸਿਕ ਸ਼ਾਂਤੀ", cat_wealth: "💰 ਦੌਲਤ", cat_study: "🎓 ਪੜ੍ਹਾਈ ਅਤੇ ਯਾਦਦਾਸ਼ਤ", cat_health: "🛡️ ਸਿਹਤ", cat_energy: "🥁 ਊਰਜਾ", slot_sub_start: "ਸੈਸ਼ਨ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਚੱਲਦਾ ਹੈ", slot_sub_mid: "ਕੁੱਲ ਦੁਹਰਾਅ ਦੇ ਅੱਧ (50%) ਤੇ ਚੱਲਦਾ ਹੈ", slot_sub_last: "ਸੈਸ਼ਨ ਦੇ ਅੰਤ ਵਿੱਚ ਚੱਲਦਾ ਹੈ", slot_lbl_mantra: "ਮੁੱਖ ਮੰਤਰ ਆਡੀਓ", slot_sub_mantra: "ਲੂਪ ਹੋਣ ਵਾਲੀ ਆਡੀਓ (ਜਾਂ 🎙️ Rec ਦਬਾ ਕੇ ਰਿਕਾਰਡ ਕਰੋ)", auto_title: "⏱️ ਆਟੋ-ਕਾਊਂਟ ਕੈਲਕੁਲੇਟਰ (Time Mode)", auto_sub: "OFF: ਗਿਣਤੀ | ON: ਚੁਣਿਆ ਹੋਇਆ ਸਮਾਂ ਚੱਲੇਗਾ", select_min: "ਸਮਾਂ ਚੁਣੋ (Minutes):", lbl_reps: "ਮੰਤਰ ਗਿਣਤੀ (Count)", lbl_break_every: "ਕਿੰਨੀ ਵਾਰ ਬਾਅਦ ਬ੍ਰੇਕ?", lbl_break_sec: "ਬ੍ਰੇਕ ਸਮਾਂ (ਸਕਿੰਟ)", lbl_silence: "ਮੰਤਰਾਂ ਵਿਚਕਾਰ ਗੈਪ (Sec)", lbl_fallback: "ਇੱਕ ਮੰਤਰ ਦੇ ਅੰਦਾਜ਼ਨ ਸਕਿੰਟ", ph_heading: "ਪੰਨੇ ਦਾ ਨਾਮ ਲਿਖੋ", ph_note: "ਇਸ ਮੰਤਰ ਦੇ ਫਾਇਦੇ / ਨੋਟ ਇੱਥੇ ਲਿਖੋ...", player_target: "ਟੀਚਾ (Reps):", japamala_title: "📿 ਡਿਜੀਟਲ ਜਪਮਾਲਾ (ਇੱਥੇ ਟੈਪ ਕਰੋ)", japamala_sub: "ਆਡੀਓ ਤੋਂ ਬਿਨਾਂ ਮੌਨ ਜਾਪ ਲਈ ਇੱਥੇ ਦਬਾਓ", tanpura_title: "🎶 ਬੈਕਗ੍ਰਾਊਂਡ ਤਾਨਪੁਰਾ / 432Hz ਓਮ ਸ਼ਰੁਤੀ", vol_lbl: "ਆਵਾਜ਼:", player_auto_title: "⏱️ ਆਟੋ-ਕਾਊਂਟ ਟਾਈਮ ਮੋਡ", player_auto_sub: "OFF: ਆਮ ਗਿਣਤੀ | ON: ਚੁਣਿਆ ਹੋਇਆ ਸਮਾਂ", sleep_title: "😴 ਸਲੀਪ ਟਾਈਮਰ (Auto Pause):", ready_txt: "ਤਿਆਰ ਹੈ"
+      },
+      sa: {
+        new_page: "+ नूतनं पृष्ठम्", tab_home: "📅 अद्य", tab_library: "📚 पुस्तकालयः", tab_setup: "⚙ व्यवस्थापनम्", tab_player: "🎵 वादकः", tab_settings: "🛠 विन्यासः",
+        today_sub: "अद्यतनः जपः एवं श्राव्य-पृष्ठानि", daily_quote_title: "✨ अद्यतनं सुभाषितम्", next_quote: "अग्रिमम् ↻", share_quote: "संविभज",
+        resume_title: "⏸ यत्र स्थगितं ततः आरभस्व", resume_btn: "▶ अनुवर्तय", saved_pages: "रक्षितानि मन्त्र-पृष्ठानि",
+        lib_title: "🌐 जाल-मन्त्र-पुस्तकालयः", lib_sub: "4-श्राव्य-मन्त्र-समूहान् अवापयन्तु",
+        setup_heading: "पृष्ठ-शीर्षकं एवं टिप्पणी", setup_slots: "1, 2, 3 श्राव्य-सञ्चिकाः", setup_main: "4. मुख्य-मन्त्र-श्राव्यम्",
+        setup_total: "संपूर्णः समयः", setup_bal: "अवशिष्टः समयः", save_page: "💾 रक्षतु", save_start: "▶ रक्षित्वा आरभस्व",
+        theme_title: "अनुप्रयोग-वर्णाः", lang_title: "भाषा (12 Indian Languages)", settings_title: "श्राव्य एवं रक्षण-विन्यासः",
+        speed_label: "गतिः (Playback Speed)", exact_save: "स्थगित-क्षणं रक्षतु",
+        keep_screen: "पटलं प्रकाशितं स्थापयतु", bg_play: "पटले पिहिते अपि वादयतु",
+        export_btn: "⬇ रक्षित-प्रतिलिपिम् अवापयतु (.json)", import_btn: "⬆ पुनः स्थापयतु (.json)", reset_all: "🗑 सर्वं पुनः स्थापयतु", from_lib: "+ पुस्तकालयात्", btn_edit: "✏ सम्पादय", btn_start: "▶ आरभस्व", sync_web: "🔄 जाल-पृष्ठं आनयतु", default_sets: "मूल-समूहाः", dl_add: "⬇ अवाप्य योजयतु", pick_file: "📁 सञ्चिकां चिनोतु", pick_mantra: "📁 मन्त्रं चिनोतु", btn_update: "✓ परिवर्तयतु", alarm_title: "⏰ मन्त्र-सङ्केतः एवं स्मरणम्", alarm_time: "प्रातःकालिकः मन्त्र-सङ्केत-समयः", alarm_page: "सङ्केतार्थं मन्त्र-पृष्ठम्:", reminder_time: "🕉️ दैनन्दिन-साधना-स्मरण-समयः", on_label: "चालितम् (ON)", cat_all: "सर्वे", cat_peace: "🕊️ मनःशान्तिः", cat_wealth: "💰 सम्पत्तिः", cat_study: "🎓 अध्ययनं स्मृतिश्च", cat_health: "🛡️ आरोग्यम्", cat_energy: "🥁 ऊर्जा", slot_sub_start: "सत्रस्य आरम्भे वाद्यते", slot_sub_mid: "आवृत्तीनाम् अर्धे (50%) वाद्यते", slot_sub_last: "सत्रस्य अन्ते वाद्यते", slot_lbl_mantra: "मुख्य-मन्त्र-श्राव्यम्", slot_sub_mantra: "पुनरावृत्ति-श्राव्यम् (अथवा 🎙️ Rec द्वारा ध्वनिं सङ्ग्रहीतु)", auto_title: "⏱️ स्वयम्-गणकः (Time Mode)", auto_sub: "OFF: आवृत्तयः | ON: चित-समयः वाद्यते", select_min: "समयं चिनोतु (Minutes):", lbl_reps: "मन्त्र-आवृत्तयः (Count)", lbl_break_every: "कति आवृत्तीनां पश्चात् विरामः?", lbl_break_sec: "विराम-समयः (क्षणेषु)", lbl_silence: "मन्त्राणां मध्ये अवकाशः (Sec)", lbl_fallback: "प्रति-मन्त्रम् अनुमानित-क्षणाः", ph_heading: "पृष्ठ-नाम लिखतु", ph_note: "अस्य मन्त्रस्य लाभाः / टिप्पणी...", player_target: "लक्ष्यम् (Reps):", japamala_title: "📿 अङ्क-जपमाला (अत्र स्पृशतु)", japamala_sub: "श्राव्यं विना मौन-जपार्थम् अत्र स्पृशतु", tanpura_title: "🎶 पृष्ठभूमि-तम्बूरा / 432Hz ॐ श्रुतिः", vol_lbl: "ध्वनि-मानम्:", player_auto_title: "⏱️ स्वयम्-गणक-समय-प्रकारः", player_auto_sub: "OFF: सामान्य-गणना | ON: चित-समयः", sleep_title: "😴 निद्रा-समय-यन्त्रम् (Auto Pause):", ready_txt: "सज्जम्"
+      }
+    };
+
+    const QUOTES = {
+      te: [
+        { text: "నిశ్శబ్దంగా చేసే నిరంతర మంత్ర జపం మనసులోని అశాంతిని తొలగించి అపారమైన ఆత్మశక్తిని ఇస్తుంది.", author: "ఆధ్యాత్మిక సూక్తి" },
+        { text: "నీ కర్తవ్యాన్ని శ్రద్ధతో నిర్వర్తించు, ఫలితం గురించి ఆందోళన చెందకు.", author: "భగవద్గీత" },
+        { text: "ఉదయాన్నే ప్రశాంతమైన మనసుతో చేసే 108 సార్లు జపం రోజంతా సానుకూల శక్తిని నింపుతుంది.", author: "సాధన వాణి" },
+        { text: "మనసును జయించినవాడే నిజమైన విజేత; ఏకాగ్రతకు మించిన తపస్సు లేదు.", author: "వివేక వాణి" },
+        { text: "చదువు, జ్ఞాపకశక్తి మరియు బుద్ధి వికాసానికి ప్రశాంతమైన ఏకాగ్రతే మొదటి మెట్టు.", author: "సరస్వతీ తత్వం" }
+      ],
+      hi: [
+        { text: "निरंतर और शांत मन से किया गया मंत्र जप मन के सारे भय और अशांति को दूर कर देता है।", author: "आध्यात्मिक वाणी" },
+        { text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन — अपना कर्म पूरी निष्ठा से करें।", author: "श्रीमद्भगवद्गीता" },
+        { text: "मन को जीतने वाला ही सच्चा विजेता है; एकाग्रता से बड़ा कोई तप नहीं।", author: "सुविचार" }
+      ],
+      en: [
+        { text: "Silent, consistent mantra chanting dissolves inner restlessness and awakens clarity.", author: "Spiritual Wisdom" },
+        { text: "You have the right to perform your duty, without attachment to the fruits of action.", author: "Bhagavad Gita" },
+        { text: "108 repetitions with pure focus can transform your energy for the entire day.", author: "Sadhana Insight" }
+      ]
+    };
+
+    const WEB_CATEGORIES = [
+      { code: "ALL", label: "అన్నీ (All)" },
+      { code: "PEACE", label: "🕊️ మనశ్శాంతి" },
+      { code: "WEALTH", label: "💰 సంపద & దరిద్ర నివారణ" },
+      { code: "STUDY", label: "🎓 చదువు & జ్ఞాపకశక్తి" },
+      { code: "HEALTH", label: "🛡️ ఆరోగ్యం & రక్షణ" },
+      { code: "ENERGY", label: "🥁 ఉత్సాహం & దప్పు" }
+    ];
+
+    const DEFAULT_WEB_PACKS = [
+      {
+        packId: "web_peace_108", addedDate: "2026-12-25", price: 49,
+        category: "PEACE",
+        title: "🕊️ ప్రశాంతత & మనశ్శాంతి మంత్ర సెట్ (108x)",
+        description: "మానసిక ఒత్తిడి, ఆందోళన తగ్గి గాఢమైన మనశ్శాంతి కలగడానికి: Start శంఖనాదం + 50% వద్ద గుడి గంట + చివర్లో శాంతి మంత్రం.",
+        reps: 108, breakEvery: 27, breakSec: 60, fallbackSec: 12, silenceGapSec: 1,
+        startAudioName: "1_Shankha_Start.mp3", middleAudioName: "2_Temple_Bell_50pct.mp3",
+        lastAudioName: "3_Om_Shanti_End.mp3", mantraAudioName: "4_Om_Namah_Shivaya_Main.mp3"
+      },
+      {
+        packId: "web_wealth_108", addedDate: "2026-12-20", price: 99,
+        category: "WEALTH",
+        title: "💰 దరిద్ర నివారణ & ఐశ్వర్య ప్రాప్తి సెట్ (108x)",
+        description: "ఆర్థిక ఇబ్బందులు తొలగి సంపద, శుభం కలగడానికి ప్రత్యేకంగా రూపొందించిన 4-ఆడియో మహాలక్ష్మీ & కుబేర మంత్ర సెట్.",
+        reps: 108, breakEvery: 27, breakSec: 90, fallbackSec: 15, silenceGapSec: 0,
+        startAudioName: "1_Lakshmi_Avahanam.mp3", middleAudioName: "2_Kanakadhara_Bell.mp3",
+        lastAudioName: "3_Mangala_Harathi.mp3", mantraAudioName: "4_Shreem_Mahalakshmi_Mantra.mp3"
+      },
+      {
+        packId: "web_study_108", addedDate: "2026-11-10", price: 49,
+        category: "STUDY",
+        title: "🎓 చదువు & జ్ఞాపకశక్తి వృద్ధి మంత్ర సెట్ (108x)",
+        description: "విద్యార్థులకు ఏకాగ్రత, జ్ఞాపకశక్తి మరియు బుద్ధి వికాసం పెరగడానికి సరస్వతీ & హయగ్రీవ బీజాక్షర మంత్ర సెట్.",
+        reps: 108, breakEvery: 36, breakSec: 60, fallbackSec: 10, silenceGapSec: 2,
+        startAudioName: "1_Ganapati_Prarthana.mp3", middleAudioName: "2_Focus_Chime_50pct.mp3",
+        lastAudioName: "3_Saraswati_Slokam_End.mp3", mantraAudioName: "4_Aim_Saraswatyai_Namaha.mp3"
+      },
+      {
+        packId: "web_energy_dappu_108", addedDate: "2026-10-15", price: 59,
+        category: "ENERGY",
+        title: "🥁 దప్పు & మహాశక్తి ఉత్సాహ మంత్ర సెట్ (108x)",
+        description: "బద్ధకం, నిరుత్సాహం వీడి అపారమైన ధైర్యం, శక్తి కలగడానికి వీరభద్ర & దుర్గా మంత్ర సెట్ (దప్పు రిథమ్ తో).",
+        reps: 108, breakEvery: 27, breakSec: 45, fallbackSec: 10, silenceGapSec: 0,
+        startAudioName: "1_Dappu_Beat_Intro.mp3", middleAudioName: "2_Power_Drum_Mid.mp3",
+        lastAudioName: "3_Victory_Conch_End.mp3", mantraAudioName: "4_Dum_Durgayai_Main.mp3"
+      },
+      {
+        packId: "web_health_54", addedDate: "2026-09-01", price: 79,
+        category: "HEALTH",
+        title: "🛡️ సంపూర్ణ ఆరోగ్యం & భయ నివారణ సెట్ (54x)",
+        description: "శారీరక, మానసిక ఆరోగ్యం మరియు రక్షణ కోసం మహామృత్యుంజయ & ధన్వంతరి 4-ఆడియో సెట్.",
+        reps: 54, breakEvery: 18, breakSec: 60, fallbackSec: 16, silenceGapSec: 1,
+        startAudioName: "1_Dhanvantari_Start.mp3", middleAudioName: "2_Healing_Bowl_50pct.mp3",
+        lastAudioName: "3_Arogya_Ashirvadam.mp3", mantraAudioName: "4_Maha_Mrityunjaya_Main.mp3"
+      }
+    ];
+
+    let state = {
+      pages: [],
+      currentPageId: null,
+      settings: {
+        speed: 1.0,
+        exactSave: true,
+        themeMode: "DARK",
+        languageCode: "te",
+        keepScreenOn: true,
+        backgroundPlay: true,
+        tanpuraEnabled: false,
+        tanpuraVolume: 0.25,
+        autoCountMode: false,
+        targetMinutes: 15
+      },
+      alarm: {
+        alarmEnabled: false,
+        alarmTime: "05:30",
+        alarmPageId: "page_1",
+        reminderEnabled: false,
+        reminderTime: "18:30"
+      },
+      session: {
+        pageId: null,
+        repDone: 0,
+        elapsedSec: 0,
+        stage: "IDLE",
+        breakRemaining: 0,
+        silenceRemaining: 0,
+        trackPosSec: 0,
+        isPlaying: false
+      }
+    };
+
+    const audioFilesMap = {};
+    let webPacks = [...DEFAULT_WEB_PACKS];
+    let selectedCategory = "ALL";
+    let quoteOffset = 0;
+
+    const APP_BENEFIT_QUOTE = {
+      te: { text: "SONIX MANTRA AI: 4-ఆడియో మంత్ర ప్యాక్స్, బ్యాక్‌గ్రౌండ్ స్టాండ్‌బై ప్లే, డిజిటల్ జపమాల, అలారం మరియు 432Hz తంబురాతో మీ నిత్య సాధనను మరింత సులభతరం & శక్తివంతం చేస్తుంది.", author: "✨ యాప్ ఉపయోగాలు" },
+      en: { text: "SONIX MANTRA AI: 4-audio mantra packs, background standby playback, digital japamala, alarm, and 432Hz tanpura drone to make your daily practice effortless and powerful.", author: "✨ App Benefits" },
+      hi: { text: "SONIX MANTRA AI: 4-ऑडियो मंत्र पैक, बैकग्राउंड स्टैंडबाय प्ले, डिजिटल जपमाला, अलार्म और 432Hz तानपुरा के साथ अपनी दैनिक साधना को और अधिक सहज बनाएं।", author: "✨ ऐप के लाभ" },
+      ta: { text: "SONIX MANTRA AI: 4-ஆடியோ மந்திரத் தொகுப்புகள், பின்னணி இயக்கம், டிஜிட்டல் ஜபமாலை, அலாரம் மற்றும் 432Hz தம்புராவுடன் உங்கள் தினசரி சாதனையை எளிதாக்குகிறது.", author: "✨ செயலி பயன்கள்" },
+      kn: { text: "SONIX MANTRA AI: 4-ಆಡಿಯೋ ಮಂತ್ರ ಪ್ಯಾಕ್‌ಗಳು, ಹಿನ್ನೆಲೆ ಪ್ಲೇಬ್ಯಾಕ್, ಡಿಜಿಟಲ್ ಜಪಮಾಲೆ, ಅಲಾರಾಂ ಮತ್ತು 432Hz ತಂಬೂರಿಯೊಂದಿಗೆ ನಿಮ್ಮ ದೈನಂದಿನ ಸಾಧನೆಯನ್ನು ಸುಲಭಗೊಳಿಸುತ್ತದೆ.", author: "✨ ಆಪ್ ಪ್ರಯೋಜನಗಳು" },
+      ml: { text: "SONIX MANTRA AI: 4-ഓഡിയോ മന്ത്ര പായ്ക്കുകൾ, പശ്ചാത്തല പ്ലേബാക്ക്, ഡിജിറ്റൽ ജപമാല, അലാറം, 432Hz തംബുരു എന്നിവയിലൂടെ നിങ്ങളുടെ ദൈനംദിന സാധന എളുപ്പമാക്കുന്നു.", author: "✨ ആപ്പ് ഗുണങ്ങൾ" },
+      mr: { text: "SONIX MANTRA AI: 4-ऑडिओ मंत्र पॅक्स, बॅकग्राउंड प्लेबॅक, डिजिटल जपमाळ, अलार्म आणि 432Hz तानपुऱ्यासह तुमची दैनिक साधना अधिक प्रभावी करा.", author: "✨ अॅपचे फायदे" },
+      gu: { text: "SONIX MANTRA AI: 4-ઓડિયો મંત્ર પેક્સ, બેકગ્રાઉન્ડ પ્લેબેક, ડિજિટલ જપમાળા, એલાર્મ અને 432Hz તાનપુરા સાથે તમારી દૈનિક સાધનાને સરળ બનાવો.", author: "✨ એપના ફાયદા" },
+      bn: { text: "SONIX MANTRA AI: 4-অডিও মন্ত্র প্যাক, ব্যাকগ্রাউন্ড প্লেব্যাক, ডিজিটাল জপমালা, অ্যালার্ম এবং 432Hz তানপুরার মাধ্যমে আপনার দৈনিক সাধনা সহজ করুন।", author: "✨ অ্যাপের সুবিধা" },
+      or: { text: "SONIX MANTRA AI: 4-ଅଡିଓ ମନ୍ତ୍ର ପ୍ୟାକ୍, ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ପ୍ଲେବ୍ୟାକ୍, ଡିଜିଟାଲ୍ ଜପମାଳା, ଆଲାର୍ମ ଏବଂ 432Hz ତାନପୁରା ସହିତ ଆପଣଙ୍କ ଦୈନିକ ସାଧନାକୁ ସହଜ କରନ୍ତୁ।", author: "✨ ଆପ୍ ଲାଭ" },
+      pa: { text: "SONIX MANTRA AI: 4-ਆਡੀਓ ਮੰਤਰ ਪੈਕ, ਬੈਕਗ੍ਰਾਊਂਡ ਪਲੇਬੈਕ, ਡਿਜੀਟਲ ਜਪਮਾਲਾ, ਅਲਾਰਮ ਅਤੇ 432Hz ਤਾਨਪੁਰਾ ਨਾਲ ਆਪਣੀ ਰੋਜ਼ਾਨਾ ਸਾਧਨਾ ਨੂੰ ਆਸਾਨ ਬਣਾਓ।", author: "✨ ਐਪ ਦੇ ਫਾਇਦੇ" },
+      sa: { text: "SONIX MANTRA AI: 4-श्राव्य-मन्त्र-समूहाः, पृष्ठभूमि-वादनम्, अङ्क-जपमाला, सङ्केतः, 432Hz तम्बूरा च भवतां दैनन्दिन-साधनां सरलां कुर्वन्ति।", author: "✨ अनुप्रयोग-लाभाः" }
+    };
+
+    let showAppBenefitCard = false;
+    let quoteRotateTimer = null;
+
+    function startQuoteAutoRotate() {
+      if (quoteRotateTimer) clearInterval(quoteRotateTimer);
+      quoteRotateTimer = setInterval(() => {
+        showAppBenefitCard = !showAppBenefitCard;
+        renderDailyQuote();
+      }, 6000); // ప్రతి 6 సెకన్లకు కోట్ <-> యాప్ ఉపయోగాలు మారుతాయి
+    }
+
+    let sleepRemainingSec = 0;
+    let tickInterval = null;
+    let activeStepTimer = null;
+    let dbInstance = null;
+    let wakeLockSentinel = null;
+
+    // Voice Recorder Variables
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordingSlot = null;
+
+    // Tanpura Drone AudioContext
+    let droneCtx = null;
+    let droneGain = null;
+
+    // ==========================================
+    // INDEXED DB FOR PERSISTENT AUDIO BLOBS
+    // ==========================================
+    function openAudioDB() {
+      return new Promise((resolve) => {
+        if (dbInstance) return resolve(dbInstance);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+          };
+          req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function saveBlobToDB(key, blob) {
+      const db = await openAudioDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(blob, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    async function restoreAllBlobsFromDB() {
+      const db = await openAudioDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              if (cursor.value && !audioFilesMap[cursor.key]) {
+                audioFilesMap[cursor.key] = URL.createObjectURL(cursor.value);
+              }
+              cursor.continue();
+            } else resolve(true);
+          };
+          req.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    // ==========================================
+    // WAKE LOCK (SCREEN ALWAYS ON)
+    // ==========================================
+    async function manageWakeLock(shouldKeepOn) {
+      try {
+        if (shouldKeepOn && state.settings.keepScreenOn && "wakeLock" in navigator) {
+          if (!wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+          }
+        } else if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // STANDBY / BACKGROUND PLAYBACK (MEDIA SESSION + KEEP-ALIVE)
+    // ==========================================
+    let keepAliveReady = false;
+    function createSilentWavDataUri() {
+      // 1-second silent PCM WAV (8kHz, 8-bit mono) to keep mobile browsers alive in standby
+      const sampleRate = 8000;
+      const numSamples = sampleRate;
+      const buffer = new ArrayBuffer(44 + numSamples);
+      const view = new DataView(buffer);
+      const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate, true);
+      view.setUint16(32, 1, true);
+      view.setUint16(34, 8, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples, true);
+      for (let i = 0; i < numSamples; i++) view.setUint8(44 + i, 128);
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
+
+    function startBackgroundKeepAlive() {
+      if (state.settings.backgroundPlay === false) return;
+      try {
+        const ka = document.getElementById("keepAliveAudio");
+        if (!ka) return;
+        if (!keepAliveReady) {
+          ka.src = createSilentWavDataUri();
+          ka.volume = 0.01;
+          keepAliveReady = true;
+        }
+        ka.play().catch(() => {});
+        updateMediaSessionMetadata();
+      } catch (e) {}
+    }
+
+    function stopBackgroundKeepAlive() {
+      try {
+        const ka = document.getElementById("keepAliveAudio");
+        if (ka && !ka.paused) ka.pause();
+        if ("mediaSession" in navigator) {
+          navigator.mediaSession.playbackState = "paused";
+        }
+      } catch (e) {}
+    }
+
+    function updateMediaSessionMetadata() {
+      if (!("mediaSession" in navigator)) return;
+      try {
+        const page = getCurrentPage();
+        const rep = (state.session.pageId === page.id) ? state.session.repDone : 0;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: page ? page.heading : "SONIX MANTRA AI",
+          artist: `Repetition ${rep} / ${page ? page.reps : 108}`,
+          album: "SONIX MANTRA AI"
+        });
+        navigator.mediaSession.playbackState = state.session.isPlaying ? "playing" : "paused";
+        navigator.mediaSession.setActionHandler("play", () => {
+          if (!state.session.isPlaying) startOrResumePlayback();
+        });
+        navigator.mediaSession.setActionHandler("pause", () => {
+          if (state.session.isPlaying) pausePlayback();
+        });
+        navigator.mediaSession.setActionHandler("stop", () => {
+          pausePlayback();
+        });
+      } catch (e) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.session.isPlaying) {
+        manageWakeLock(true);
+        if (state.settings.backgroundPlay !== false) {
+          startBackgroundKeepAlive();
+        }
+        if (droneCtx && droneCtx.state === "suspended" && state.settings.tanpuraEnabled) {
+          droneCtx.resume().catch(() => {});
+        }
+      }
+    });
+
+    // ==========================================
+    // BACKGROUND TANPURA / 432Hz OM DRONE
+    // ==========================================
+    function toggleTanpuraDrone() {
+      const enabled = document.getElementById("tanpuraChk").checked;
+      state.settings.tanpuraEnabled = enabled;
+      document.getElementById("tanpuraVolRow").classList.toggle("hidden", !enabled);
+      persistState();
+      if (enabled) {
+        // చెక్‌బాక్స్ ఆన్ చేసిన వెంటనే స్పష్టంగా వినిపించేలా స్టార్ట్ చేయడం
+        startTanpuraAudio();
+      } else {
+        stopTanpuraAudio();
+      }
+    }
+
+    function updateTanpuraVolume(val) {
+      state.settings.tanpuraVolume = Number(val);
+      document.getElementById("tanpuraVolLabel").textContent = Math.round(val * 100) + "%";
+      if (droneGain && droneCtx) {
+        droneGain.gain.setTargetAtTime(Number(val) * 0.85, droneCtx.currentTime, 0.05);
+      }
+      persistState();
+    }
+
+    function startTanpuraAudio() {
+      if (!state.settings.tanpuraEnabled) return;
+      try {
+        if (!droneCtx) {
+          droneCtx = new (window.AudioContext || window.webkitAudioContext)();
+          droneGain = droneCtx.createGain();
+          droneGain.gain.value = (state.settings.tanpuraVolume || 0.25) * 0.85;
+          droneGain.connect(droneCtx.destination);
+
+          [136.1, 204.15, 272.2].forEach((freq, idx) => {
+            const osc = droneCtx.createOscillator();
+            const subGain = droneCtx.createGain();
+            osc.type = idx === 0 ? "sine" : "triangle";
+            osc.frequency.value = freq;
+            subGain.gain.value = idx === 0 ? 0.7 : (idx === 1 ? 0.35 : 0.2);
+            osc.connect(subGain);
+            subGain.connect(droneGain);
+            osc.start();
+          });
+        }
+        if (droneCtx.state === "suspended") {
+          droneCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function stopTanpuraAudio() {
+      try {
+        if (droneCtx && droneCtx.state === "running") {
+          droneCtx.suspend();
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // IN-APP VOICE RECORDER
+    // ==========================================
+    async function toggleVoiceRecord(slot) {
+      if (recordingSlot === slot) {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+        return;
+      }
+      if (recordingSlot) {
+        alert("ముందుగా ప్రస్తుతం జరుగుతున్న రికార్డింగ్ ఆపండి.");
+        return;
+      }
+      try {
+        pausePlayback();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        recordingSlot = slot;
+
+        const btn = document.getElementById("rec-btn-" + slot);
+        const box = document.getElementById("slot-box-" + slot);
+        btn.textContent = "⏹ Stop";
+        btn.className = "btn btn-danger";
+        box.classList.add("recording");
+        document.getElementById("name-" + slot).textContent = "🔴 వాయిస్ రికార్డ్ అవుతోంది... మాట్లాడండి!";
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          const page = getCurrentPage();
+          const key = `${page.id}_${slot}`;
+          if (audioFilesMap[key]) {
+            try { URL.revokeObjectURL(audioFilesMap[key]); } catch (e) {}
+          }
+          const url = URL.createObjectURL(blob);
+          audioFilesMap[key] = url;
+          const fileName = `Voice_${slot.toUpperCase()}.webm`;
+          page.files[slot] = fileName;
+          await saveBlobToDB(key, blob);
+
+          const tempAudio = new Audio(url);
+          tempAudio.addEventListener("loadedmetadata", () => {
+            if (isFinite(tempAudio.duration) && tempAudio.duration > 0) {
+              page.durations[slot] = Math.max(1, Math.round(tempAudio.duration));
+            } else {
+              page.durations[slot] = 5;
+            }
+            document.getElementById("name-" + slot).textContent = `${fileName} (${page.durations[slot]}s) ✅`;
+            updateSetupTimeDisplay(page);
+            persistState();
+          });
+
+          btn.textContent = "🎙️ Rec";
+          btn.className = "btn-ghost";
+          box.classList.remove("recording");
+          recordingSlot = null;
+        };
+
+        mediaRecorder.start();
+      } catch (err) {
+        recordingSlot = null;
+        alert("మైక్రోఫోన్ అనుమతి లేదు లేదా సపోర్ట్ లేదు: " + err.message);
+      }
+    }
+
+    // ==========================================
+    // THEME & LOCALIZATION
+    // ==========================================
+    function setThemeMode(mode) {
+      state.settings.themeMode = mode;
+      document.body.className = mode === "AMOLED" ? "theme-amoled" : (mode === "LIGHT" ? "theme-light" : "");
+      ["DARK", "AMOLED", "LIGHT"].forEach(m => {
+        const b = document.getElementById("theme-btn-" + m);
+        if (b) b.className = (m === mode) ? "btn" : "btn-ghost";
+      });
+      persistState();
+    }
+
+    function setLanguage(code) {
+      state.settings.languageCode = code;
+      applyLocalization();
+      renderLanguageGrid();
+      renderDailyQuote();
+      renderHome();
+      renderLibrary();
+      persistState();
+    }
+
+    function applyLocalization() {
+      const lang = state.settings.languageCode || "te";
+      const dict = I18N[lang] || I18N["en"] || I18N["te"];
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      setTxt("btnNewPage", dict.new_page);
+      setTxt("nav-home", dict.tab_home);
+      setTxt("nav-library", dict.tab_library);
+      setTxt("nav-setup", dict.tab_setup);
+      setTxt("nav-player", dict.tab_player);
+      setTxt("nav-settings", dict.tab_settings);
+      setTxt("todaySubLabel", dict.today_sub);
+      setTxt("dailyQuoteTitle", dict.daily_quote_title);
+      setTxt("btnNextQuote", dict.next_quote);
+      setTxt("btnShareQuote", dict.share_quote);
+      setTxt("resumeTitle", dict.resume_title);
+      setTxt("btnResumeSaved", dict.resume_btn);
+      setTxt("savedPagesTitle", dict.saved_pages);
+      setTxt("libTitle", dict.lib_title);
+      setTxt("libSub", dict.lib_sub);
+      setTxt("setupHeadingTitle", dict.setup_heading);
+      setTxt("setupSlotsTitle", dict.setup_slots);
+      setTxt("setupMainTitle", dict.setup_main);
+      setTxt("setupTotalLabel", dict.setup_total);
+      setTxt("setupBalLabel", dict.setup_bal);
+      setTxt("btnSavePage", dict.save_page);
+      setTxt("btnSaveStart", dict.save_start);
+      setTxt("themeTitle", dict.theme_title);
+      setTxt("langTitle", dict.lang_title);
+      setTxt("settingsTitle", dict.settings_title);
+      setTxt("speedLabel", dict.speed_label);
+      setTxt("exactSaveLabel", dict.exact_save);
+      setTxt("keepScreenLabel", dict.keep_screen);
+      setTxt("backgroundPlayLabel", dict.bg_play);
+      setTxt("btnExportBackup", dict.export_btn);
+      setTxt("btnImportBackupText", dict.import_btn);
+      setTxt("btnResetAll", dict.reset_all);
+      setTxt("btnFromLibrary", dict.from_lib);
+      setTxt("btnSyncWeb", dict.sync_web);
+      setTxt("btnDefaultSets", dict.default_sets);
+      setTxt("pick-lbl-start", dict.pick_file);
+      setTxt("pick-lbl-middle", dict.pick_file);
+      setTxt("pick-lbl-last", dict.pick_file);
+      setTxt("pick-lbl-mantra", dict.pick_mantra);
+      setTxt("btnPlayerUpdateReps", dict.btn_update);
+      setTxt("alarmSectionTitle", dict.alarm_title);
+      setTxt("alarmTimeLabel", dict.alarm_time);
+      setTxt("alarmPageLabel", dict.alarm_page);
+      setTxt("reminderTimeLabel", dict.reminder_time);
+      setTxt("alarmOnLabel", dict.on_label);
+      setTxt("reminderOnLabel", dict.on_label);
+      setTxt("slotSubStart", dict.slot_sub_start);
+      setTxt("slotSubMiddle", dict.slot_sub_mid);
+      setTxt("slotSubLast", dict.slot_sub_last);
+      setTxt("slotLblMantra", dict.slot_lbl_mantra);
+      setTxt("slotSubMantra", dict.slot_sub_mantra);
+      setTxt("setupAutoTitle", dict.auto_title);
+      setTxt("setupAutoSub", dict.auto_sub);
+      setTxt("setupSelectMinLbl", dict.select_min);
+      setTxt("lblRepsCount", dict.lbl_reps);
+      setTxt("lblBreakEvery", dict.lbl_break_every);
+      setTxt("lblBreakSec", dict.lbl_break_sec);
+      setTxt("lblSilenceGap", dict.lbl_silence);
+      setTxt("lblFallbackSec", dict.lbl_fallback);
+      const hIn = document.getElementById("pageHeadingInput");
+      if (hIn && dict.ph_heading) hIn.placeholder = dict.ph_heading;
+      const nIn = document.getElementById("pageNoteInput");
+      if (nIn && dict.ph_note) nIn.placeholder = dict.ph_note;
+      setTxt("playerTargetLbl", dict.player_target);
+      setTxt("playerTotalLbl", dict.setup_total);
+      setTxt("playerBalLbl", dict.setup_bal);
+      setTxt("japamalaTitle", dict.japamala_title);
+      setTxt("japamalaSub", dict.japamala_sub);
+      setTxt("tanpuraTitle", dict.tanpura_title);
+      setTxt("tanpuraVolText", dict.vol_lbl);
+      setTxt("playerAutoTitle", dict.player_auto_title);
+      setTxt("playerAutoSub", dict.player_auto_sub);
+      setTxt("sleepTimerTitle", dict.sleep_title);
+      if (!state.session.isPlaying && state.session.stage === "IDLE") {
+        setTxt("playerPhaseText", dict.ready_txt);
+      }
+    }
+
+    function renderLanguageGrid() {
+      const grid = document.getElementById("languageGrid");
+      grid.innerHTML = LANGUAGES.map(l => `
+        <div class="lang-btn ${state.settings.languageCode === l.code ? 'active' : ''}" onclick="setLanguage('${l.code}')">
+          <div style="font-weight:800; font-size:13px;">${l.native}</div>
+          <div style="font-size:10px; opacity:0.8;">${l.en}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==========================================
+    // DAILY QUOTE CARD
+    // ==========================================
+    function renderDailyQuote() {
+      const lang = state.settings.languageCode || "te";
+      const titleEl = document.getElementById("dailyQuoteTitle");
+      if (showAppBenefitCard) {
+        const b = APP_BENEFIT_QUOTE[lang] || APP_BENEFIT_QUOTE["te"];
+        if (titleEl) titleEl.textContent = b.author;
+        document.getElementById("dailyQuoteText").textContent = b.text;
+        document.getElementById("dailyQuoteAuthor").textContent = "— SONIX MANTRA AI";
+        return;
+      }
+      const dict = I18N[lang] || I18N["en"] || I18N["te"];
+      if (titleEl) titleEl.textContent = dict.daily_quote_title || "✨ ఈరోజు మంచి మాట (Daily Quote)";
+      const list = (remoteQuotes && remoteQuotes[lang] && remoteQuotes[lang].length)
+        ? remoteQuotes[lang]
+        : (QUOTES[lang] || QUOTES["te"]);
+      const dayIdx = Math.floor(Date.now() / 86400000);
+      const idx = ((dayIdx + quoteOffset) % list.length + list.length) % list.length;
+      const q = list[idx];
+      document.getElementById("dailyQuoteText").textContent = `“${q.text}”`;
+      document.getElementById("dailyQuoteAuthor").textContent = `— ${q.author}`;
+    }
+
+    function nextDailyQuote() {
+      if (showAppBenefitCard) {
+        showAppBenefitCard = false;
+      } else {
+        quoteOffset += 1;
+      }
+      renderDailyQuote();
+      startQuoteAutoRotate();
+    }
+
+    function shareDailyQuote() {
+      const text = document.getElementById("dailyQuoteText").textContent + "\n" +
+                   document.getElementById("dailyQuoteAuthor").textContent + "\n\nShared via SONIX MANTRA AI";
+      if (navigator.share) {
+        navigator.share({ text }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(text);
+        alert("కొటేషన్ కాపీ చేయబడింది! మీరు ఎక్కడైనా పేస్ట్ చేసి షేర్ చేయవచ్చు.");
+      }
+    }
+
+    // ==========================================
+    // WEB MANTRA LIBRARY
+    // ==========================================
+    function isPackNew(pack) {
+      if (!pack) return false;
+      if (pack.isNew === true) return true;
+      if (!pack.addedDate) return false;
+      try {
+        const addedTs = new Date(pack.addedDate).getTime();
+        if (isNaN(addedTs)) return false;
+        const diffDays = (Date.now() - addedTs) / 86400000;
+        return diffDays >= -1 && diffDays <= 14;
+      } catch (e) { return false; }
+    }
+
+    function formatAddedDate(dateStr) {
+      if (!dateStr) return "";
+      try {
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      } catch (e) { return dateStr; }
+    }
+
+    function renderLibrary() {
+      const dict = I18N[state.settings.languageCode || "te"] || I18N["en"] || I18N["te"];
+      const catLabelMap = { ALL: dict.cat_all, PEACE: dict.cat_peace, WEALTH: dict.cat_wealth, STUDY: dict.cat_study, HEALTH: dict.cat_health, ENERGY: dict.cat_energy };
+      const chipsEl = document.getElementById("categoryChips");
+      chipsEl.innerHTML = WEB_CATEGORIES.map(c => `
+        <div class="chip ${selectedCategory === c.code ? 'active' : ''}" onclick="selectWebCategory('${c.code}')">${catLabelMap[c.code] || c.label}</div>
+      `).join("");
+
+      const filtered = (selectedCategory === "ALL"
+        ? [...webPacks]
+        : webPacks.filter(p => (p.category || "").toUpperCase() === selectedCategory)
+      ).sort((a, b) => {
+        const da = a.addedDate ? new Date(a.addedDate).getTime() : 0;
+        const db = b.addedDate ? new Date(b.addedDate).getTime() : 0;
+        return db - da; // కొత్తవి (Recent addedDate) ఎప్పుడూ పైన కనిపిస్తాయి
+      });
+
+      const listEl = document.getElementById("webPacksList");
+      listEl.innerHTML = filtered.map(p => {
+        const isNew = isPackNew(p);
+        const dateLabel = formatAddedDate(p.addedDate);
+        return `
+        <div class="card ${isNew ? 'card-new-pack' : ''}">
+          <div style="font-size:16px; font-weight:800; margin-bottom:4px;">
+            ${escapeHtml(p.title)}
+            ${isNew ? `<span class="badge-new">🆕 NEW</span>` : ""}
+          </div>
+          ${dateLabel ? `<div class="added-date-label ${isNew ? 'is-new' : ''}">📅 Added: ${escapeHtml(dateLabel)}${isNew ? " • కొత్తగా అప్‌లోడ్ చేయబడింది" : ""}</div>` : ""}
+          <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:8px;">${escapeHtml(p.description)}</div>
+          <div class="slot-item" style="font-size:11px;">
+            <div style="color:var(--primary);">1. Start: ${escapeHtml(p.startAudioName || "Default")}</div>
+            <div style="color:var(--primary);">2. Middle (50%): ${escapeHtml(p.middleAudioName || "Default")}</div>
+            <div style="color:var(--primary);">3. Last: ${escapeHtml(p.lastAudioName || "Default")}</div>
+            <div style="color:var(--pink); font-weight:700;">4. Main Mantra: ${escapeHtml(p.mantraAudioName || "432Hz Tone")} (${p.reps}x)</div>
+          </div>
+          ${state.pages.some(pg => pg.packId === p.packId)
+            ? `<button type="button" class="btn-ghost" style="width:100%; border-color:var(--green); color:var(--green); font-weight:800;" onclick="openPage(state.pages.find(pg => pg.packId === '${p.packId}').id)">✅ Downloaded (Open Page)</button>`
+            : `<button type="button" class="btn btn-green" style="width:100%;" id="dl-btn-${p.packId}" onclick="downloadWebPack('${p.packId}')">⬇ Download (<del style="opacity:0.75; margin-right:4px;">₹${p.price || 49}</del> <b>FREE</b>)</button>
+               <div id="dl-prog-${p.packId}" class="dl-progress-wrap hidden">
+                 <div class="dl-progress-text" id="dl-prog-txt-${p.packId}">0 / 4 ఫైల్స్ డౌన్‌లోడ్ అవుతున్నాయి...</div>
+                 <div class="dl-progress-bar-bg"><div class="dl-progress-bar-fill" id="dl-prog-fill-${p.packId}"></div></div>
+               </div>`
+          }
+        </div>
+      `; }).join("");
+    }
+
+    function selectWebCategory(code) {
+      selectedCategory = code;
+      renderLibrary();
+    }
+
+    async function fetchCustomWebCatalog() {
+      const url = document.getElementById("customCatalogUrlInput").value.trim();
+      if (!url) return alert("ముందుగా మీ వెబ్ పేజీ JSON URL ఎంటర్ చేయండి.");
+      const btn = document.getElementById("btnSyncWeb");
+      btn.textContent = "Loading...";
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+          webPacks = data.packs;
+          renderLibrary();
+          alert(`${data.packs.length} మంత్ర సెట్స్ లోడ్ అయ్యాయి!`);
+        } else {
+          alert("వెబ్ పేజీలో మంత్ర సెట్స్ కనబడలేదు.");
+        }
+      } catch (e) {
+        alert("వెబ్ పేజీ లోడ్ కాలేదు: " + e.message);
+      } finally {
+        btn.textContent = "🔄 Load Web Page";
+      }
+    }
+
+    function resetDefaultCatalog() {
+      webPacks = [...DEFAULT_WEB_PACKS];
+      selectedCategory = "ALL";
+      renderLibrary();
+    }
+
+    async function downloadWebPack(packId) {
+      const pack = webPacks.find(p => p.packId === packId);
+      if (!pack) return;
+      const btn = document.getElementById("dl-btn-" + packId);
+      btn.textContent = "Downloading...";
+      btn.disabled = true;
+
+      const newPageId = "page_" + pack.packId + "_" + Date.now();
+      const newPage = {
+        id: newPageId,
+        packId: pack.packId,
+        heading: pack.title,
+        note: pack.description,
+        reps: pack.reps || 108,
+        breakEvery: pack.breakEvery || 27,
+        breakSec: pack.breakSec || 60,
+        fallbackSec: pack.fallbackSec || 15,
+        silenceGapSec: pack.silenceGapSec || 0,
+        files: {
+          start: pack.startAudioName || null,
+          middle: pack.middleAudioName || null,
+          last: pack.lastAudioName || null,
+          mantra: pack.mantraAudioName || null
+        },
+        durations: { start: 5, middle: 5, last: 5, mantra: pack.fallbackSec || 15 }
+      };
+
+      const slots = [
+        { slot: "start", url: pack.startAudioUrl },
+        { slot: "middle", url: pack.middleAudioUrl },
+        { slot: "last", url: pack.lastAudioUrl },
+        { slot: "mantra", url: pack.mantraAudioUrl }
+      ];
+
+      const progWrap = document.getElementById("dl-prog-" + packId);
+      const progTxt = document.getElementById("dl-prog-txt-" + packId);
+      const progFill = document.getElementById("dl-prog-fill-" + packId);
+      if (progWrap) progWrap.classList.remove("hidden");
+
+      let doneCount = 0;
+      for (const item of slots) {
+        if (item.url) {
+          try {
+            const resp = await fetch(item.url);
+            const blob = await resp.blob();
+            const key = `${newPageId}_${item.slot}`;
+            audioFilesMap[key] = URL.createObjectURL(blob);
+            await saveBlobToDB(key, blob);
+          } catch (e) {}
+        }
+        doneCount += 1;
+        const pct = Math.round((doneCount / slots.length) * 100);
+        if (progTxt) progTxt.textContent = `${doneCount} / 4 ఫైల్స్ డౌన్‌లోడ్ అయ్యాయి... (${pct}%)`;
+        if (progFill) progFill.style.width = `${pct}%`;
+      }
+
+      state.pages.unshift(newPage);
+      state.currentPageId = newPage.id;
+      persistState();
+      renderLibrary();
+      renderHome();
+      alert(`"${newPage.heading}" (4 ఆడియో ఫైల్స్) Saved Pages లో యాడ్ అయింది!`);
+      switchTab('home');
+    }
+
+    // ==========================================
+    // ALARM & REMINDER ENGINE
+    // ==========================================
+    function saveAlarmConfig() {
+      state.alarm.alarmTime = document.getElementById("alarmTimeInput").value || "05:30";
+      state.alarm.alarmEnabled = document.getElementById("alarmEnabledChk").checked;
+      state.alarm.alarmPageId = document.getElementById("alarmPageSelect").value || state.pages[0]?.id;
+      state.alarm.reminderTime = document.getElementById("reminderTimeInput").value || "18:30";
+      state.alarm.reminderEnabled = document.getElementById("reminderEnabledChk").checked;
+      localStorage.setItem(ALARM_KEY, JSON.stringify(state.alarm));
+      updateHomeAlarmBanner();
+    }
+
+    function updateHomeAlarmBanner() {
+      const el = document.getElementById("homeAlarmBanner");
+      if (state.alarm.alarmEnabled) {
+        el.classList.remove("hidden");
+        el.textContent = `⏰ తదుపరి మంత్ర అలారం: ${state.alarm.alarmTime}`;
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    function renderAlarmPageDropdown() {
+      const sel = document.getElementById("alarmPageSelect");
+      sel.innerHTML = state.pages.map(p => `<option value="${p.id}">${escapeHtml(p.heading)}</option>`).join("");
+      if (state.alarm.alarmPageId) sel.value = state.alarm.alarmPageId;
+    }
+
+    // ప్రతి 15 సెకన్లకు అలారం & రిమైండర్ సమయం చెక్ చేయడం
+    let lastTriggeredMinute = "";
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (hhmm === lastTriggeredMinute) return;
+
+      if (state.alarm.alarmEnabled && state.alarm.alarmTime === hhmm) {
+        lastTriggeredMinute = hhmm;
+        const targetPg = state.pages.find(p => p.id === state.alarm.alarmPageId) || state.pages[0];
+        if (targetPg) {
+          quickStartPage(targetPg.id);
+          alert(`⏰ మంత్ర అలారం: ${targetPg.heading} ప్రారంభమైంది!`);
+        }
+      } else if (state.alarm.reminderEnabled && state.alarm.reminderTime === hhmm) {
+        lastTriggeredMinute = hhmm;
+        playToneBeep(528, 0.5);
+        alert("🕉️ నిత్య సాధన సమయం! మీ రోజువారీ మంత్ర జపం ప్రారంభించండి.");
+      }
+    }, 15000);
+
+    // ==========================================
+    // AUTO-COUNT CALCULATOR (TIME-BASED MODE)
+    // ==========================================
+    function toggleAutoCountMode(enabled) {
+      const page = getCurrentPage();
+      state.settings.autoCountMode = !!enabled;
+      const sChk = document.getElementById("setupAutoCountChk");
+      const pChk = document.getElementById("playerAutoCountChk");
+      if (sChk) sChk.checked = !!enabled;
+      if (pChk) pChk.checked = !!enabled;
+
+      const sCtrl = document.getElementById("setupAutoCountControls");
+      const pCtrl = document.getElementById("playerAutoCountControls");
+      if (sCtrl) sCtrl.classList.toggle("hidden", !enabled);
+      if (pCtrl) pCtrl.classList.toggle("hidden", !enabled);
+
+      if (enabled) {
+        // ఆటో-కౌంట్ ఆన్ చేసే ముందు ఉన్న అసలు రిపీటేషన్లను (ఉదా: 108) బ్యాకప్ చేయడం
+        if (page && page.savedOriginalReps == null) {
+          page.savedOriginalReps = page.reps;
+        }
+        selectTargetMinutes(state.settings.targetMinutes || 15);
+      } else {
+        // అన్‌చెక్ చేసినప్పుడు ముందు సేవ్ చేసిన అసలు రిపీటేషన్లను (ఉదా: 108) తిరిగి రీస్టోర్ చేయడం
+        if (page && page.savedOriginalReps != null) {
+          page.reps = page.savedOriginalReps;
+          delete page.savedOriginalReps;
+          const repsEl = document.getElementById("repsInput");
+          if (repsEl) repsEl.value = page.reps;
+          const pRepsEl = document.getElementById("playerRepsEditInput");
+          if (pRepsEl) pRepsEl.value = page.reps;
+          updateSetupTimeDisplay(page);
+        }
+        const sumEl = document.getElementById("autoCountSummary");
+        if (sumEl) sumEl.textContent = "";
+      }
+      persistState();
+      renderPlayer();
+      renderHome();
+    }
+
+    function selectTargetMinutes(mins) {
+      state.settings.targetMinutes = Number(mins) || 15;
+      [15, 30, 45, 60].forEach(m => {
+        const sb = document.getElementById("setup-min-" + m);
+        const pb = document.getElementById("player-min-" + m);
+        if (sb) sb.className = (m === state.settings.targetMinutes) ? "btn" : "btn-ghost";
+        if (pb) pb.className = (m === state.settings.targetMinutes) ? "btn" : "btn-ghost";
+      });
+
+      const page = getCurrentPage();
+      if (page && state.settings.autoCountMode) {
+        const targetSec = state.settings.targetMinutes * 60;
+        const d = page.durations || {};
+        const mantraDur = Number(d.mantra) || Number(page.fallbackSec) || 15;
+        const startDur = page.files?.start ? (Number(d.start) || 5) : 0;
+        const midDur = page.files?.middle ? (Number(d.middle) || 5) : 0;
+        const lastDur = page.files?.last ? (Number(d.last) || 5) : 0;
+        const silenceGap = Math.max(0, Number(page.silenceGapSec) || 0);
+        const availableSec = Math.max(mantraDur, targetSec - (startDur + midDur + lastDur));
+        const unitSec = mantraDur + silenceGap;
+        const calculatedReps = Math.max(1, Math.floor(availableSec / unitSec));
+
+        page.reps = calculatedReps;
+        const repsEl = document.getElementById("repsInput");
+        if (repsEl) repsEl.value = calculatedReps;
+
+        const sumEl = document.getElementById("autoCountSummary");
+        if (sumEl) {
+          sumEl.textContent = `${state.settings.targetMinutes} నిమిషాల్లో సుమారు ${calculatedReps} సార్లు ప్లే అవుతుంది (ఒక్కో మంత్రం: ${mantraDur}s)`;
+        }
+        updateSetupTimeDisplay(page);
+      }
+      persistState();
+      renderPlayer();
+    }
+
+    // ==========================================
+    // SLEEP TIMER & DIGITAL JAPAMALA
+    // ==========================================
+    function setSleepTimer(mins) {
+      sleepRemainingSec = mins * 60;
+      [0, 15, 30, 45, 60].forEach(m => {
+        const b = document.getElementById("sleep-" + m);
+        if (b) b.className = (m === mins) ? "btn" : "btn-ghost";
+      });
+      updateSleepLabel();
+    }
+
+    function updateSleepLabel() {
+      const el = document.getElementById("sleepRemainingLabel");
+      el.textContent = sleepRemainingSec > 0 ? `మిగిలిన సమయం: ${formatHMS(sleepRemainingSec)}` : "";
+    }
+
+    function manualJapamalaTap() {
+      if (state.session.isPlaying) pausePlayback();
+      const page = getCurrentPage();
+      if (state.session.pageId !== page.id) {
+        state.session = {
+          pageId: page.id, repDone: 0, elapsedSec: 0, stage: "LOOP_1",
+          breakRemaining: 0, silenceRemaining: 0, trackPosSec: 0, isPlaying: false
+        };
+      }
+      if (state.session.repDone >= page.reps) return;
+      if (navigator.vibrate) navigator.vibrate(45);
+      state.session.repDone += 1;
+
+      // జపమాల నొక్కినప్పుడు గడిచిన సమయాన్ని కూడా (మంత్రం నిడివి + గ్యాప్) అప్‌డేట్ చేయడం
+      const d = page.durations || {};
+      const mantraDur = Number(d.mantra) || Number(page.fallbackSec) || 15;
+      const silenceGap = Math.max(0, Number(page.silenceGapSec) || 0);
+      state.session.elapsedSec = (state.session.elapsedSec || 0) + mantraDur + silenceGap;
+      state.session.trackPosSec = 0;
+
+      // ఒకవేళ మొత్తం టైం కంటే ఎక్కువైతే సరిచేయడం
+      const totalSec = calculateTotalSeconds(page);
+      if (state.session.elapsedSec > totalSec) state.session.elapsedSec = totalSec;
+
+      document.getElementById("playerPhaseText").textContent =
+        state.session.repDone >= page.reps
+          ? "✅ జపమాల పూర్తయింది!"
+          : `📿 జపమాల కౌంట్ (${state.session.repDone} / ${page.reps})`;
+      document.getElementById("playerTrackName").textContent = "Manual Japamala Mode";
+      persistState();
+      renderPlayer();
+      if (state.session.repDone >= page.reps) {
+        recordSessionCompletion(page.heading, page.reps);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !document.getElementById("view-player").classList.contains("hidden")) {
+        e.preventDefault();
+        manualJapamalaTap();
+      }
+    });
+
+    // ==========================================
+    // CORE STATE, CALCULATIONS & AUDIO ENGINE
+    // ==========================================
+    function updateTodayHeader() {
+      const now = new Date();
+      const opts = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById("todayDateLabel").textContent = "TODAY PREVIEW • " + now.toLocaleDateString('en-IN', opts);
+    }
+
+    async function loadState() {
+      updateTodayHeader();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.pages = parsed.pages || [];
+          state.settings = { ...state.settings, ...(parsed.settings || {}) };
+        }
+        const sessRaw = localStorage.getItem(SESSION_KEY);
+        if (sessRaw) {
+          state.session = { ...state.session, ...JSON.parse(sessRaw), isPlaying: false };
+        }
+        const alarmRaw = localStorage.getItem(ALARM_KEY);
+        if (alarmRaw) {
+          state.alarm = { ...state.alarm, ...JSON.parse(alarmRaw) };
+        }
+      } catch (e) {}
+
+      await restoreAllBlobsFromDB();
+
+      // Free test edition: Saved Pages starts empty until packs are downloaded from Library
+      if (!state.currentPageId && state.pages.length) state.currentPageId = state.pages[0].id;
+
+      setThemeMode(state.settings.themeMode || "DARK");
+      applyLocalization();
+      renderLanguageGrid();
+      renderDailyQuote();
+      renderLibrary();
+      renderAlarmPageDropdown();
+
+      document.getElementById("speedSelect").value = state.settings.speed;
+      document.getElementById("exactSaveChk").checked = state.settings.exactSave;
+      document.getElementById("keepScreenChk").checked = state.settings.keepScreenOn;
+      document.getElementById("backgroundPlayChk").checked = state.settings.backgroundPlay !== false;
+      document.getElementById("tanpuraChk").checked = state.settings.tanpuraEnabled;
+      document.getElementById("tanpuraVolSlider").value = state.settings.tanpuraVolume;
+      document.getElementById("tanpuraVolLabel").textContent = Math.round(state.settings.tanpuraVolume * 100) + "%";
+      document.getElementById("tanpuraVolRow").classList.toggle("hidden", !state.settings.tanpuraEnabled);
+
+      const acOn = !!state.settings.autoCountMode;
+      const sChk = document.getElementById("setupAutoCountChk");
+      const pChk = document.getElementById("playerAutoCountChk");
+      if (sChk) sChk.checked = acOn;
+      if (pChk) pChk.checked = acOn;
+      document.getElementById("setupAutoCountControls")?.classList.toggle("hidden", !acOn);
+      document.getElementById("playerAutoCountControls")?.classList.toggle("hidden", !acOn);
+      if (acOn) selectTargetMinutes(state.settings.targetMinutes || 15);
+
+      document.getElementById("alarmTimeInput").value = state.alarm.alarmTime;
+      document.getElementById("alarmEnabledChk").checked = state.alarm.alarmEnabled;
+      document.getElementById("reminderTimeInput").value = state.alarm.reminderTime;
+      document.getElementById("reminderEnabledChk").checked = state.alarm.reminderEnabled;
+      updateHomeAlarmBanner();
+
+      loadPageIntoForm(getCurrentPage());
+      renderHome();
+      renderPlayer();
+      loadUserProfileAndStats();
+      autoSyncFromGitHub();
+      startQuoteAutoRotate();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        pages: state.pages,
+        settings: state.settings
+      }));
+      localStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+    }
+
+    function getCurrentPage() {
+      return state.pages.find(p => p.id === state.currentPageId) || state.pages[0];
+    }
+
+    function formatHMS(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      return `${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+    }
+
+    function calculateTotalSeconds(page) {
+      const reps = Math.max(1, Number(page.reps) || 1);
+      const breakEvery = Math.max(0, Number(page.breakEvery) || 0);
+      const breakSec = Math.max(0, Number(page.breakSec) || 0);
+      const silenceGap = Math.max(0, Number(page.silenceGapSec) || 0);
+      const d = page.durations || {};
+      const mantraDur = Number(d.mantra) || Number(page.fallbackSec) || 15;
+      const startDur = page.files?.start ? (Number(d.start) || 5) : 0;
+      const midDur = page.files?.middle ? (Number(d.middle) || 5) : 0;
+      const lastDur = page.files?.last ? (Number(d.last) || 5) : 0;
+
+      const breaksCount = breakEvery > 0 ? Math.floor(Math.max(0, reps - 1) / breakEvery) : 0;
+      const totalSilence = silenceGap * Math.max(0, reps - 1);
+      return startDur + midDur + lastDur + (mantraDur * reps) + (breaksCount * breakSec) + totalSilence;
+    }
+
+    function switchTab(tab) {
+      ["home", "library", "setup", "player", "settings"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "home") renderHome();
+      if (tab === "library") renderLibrary();
+      if (tab === "setup") loadPageIntoForm(getCurrentPage());
+      if (tab === "player") renderPlayer();
+      if (tab === "settings") renderAlarmPageDropdown();
+    }
+
+    function createNewPage() {
+      const newPage = {
+        id: "page_" + Date.now(),
+        heading: "కొత్త మంత్ర పేజీ " + (state.pages.length + 1),
+        note: "ఈ మంత్రం ఉపయోగాలు ఇక్కడ రాయండి.",
+        reps: 108, breakEvery: 27, breakSec: 60, fallbackSec: 15, silenceGapSec: 0,
+        files: { start: null, middle: null, last: null, mantra: null },
+        durations: { start: 5, middle: 5, last: 5, mantra: 15 }
+      };
+      state.pages.unshift(newPage);
+      state.currentPageId = newPage.id;
+      persistState();
+      loadPageIntoForm(newPage);
+      switchTab("setup");
+    }
+
+    function toggleNoteEditor() {
+      document.getElementById("noteEditorBox").classList.toggle("hidden");
+    }
+
+    function loadPageIntoForm(page) {
+      if (!page) return;
+      document.getElementById("pageHeadingInput").value = page.heading || "";
+      document.getElementById("pageNoteInput").value = page.note || "";
+      document.getElementById("pageNoteDisplay").textContent = page.note || "నోట్ లేదు";
+      document.getElementById("repsInput").value = page.reps ?? 108;
+      document.getElementById("breakEveryInput").value = page.breakEvery ?? 27;
+      document.getElementById("breakSecInput").value = page.breakSec ?? 120;
+      document.getElementById("silenceGapInput").value = page.silenceGapSec ?? 0;
+      document.getElementById("fallbackSecInput").value = page.fallbackSec ?? 15;
+
+      ["start", "middle", "last", "mantra"].forEach(k => {
+        const hasUrl = !!audioFilesMap[`${page.id}_${k}`];
+        if (page.files?.[k]) {
+          document.getElementById("name-" + k).textContent = hasUrl
+            ? `${page.files[k]} (${Math.round(page.durations?.[k] || 0)}s) ✅`
+            : `${page.files[k]} (డెమో ఆడియో రెడీ / ఫైల్ ఎంచుకోండి)`;
+        } else {
+          document.getElementById("name-" + k).textContent = "ఫైల్ ఎంచుకోలేదు (డెమో ఆడియో రెడీ)";
+        }
+      });
+      updateSetupTimeDisplay(page);
+    }
+
+    function readFormIntoPage(page) {
+      page.heading = document.getElementById("pageHeadingInput").value.trim() || "పేరులేని పేజీ";
+      page.note = document.getElementById("pageNoteInput").value;
+      document.getElementById("pageNoteDisplay").textContent = page.note || "నోట్ లేదు";
+      page.reps = Math.max(1, Number(document.getElementById("repsInput").value) || 1);
+      page.breakEvery = Math.max(0, Number(document.getElementById("breakEveryInput").value) || 0);
+      page.breakSec = Math.max(0, Number(document.getElementById("breakSecInput").value) || 0);
+      page.silenceGapSec = Math.max(0, Number(document.getElementById("silenceGapInput").value) || 0);
+      page.fallbackSec = Math.max(1, Number(document.getElementById("fallbackSecInput").value) || 15);
+      if (!page.files.mantra) page.durations.mantra = page.fallbackSec;
+    }
+
+    function onConfigChange() {
+      const page = getCurrentPage();
+      readFormIntoPage(page);
+      updateSetupTimeDisplay(page);
+    }
+
+    function updateSetupTimeDisplay(page) {
+      const total = calculateTotalSeconds(page);
+      const elapsed = (state.session.pageId === page.id) ? (state.session.elapsedSec || 0) : 0;
+      const balance = Math.max(0, total - elapsed);
+      document.getElementById("calcTotalTime").textContent = formatHMS(total);
+      document.getElementById("calcBalanceTime").textContent = formatHMS(balance);
+    }
+
+    async function pickAudio(slot, inputEl) {
+      const file = inputEl.files?.[0];
+      if (!file) return;
+      const page = getCurrentPage();
+      const key = `${page.id}_${slot}`;
+
+      if (audioFilesMap[key]) {
+        try { URL.revokeObjectURL(audioFilesMap[key]); } catch (e) {}
+      }
+
+      const url = URL.createObjectURL(file);
+      audioFilesMap[key] = url;
+      page.files[slot] = file.name;
+      document.getElementById("name-" + slot).textContent = `${file.name} (లోడ్ అవుతోంది...)`;
+
+      await saveBlobToDB(key, file);
+
+      const tempAudio = new Audio();
+      tempAudio.preload = "metadata";
+      tempAudio.src = url;
+
+      tempAudio.addEventListener("loadedmetadata", () => {
+        if (!isNaN(tempAudio.duration) && isFinite(tempAudio.duration) && tempAudio.duration > 0) {
+          page.durations[slot] = Math.max(1, Math.round(tempAudio.duration));
+        }
+        document.getElementById("name-" + slot).textContent = `${file.name} (${page.durations[slot]}s) ✅`;
+        updateSetupTimeDisplay(page);
+        persistState();
+      });
+
+      tempAudio.addEventListener("error", () => {
+        document.getElementById("name-" + slot).textContent = `${file.name} ⚠️ (ఈ ఫార్మాట్ సపోర్ట్ అవ్వకపోవచ్చు)`;
+        persistState();
+      });
+    }
+
+    function testPlaySlot(slot) {
+      const page = getCurrentPage();
+      const key = `${page.id}_${slot}`;
+      const audioEl = document.getElementById("audioEl");
+      pausePlayback();
+      if (audioFilesMap[key]) {
+        audioEl.src = audioFilesMap[key];
+        audioEl.currentTime = 0;
+        audioEl.playbackRate = Number(state.settings.speed) || 1.0;
+        audioEl.play().catch(err => alert("ఈ ఆడియో ఫైల్ ప్లే అవ్వడం లేదు: " + err.message));
+      } else {
+        const freqs = { start: 528, middle: 639, last: 741, mantra: 432 };
+        playToneBeep(freqs[slot] || 432, 0.5);
+      }
+    }
+
+    function saveCurrentPage() {
+      const page = getCurrentPage();
+      readFormIntoPage(page);
+      persistState();
+      renderHome();
+      alert(`"${page.heading}" పేజీ సేవ్ అయింది!`);
+    }
+
+    function saveAndStartSession() {
+      const page = getCurrentPage();
+      readFormIntoPage(page);
+      persistState();
+      if (state.session.pageId !== page.id || state.session.stage === "DONE") {
+        state.session = {
+          pageId: page.id, repDone: 0, elapsedSec: 0, stage: "START",
+          breakRemaining: 0, silenceRemaining: 0, trackPosSec: 0, isPlaying: false
+        };
+      }
+      switchTab("player");
+      startOrResumePlayback();
+    }
+
+    function openPage(pageId) {
+      state.currentPageId = pageId;
+      const page = getCurrentPage();
+      loadPageIntoForm(page);
+      switchTab("setup");
+    }
+
+    function deletePage(pageId) {
+      if (state.pages.length <= 1) return alert("కనీసం ఒక పేజీ ఉండాలి.");
+      state.pages = state.pages.filter(p => p.id !== pageId);
+      if (state.currentPageId === pageId) state.currentPageId = state.pages[0].id;
+      persistState();
+      renderHome();
+    }
+
+    function renderHome() {
+      const listEl = document.getElementById("savedPagesList");
+      if (!state.pages.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted); font-size:13px;">ఇంకా ఏ మంత్ర ప్యాక్‌లను డౌన్‌లోడ్ చేయలేదు.<br><br><button type="button" class="btn btn-green" onclick="switchTab('library')">📚 లైబ్రరీకి వెళ్లి డౌన్‌లోడ్ చేయండి</button></div>`;
+      } else {
+      listEl.innerHTML = state.pages.map(p => {
+        const totalSec = calculateTotalSeconds(p);
+        return `
+          <div class="page-card">
+            <div class="page-card-title">${escapeHtml(p.heading)}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml((p.note || "").slice(0, 95))}</div>
+            <div>
+              <span class="badge">Reps: ${p.reps}</span>
+              <span class="badge">Total: ${formatHMS(totalSec)}</span>
+              ${p.silenceGapSec > 0 ? `<span class="badge">Gap: ${p.silenceGapSec}s</span>` : ""}
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn" onclick="openPage('${p.id}')">${(I18N[state.settings.languageCode || "te"] || I18N["en"]).btn_edit}</button>
+              <button type="button" class="btn btn-green" onclick="quickStartPage('${p.id}')">${(I18N[state.settings.languageCode || "te"] || I18N["en"]).btn_start}</button>
+              <button type="button" class="btn-ghost" onclick="deletePage('${p.id}')">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      }
+
+      const banner = document.getElementById("resumeBanner");
+      const sessPage = state.pages.find(p => p.id === state.session.pageId);
+      if (sessPage && state.session.elapsedSec > 0 && state.session.stage !== "DONE") {
+        banner.classList.remove("hidden");
+        document.getElementById("resumeInfo").textContent =
+          `పేజీ: ${sessPage.heading} | రిపీటేషన్: ${state.session.repDone}/${sessPage.reps} | గడిచిన సమయం: ${formatHMS(state.session.elapsedSec)}`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function quickStartPage(pageId) {
+      state.currentPageId = pageId;
+      const page = getCurrentPage();
+      if (state.session.pageId !== page.id || state.session.stage === "DONE") {
+        state.session = {
+          pageId: page.id, repDone: 0, elapsedSec: 0, stage: "START",
+          breakRemaining: 0, silenceRemaining: 0, trackPosSec: 0, isPlaying: false
+        };
+      }
+      switchTab("player");
+      startOrResumePlayback();
+    }
+
+    function resumeSavedSession() {
+      if (!state.session.pageId) return;
+      state.currentPageId = state.session.pageId;
+      switchTab("player");
+      startOrResumePlayback();
+    }
+
+    function renderPlayer() {
+      const page = getCurrentPage();
+      const totalSec = calculateTotalSeconds(page);
+      const elapsed = (state.session.pageId === page.id) ? (state.session.elapsedSec || 0) : 0;
+      const balance = Math.max(0, totalSec - elapsed);
+
+      document.getElementById("playerPageTitle").textContent = page.heading;
+      document.getElementById("playerNoteBox").textContent = "మంత్ర ఉపయోగాలు / నోట్: " + (page.note || "-");
+      document.getElementById("playerRepCounter").textContent = `${state.session.pageId === page.id ? state.session.repDone : 0} / ${page.reps}`;
+      const pRepsEl = document.getElementById("playerRepsEditInput");
+      if (pRepsEl && document.activeElement !== pRepsEl) pRepsEl.value = page.reps;
+      document.getElementById("playerTotalTime").textContent = formatHMS(totalSec);
+      document.getElementById("playerBalanceTime").textContent = formatHMS(balance);
+      document.getElementById("playerStatusBadge").textContent = state.session.isPlaying ? "PLAYING" : "PAUSED";
+    }
+
+    function updateRepsFromPlayer(val) {
+      const page = getCurrentPage();
+      if (!page) return;
+      const newReps = Math.max(1, parseInt(val, 10) || 1);
+      page.reps = newReps;
+
+      // Setup పేజీలోని repsInput కూడా సింక్ చేస్తుంది
+      const setupRepsEl = document.getElementById("repsInput");
+      if (setupRepsEl) setupRepsEl.value = newReps;
+
+      // మ్యాన్యువల్‌గా నెంబర్ మార్చారు కాబట్టి పాత బ్యాకప్ క్లియర్ చేసి ఆటో-కౌంట్ మోడ్ ఆఫ్ చేస్తుంది
+      delete page.savedOriginalReps;
+      if (state.settings.autoCountMode) {
+        state.settings.autoCountMode = false;
+        const sChk = document.getElementById("setupAutoCountChk");
+        const pChk = document.getElementById("playerAutoCountChk");
+        if (sChk) sChk.checked = false;
+        if (pChk) pChk.checked = false;
+        document.getElementById("setupAutoCountControls")?.classList.add("hidden");
+        document.getElementById("playerAutoCountControls")?.classList.add("hidden");
+        const sumEl = document.getElementById("autoCountSummary");
+        if (sumEl) sumEl.textContent = "";
+      }
+
+      updateSetupTimeDisplay(page);
+      persistState();
+      renderPlayer();
+      renderHome();
+    }
+
+    function playToneBeep(freq = 528, durationSec = 0.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durationSec);
+      } catch (e) {}
+    }
+
+    // స్టాండ్‌బైలో ఆడియో ఆగకుండా ప్రీ-లోడ్ మరియు డైరెక్ట్ ప్లే చేసే కొత్త ఫంక్షన్
+    function playAudioSafely(audioEl, url, startPosSec, onDone, onErrorFallback) {
+      let completed = false;
+      const finishOnce = (hadError = false) => {
+        if (completed) return;
+        completed = true;
+        audioEl.onended = null;
+        audioEl.onerror = null;
+        if (hadError && onErrorFallback) onErrorFallback();
+        else onDone();
+      };
+
+      audioEl.onended = () => finishOnce(false);
+      audioEl.onerror = () => finishOnce(true);
+
+      // ఒకవేళ అదే URL అయితే మళ్లీ load() చేయకుండా డైరెక్ట్‌గా ప్లే చేస్తుంది (స్టాండ్‌బైకి చాలా ముఖ్యం)
+      if (audioEl.src !== url) {
+        audioEl.src = url;
+      }
+
+      try {
+        if (startPosSec > 0 && isFinite(audioEl.duration) && startPosSec < audioEl.duration) {
+          audioEl.currentTime = startPosSec;
+        } else {
+          audioEl.currentTime = 0;
+        }
+      } catch (e) {}
+
+      audioEl.playbackRate = Number(state.settings.speed) || 1.0;
+
+      // స్టాండ్‌బైలో ఉన్నా డైరెక్ట్ ప్లే (onloadedmetadata కోసం ఆగదు)
+      const p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch((err) => {
+          console.log("Playback blocked or delayed:", err);
+          setTimeout(() => {
+            if (!state.session.isPlaying || completed) return;
+            audioEl.play().catch(() => {
+              document.getElementById("playerWarningMsg").textContent = "ఆడియో ప్లే కాలేదు: " + (err?.message || "Blocked");
+              finishOnce(true);
+            });
+          }, 300);
+        });
+      }
+    }
+
+    function startOrResumePlayback() {
+      const page = getCurrentPage();
+      document.getElementById("playerWarningMsg").textContent = "";
+
+      if (state.session.pageId !== page.id) {
+        state.session = {
+          pageId: page.id, repDone: 0, elapsedSec: 0, stage: "START",
+          breakRemaining: 0, silenceRemaining: 0, trackPosSec: 0, isPlaying: true
+        };
+      } else {
+        state.session.isPlaying = true;
+        if (state.session.stage === "IDLE" || state.session.stage === "DONE") {
+          state.session.stage = "START";
+          state.session.repDone = 0;
+          state.session.elapsedSec = 0;
+        }
+      }
+
+      manageWakeLock(true);
+      startBackgroundKeepAlive();
+      if (state.settings.tanpuraEnabled) startTanpuraAudio();
+
+      // స్టాండ్‌బైలో Middle ఆడియో ఆగకుండా ముందే అన్‌లాక్ చేసి ఉంచడం
+      const audioMiddleEl = document.getElementById("audioMiddleEl");
+      const midUrl = audioFilesMap[`${page.id}_middle`];
+      if (midUrl && audioMiddleEl && audioMiddleEl.src !== midUrl) {
+        audioMiddleEl.src = midUrl;
+        audioMiddleEl.load();
+      }
+
+      const audioEl = document.getElementById("audioEl");
+      const midPoint = Math.floor(page.reps / 2);
+
+      function runStage() {
+        if (!state.session.isPlaying) return;
+        const s = state.session;
+
+        if (s.stage === "START") {
+          const url = audioFilesMap[`${page.id}_start`];
+          if (page.files.start && url) {
+            document.getElementById("playerPhaseText").textContent = "1. Starting Audio ప్లే అవుతోంది";
+            document.getElementById("playerTrackName").textContent = "Track: " + page.files.start;
+            playAudioSafely(audioEl, url, s.trackPosSec || 0, () => {
+              s.trackPosSec = 0; s.stage = "LOOP_1"; runStage();
+            }, () => {
+              s.trackPosSec = 0; s.stage = "LOOP_1"; runStage();
+            });
+          } else {
+            s.stage = "LOOP_1"; runStage();
+          }
+          return;
+        }
+
+        if (s.stage === "LOOP_1") {
+          if (s.repDone >= midPoint) {
+            s.stage = "MIDDLE"; runStage(); return;
+          }
+          playMantraRep(page, audioEl, () => {
+            s.repDone += 1;
+            s.trackPosSec = 0;
+            checkBreakOrSilenceOrNext(page, () => {
+              if (s.repDone >= midPoint) s.stage = "MIDDLE";
+              runStage();
+            });
+          });
+          return;
+        }
+
+        if (s.stage === "MIDDLE") {
+          const url = audioFilesMap[`${page.id}_middle`];
+          const midEl = document.getElementById("audioMiddleEl") || audioEl;
+          if (page.files.middle && url) {
+            document.getElementById("playerPhaseText").textContent = `2. Middle Audio (50% - Rep ${s.repDone}/${page.reps})`;
+            document.getElementById("playerTrackName").textContent = "Track: " + page.files.middle;
+            playAudioSafely(midEl, url, s.trackPosSec || 0, () => {
+              s.trackPosSec = 0; s.stage = "LOOP_2"; runStage();
+            }, () => {
+              s.trackPosSec = 0; s.stage = "LOOP_2"; runStage();
+            });
+          } else {
+            s.stage = "LOOP_2"; runStage();
+          }
+          return;
+        }
+
+        if (s.stage === "LOOP_2") {
+          if (s.repDone >= page.reps) {
+            s.stage = "LAST"; runStage(); return;
+          }
+          playMantraRep(page, audioEl, () => {
+            s.repDone += 1;
+            s.trackPosSec = 0;
+            checkBreakOrSilenceOrNext(page, () => {
+              if (s.repDone >= page.reps) s.stage = "LAST";
+              runStage();
+            });
+          });
+          return;
+        }
+
+        if (s.stage === "LAST") {
+          const url = audioFilesMap[`${page.id}_last`];
+          if (page.files.last && url) {
+            document.getElementById("playerPhaseText").textContent = "3. Last Audio ప్లే అవుతోంది";
+            document.getElementById("playerTrackName").textContent = "Track: " + page.files.last;
+            playAudioSafely(audioEl, url, s.trackPosSec || 0, () => {
+              s.trackPosSec = 0; s.stage = "DONE"; finishSession();
+            }, () => {
+              s.trackPosSec = 0; s.stage = "DONE"; finishSession();
+            });
+          } else {
+            s.stage = "DONE"; finishSession();
+          }
+        }
+      }
+
+      function runFallbackDemoRep(pg, onDone) {
+        document.getElementById("playerTrackName").textContent = `Demo 432Hz Tone (${pg.fallbackSec}s)`;
+        playToneBeep(432, 0.25);
+        let rem = Math.max(1, (pg.durations?.mantra || pg.fallbackSec) - Math.floor(state.session.trackPosSec || 0));
+        clearInterval(activeStepTimer);
+        activeStepTimer = setInterval(() => {
+          if (!state.session.isPlaying) { clearInterval(activeStepTimer); return; }
+          state.session.trackPosSec += 1;
+          rem -= 1;
+          if (rem <= 0) { clearInterval(activeStepTimer); onDone(); }
+        }, 1000);
+      }
+
+      function playMantraRep(pg, el, onDone) {
+        document.getElementById("playerPhaseText").textContent = `4. Mantra Repeating (${state.session.repDone + 1} / ${pg.reps})`;
+        const url = audioFilesMap[`${pg.id}_mantra`];
+        if (pg.files.mantra && url) {
+          document.getElementById("playerTrackName").textContent = "Mantra: " + pg.files.mantra;
+          playAudioSafely(el, url, state.session.trackPosSec || 0, onDone, () => runFallbackDemoRep(pg, onDone));
+        } else {
+          runFallbackDemoRep(pg, onDone);
+        }
+      }
+
+      function checkBreakOrSilenceOrNext(pg, doneCb) {
+        // 1. Check Break Interval
+        if (pg.breakEvery > 0 && pg.breakSec > 0 && state.session.repDone < pg.reps && (state.session.repDone % pg.breakEvery === 0)) {
+          state.session.breakRemaining = state.session.breakRemaining || pg.breakSec;
+          document.getElementById("playerPhaseText").textContent = `⏸ Break Time: ${state.session.breakRemaining}s మిగిలింది`;
+          clearInterval(activeStepTimer);
+          activeStepTimer = setInterval(() => {
+            if (!state.session.isPlaying) { clearInterval(activeStepTimer); return; }
+            state.session.breakRemaining -= 1;
+            document.getElementById("playerPhaseText").textContent = `⏸ Break Time: ${state.session.breakRemaining}s మిగిలింది`;
+            if (state.session.breakRemaining <= 0) {
+              clearInterval(activeStepTimer);
+              state.session.breakRemaining = 0;
+              doneCb();
+            }
+          }, 1000);
+          return;
+        }
+
+        // 2. Check Silence Gap Between Reps
+        if (pg.silenceGapSec > 0 && state.session.repDone < pg.reps) {
+          state.session.silenceRemaining = pg.silenceGapSec;
+          document.getElementById("playerPhaseText").textContent = `🤫 Silence Gap: ${state.session.silenceRemaining}s (మనసులో పలకండి)`;
+          clearInterval(activeStepTimer);
+          activeStepTimer = setInterval(() => {
+            if (!state.session.isPlaying) { clearInterval(activeStepTimer); return; }
+            state.session.silenceRemaining -= 1;
+            document.getElementById("playerPhaseText").textContent = `🤫 Silence Gap: ${state.session.silenceRemaining}s (మనసులో పలకండి)`;
+            if (state.session.silenceRemaining <= 0) {
+              clearInterval(activeStepTimer);
+              state.session.silenceRemaining = 0;
+              doneCb();
+            }
+          }, 1000);
+          return;
+        }
+
+        doneCb();
+      }
+
+      function finishSession() {
+        state.session.isPlaying = false;
+        clearInterval(tickInterval);
+        clearInterval(activeStepTimer);
+        stopTanpuraAudio();
+        stopBackgroundKeepAlive();
+        manageWakeLock(false);
+        document.getElementById("playerPhaseText").textContent = "✅ సెషన్ పూర్తయింది!";
+        persistState();
+        renderPlayer();
+        recordSessionCompletion(page.heading, page.reps);
+      }
+
+      clearInterval(tickInterval);
+      tickInterval = setInterval(() => {
+        if (!state.session.isPlaying) return;
+        state.session.elapsedSec += 1;
+        if (state.settings.exactSave && !audioEl.paused) {
+          state.session.trackPosSec = audioEl.currentTime || state.session.trackPosSec;
+        }
+        if (sleepRemainingSec > 0) {
+          sleepRemainingSec -= 1;
+          updateSleepLabel();
+          if (sleepRemainingSec <= 0) {
+            document.getElementById("playerPhaseText").textContent = "😴 స్లీప్ టైమర్ పూర్తయింది (Auto Paused)";
+            pausePlayback();
+            return;
+          }
+        }
+        if (state.session.elapsedSec % 2 === 0) {
+          persistState();
+          updateMediaSessionMetadata();
+        }
+        renderPlayer();
+      }, 1000);
+
+      runStage();
+      renderPlayer();
+    }
+
+    function pausePlayback() {
+      state.session.isPlaying = false;
+      clearInterval(tickInterval);
+      clearInterval(activeStepTimer);
+      stopTanpuraAudio();
+      stopBackgroundKeepAlive();
+      manageWakeLock(false);
+      const audioEl = document.getElementById("audioEl");
+      const audioMiddleEl = document.getElementById("audioMiddleEl");
+      if (!audioEl.paused) {
+        state.session.trackPosSec = audioEl.currentTime || 0;
+        audioEl.pause();
+      }
+      if (audioMiddleEl && !audioMiddleEl.paused) {
+        state.session.trackPosSec = audioMiddleEl.currentTime || 0;
+        audioMiddleEl.pause();
+      }
+      persistState();
+      renderPlayer();
+      renderHome();
+    }
+
+    function resetCurrentSession() {
+      pausePlayback();
+      setSleepTimer(0);
+      const page = getCurrentPage();
+      state.session = {
+        pageId: page.id, repDone: 0, elapsedSec: 0, stage: "IDLE",
+        breakRemaining: 0, silenceRemaining: 0, trackPosSec: 0, isPlaying: false
+      };
+      document.getElementById("playerPhaseText").textContent = "సిద్ధంగా ఉంది";
+      document.getElementById("playerTrackName").textContent = "Track: -";
+      persistState();
+      renderPlayer();
+      renderHome();
+    }
+
+    function saveSettings() {
+      state.settings.speed = Number(document.getElementById("speedSelect").value) || 1.0;
+      state.settings.exactSave = document.getElementById("exactSaveChk").checked;
+      state.settings.keepScreenOn = document.getElementById("keepScreenChk").checked;
+      state.settings.backgroundPlay = document.getElementById("backgroundPlayChk").checked;
+      if (state.session.isPlaying) {
+        if (state.settings.backgroundPlay) startBackgroundKeepAlive();
+        else stopBackgroundKeepAlive();
+      }
+      document.getElementById("audioEl").playbackRate = state.settings.speed;
+      persistState();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ pages: state.pages, settings: state.settings }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sonix_mantra_complete_backup.json";
+      a.click();
+    }
+
+    function importBackupFile(inputEl) {
+      const file = inputEl.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.pages) && parsed.pages.length > 0) {
+            state.pages = parsed.pages;
+            state.currentPageId = state.pages[0].id;
+            if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+            persistState();
+            loadState();
+            alert(`${state.pages.length} పేజీలు విజయవంతంగా రీస్టోర్ అయ్యాయి!`);
+          } else {
+            alert("సరైన బ్యాకప్ ఫైల్ కాదు.");
+          }
+        } catch (err) {
+          alert("బ్యాకప్ లోడ్ ఎర్రర్: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function clearAllData() {
+      if (!confirm("సేవ్ చేసిన డేటా మొత్తం రీసెట్ చేయాలా?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(ALARM_KEY);
+      try { indexedDB.deleteDatabase(DB_NAME); } catch (e) {}
+      location.reload();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    loadState();
+
+    // Auto hide animated splash screen after 2.6 seconds
+    function hideSplashScreen() {
+      const splash = document.getElementById("splash-screen");
+      if (splash && !splash.classList.contains("fade-out")) {
+        splash.classList.add("fade-out");
+        setTimeout(() => {
+          if (splash.parentNode) splash.remove();
+        }, 700);
+      }
+    }
+
+    if (document.readyState === "complete") {
+      setTimeout(hideSplashScreen, 2600);
+    } else {
+      window.addEventListener("load", () => {
+        setTimeout(hideSplashScreen, 2600);
+      });
+    }
+    // Fallback safety timer in case load event already fired or is delayed
+    setTimeout(hideSplashScreen, 3500);
+  </script>
+</body>
+</html>
