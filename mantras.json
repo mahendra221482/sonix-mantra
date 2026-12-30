@@ -15,9 +15,9 @@
       "breakSec": 60,
       "fallbackSec": 12,
       "silenceGapSec": 1,
-     /* "startAudioName": "1_Shankha_Start.wav",
+      "startAudioName": "1_Shankha_Start.wav",
       "middleAudioName": "2_Temple_Bell_50pct.wav",
-      "lastAudioName": "3_Om_Shanti_End.wav", */
+      "lastAudioName": "3_Om_Shanti_End.wav",
       "mantraAudioName": "Om_Namah_Shivaya_Main.wav",
       "startAudioUrl": "https://mahendra221482.github.io/sonix-mantra/audio/peace/1_Shankha_Start.wav",
       "middleAudioUrl": "https://mahendra221482.github.io/sonix-mantra/audio/peace/2_Temple_Bell_50pct.wav",
