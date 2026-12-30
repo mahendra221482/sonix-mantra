@@ -1931,7 +1931,9 @@
     // ==========================================
     function setThemeMode(mode) {
       state.settings.themeMode = mode;
-      document.body.className = mode === "AMOLED" ? "theme-amoled" : (mode === "LIGHT" ? "theme-light" : "");
+      document.body.classList.remove("theme-amoled", "theme-light");
+      if (mode === "AMOLED") document.body.classList.add("theme-amoled");
+      else if (mode === "LIGHT") document.body.classList.add("theme-light");
       ["DARK", "AMOLED", "LIGHT"].forEach(m => {
         const b = document.getElementById("theme-btn-" + m);
         if (b) b.className = (m === mode) ? "btn" : "btn-ghost";
@@ -2535,6 +2537,7 @@
     }
 
     function calculateTotalSeconds(page) {
+      if (!page) return 0;
       const reps = Math.max(1, Number(page.reps) || 1);
       const breakEvery = Math.max(0, Number(page.breakEvery) || 0);
       const breakSec = Math.max(0, Number(page.breakSec) || 0);
@@ -2780,6 +2783,7 @@
 
     function renderPlayer() {
       const page = getCurrentPage();
+      if (!page) return;
       const totalSec = calculateTotalSeconds(page);
       const elapsed = (state.session.pageId === page.id) ? (state.session.elapsedSec || 0) : 0;
       const balance = Math.max(0, totalSec - elapsed);
