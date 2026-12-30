@@ -433,7 +433,7 @@
       <div class="brand">SONIX <span>MANTRA AI</span></div>
       <div style="display:flex; align-items:center; gap:6px;">
         <button type="button" class="user-chip" id="userProfileChip" onclick="openLoginModal(true)">👤 Login</button>
-        <button type="button" class="btn" id="btnNewPage" onclick="switchTab('library')">+ లైబ్రరీ</button>
+        <button type="button" class="btn" id="btnSupportTop" onclick="openSupportScreen('button')" style="background:linear-gradient(135deg, #f59e0b, #d97706);">💛 Support</button>
       </div>
     </div>
 
@@ -820,6 +820,7 @@
             <input type="file" accept=".json,application/json" hidden onchange="importBackupFile(this)" />
           </label>
           <button type="button" class="btn-ghost" style="width:100%; color:var(--danger);" onclick="clearAllData()" id="btnResetAll">🗑 అన్ని డేటా రీసెట్ చెయ్</button>
+          <a href="https://mahendra221482.github.io/sonix-mantra/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="width:100%; text-decoration:none; margin-top:4px;" id="btnPrivacyPolicy">🔒 Privacy Policy (గోప్యతా విధానం)</a>
         </div>
       </div>
     </div>
@@ -856,6 +857,71 @@
       </div>
       <button type="button" class="btn btn-green" style="width:100%; padding:11px; font-size:13px;" onclick="submitUserLogin()">✅ Login / Continue</button>
       <button type="button" class="btn-ghost hidden" id="btnLogoutUser" style="width:100%; margin-top:8px; color:var(--danger);" onclick="logoutUser()">🚪 Logout / Switch Account</button>
+      <div style="margin-top:12px; font-size:11px; color:var(--muted);">
+        By continuing, you agree to our <a href="https://mahendra221482.github.io/sonix-mantra/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline;">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1B. GANESH DARSHAN SCREEN (LOGIN తర్వాత వచ్చేది)
+       ========================================== -->
+  <div class="modal-backdrop" id="ganeshModalBackdrop" style="z-index: 9998; background: radial-gradient(circle at center, #1f142b 0%, #070b14 90%) !important;">
+    <div class="modal-card" style="text-align:center; border-color:#f59e0b;">
+      <div style="font-size:13px; color:#f59e0b; font-weight:800; letter-spacing:1px; margin-bottom:10px;">
+        ॥ శ్రీ గణేశాయ నమః ॥
+      </div>
+      <div style="background:rgba(245,158,11,0.08); padding:10px; border-radius:16px; border:2px solid rgba(245,158,11,0.5); margin-bottom:16px;">
+        <img src="https://mahendra221482.github.io/sonix-mantra/ganesh.png" alt="Sri Ganesh" style="width:100%; max-height:300px; object-fit:contain; border-radius:12px; display:block; margin:0 auto;" onerror="this.style.display='none'; document.getElementById('ganeshFallback').style.display='block';" />
+        <div id="ganeshFallback" style="display:none; padding:40px 10px; color:#f59e0b; font-weight:700; font-size:13px;">
+          🙏 గణేశ్ ఇమేజ్ త్వరలో కనిపిస్తుంది (GitHub లో ganesh.png అప్‌లోడ్ చేయండి)
+        </div>
+      </div>
+      <button type="button" class="btn" style="width:100%; padding:12px; font-size:14px; background:linear-gradient(135deg, #f59e0b, #ea580c);" onclick="goFromGaneshToSupport()" id="btnGaneshContinue">
+        Continue to App →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1C. SUPPORT, QR CODE & WHATSAPP NOTE SCREEN
+       ========================================== -->
+  <div class="modal-backdrop" id="supportModalBackdrop" style="z-index: 9997;">
+    <div class="modal-card" style="max-height: 92vh; overflow-y: auto; text-align: center;">
+      <!-- 1. పైన Daily Quote -->
+      <div style="font-size:11px; color:var(--primary); font-weight:800; letter-spacing:0.5px; margin-bottom:4px;" id="supQuoteTitle">✨ ఈరోజు మంచి మాట</div>
+      <div style="font-size:13px; font-style:italic; line-height:1.45; color:var(--text); margin-bottom:14px; padding:8px 10px; background:var(--card-2); border-radius:10px; border-left:3px solid var(--secondary);" id="supQuoteText"></div>
+
+      <!-- 2. QR Code ఇమేజ్ బాక్స్ (GitHub లో qr.png అప్‌లోడ్ చేస్తే అందరికీ కనిపిస్తుంది) -->
+      <div style="background:#ffffff; padding:10px; border-radius:14px; display:inline-block; margin-bottom:10px; border:2px solid var(--primary);">
+        <img id="supportQrImg" src="https://mahendra221482.github.io/sonix-mantra/qr.png" alt="Support QR Code" style="width:160px; height:160px; object-fit:contain; display:block;" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';" />
+        <div id="qrFallbackText" style="display:none; width:160px; padding:24px 8px; font-size:11px; color:#334155; font-weight:700;">
+          QR కోడ్ త్వరలో అప్‌లోడ్ చేయబడుతుంది (GitHub లో qr.png పెట్టండి)
+        </div>
+      </div>
+
+      <!-- 3. సహాయం కోసం చిన్న సెంటెన్స్ -->
+      <div style="font-size:12px; color:var(--warn); font-weight:700; margin-bottom:12px;" id="supHelpLine">
+        💛 ఈ యాప్ సేవలను కొనసాగించడానికి మీ వంతు స్వచ్ఛంద సహాయం (Optional Support)
+      </div>
+
+      <!-- 4. మంత్రాల రిక్వెస్ట్ నోట్ -->
+      <div style="text-align:left; background:rgba(34,211,238,0.08); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px; line-height:1.55; color:var(--text); margin-bottom:12px;">
+        <div style="font-weight:800; color:var(--primary); margin-bottom:4px;" id="supNoteHeading">🙏 మీ సహకారం కావాలి!</div>
+        <div id="supNoteBody">
+          మీకు కావాల్సిన మంత్రాలు ఏవైనా లైబ్రరీ లో యాడ్ చేయాలంటే మా WhatsApp కు పంపండి. ఆ మంత్రం ఆడియో, అది ఎందుకు ఉపయోగపడుతుంది, నియమాలు మరియు ఎప్పుడు పఠించాలి అనే వివరాలు పంపితే అవి ఎంతో మందికి ఉపయోగపడతాయి. యాప్‌లో ఏమైనా మార్పులు లేదా మీ సలహాలను కూడా పంపించండి.
+        </div>
+      </div>
+
+      <!-- WhatsApp డైరెక్ట్ బటన్ (మీ 10 అంకెల నంబర్ ఇక్కడ మార్చుకోండి) -->
+      <a id="supWhatsappBtn" href="https://wa.me/919876543210?text=Namaskaram%2C%20I%20would%20like%20to%20suggest%20a%20mantra%20for%20SONIX%20MANTRA%20AI." target="_blank" rel="noopener noreferrer" class="btn btn-green" style="width:100%; text-decoration:none; margin-bottom:8px; padding:10px;">
+        💬 WhatsApp లో మంత్రం / సలహా పంపండి
+      </a>
+
+      <!-- Next / Back బటన్ -->
+      <button type="button" class="btn" style="width:100%; padding:11px; font-size:13px;" onclick="closeSupportScreen()" id="supNextBtn">
+        Next → మెయిన్ యాప్‌లోకి వెళ్లండి
+      </button>
     </div>
   </div>
 
@@ -978,6 +1044,169 @@
       document.getElementById("loginModalBackdrop")?.classList.remove("open");
     }
 
+    // ==========================================
+    // GANESH DARSHAN & SUPPORT / QR CODE FLOW
+    // ==========================================
+    const SUPPORT_TEXTS = {
+      te: {
+        qt: "✨ ఈరోజు మంచి మాట",
+        help: "💛 ఈ యాప్ సేవలను కొనసాగించడానికి మీ వంతు స్వచ్ఛంద సహాయం (Optional Support)",
+        nh: "🙏 మీ సహకారం కావాలి!",
+        nb: "మీకు కావాల్సిన మంత్రాలు ఏవైనా లైబ్రరీ లో యాడ్ చేయాలంటే మా WhatsApp కు పంపండి. ఆ మంత్రం ఆడియో, అది ఎందుకు ఉపయోగపడుతుంది, నియమాలు మరియు ఎప్పుడు పఠించాలి అనే వివరాలు పంపితే అవి ఎంతో మందికి ఉపయోగపడతాయి. యాప్‌లో ఏమైనా మార్పులు లేదా మీ సలహాలను కూడా పంపించండి.",
+        wa: "💬 WhatsApp లో మంత్రం / సలహా పంపండి",
+        next: "Next → మెయిన్ యాప్‌లోకి వెళ్లండి",
+        back: "← Back"
+      },
+      en: {
+        qt: "✨ Daily Thought",
+        help: "💛 Optional Support to help keep SONIX MANTRA AI running",
+        nh: "🙏 We Value Your Contribution!",
+        nb: "Want to add any mantra to the Library? Send us the mantra audio, its benefits, rules, and best time to chant via WhatsApp so it can help everyone. Feel free to share suggestions or improvements too!",
+        wa: "💬 Send Mantra / Suggestion on WhatsApp",
+        next: "Next → Enter Main App",
+        back: "← Back"
+      },
+      hi: {
+        qt: "✨ आज का सुविचार",
+        help: "💛 इस ऐप सेवा को जारी रखने के लिए आपका स्वैच्छिक सहयोग (Optional Support)",
+        nh: "🙏 आपके सहयोग की आवश्यकता है!",
+        nb: "यदि आप कोई भी मंत्र लाइब्रेरी में जोड़ना चाहते हैं, तो उसका ऑडियो, उसके लाभ, नियम और जप का सही समय हमें WhatsApp करें ताकि यह सभी के काम आ सके। अपने सुझाव और बदलाव के विचार भी साझा करें।",
+        wa: "💬 WhatsApp पर मंत्र / सुझाव भेजें",
+        next: "Next → मुख्य ऐप में जाएं",
+        back: "← Back"
+      },
+      ta: {
+        qt: "✨ இன்றைய சிந்தனை",
+        help: "💛 இந்த செயலியைத் தொடர்ந்து இயக்க உங்கள் விருப்ப உதவியை அளிக்கலாம் (Optional Support)",
+        nh: "🙏 உங்கள் ஒத்துழைப்பு தேவை!",
+        nb: "நீங்கள் விரும்பும் எந்த மந்திரத்தையும் நூலகத்தில் (Library) சேர்க்க விரும்பினால், அதன் ஆடியோ, பயன்கள், விதிகள் மற்றும் ஜபிக்க வேண்டிய நேரத்தை எங்கள் WhatsApp-க்கு அனுப்புங்கள். இது பலருக்கும் உதவியாக இருக்கும். மாற்றங்கள் அல்லது ஆலோசனைகளையும் அனுப்பலாம்.",
+        wa: "💬 WhatsApp-ல் மந்திரம் / ஆலோசனை அனுப்பவும்",
+        next: "Next → முக்கிய செயலியில் நுழையவும்",
+        back: "← Back"
+      },
+      kn: {
+        qt: "✨ ಇಂದಿನ ಸುಭಾಷಿತ",
+        help: "💛 ಈ ಆಪ್ ಸೇವೆಯನ್ನು ಮುಂದುವರಿಸಲು ನಿಮ್ಮ ಸ್ವಯಂಪ್ರೇರಿತ ಬೆಂಬಲ (Optional Support)",
+        nh: "🙏 ನಿಮ್ಮ ಸಹಕಾರ ಬೇಕಿದೆ!",
+        nb: "ನಿಮಗೆ ಬೇಕಾದ ಯಾವುದೇ ಮಂತ್ರವನ್ನು ಲೈಬ್ರರಿಯಲ್ಲಿ ಸೇರಿಸಬೇಕಿದ್ದರೆ, ಆ ಮಂತ್ರದ ಆಡಿಯೋ, ಅದರ ಪ್ರಯೋಜನಗಳು, ನಿಯಮಗಳು ಮತ್ತು ಪಠಿಸುವ ಸಮಯವನ್ನು ನಮ್ಮ WhatsApp ಗೆ ಕಳುಹಿಸಿ. ಅದು ಅನೇಕರಿಗೆ ಉಪಯೋಗವಾಗುತ್ತದೆ. ಬದಲಾವಣೆಗಳು ಅಥವಾ ಸಲಹೆಗಳನ್ನೂ ಕಳುಹಿಸಿ.",
+        wa: "💬 WhatsApp ನಲ್ಲಿ ಮಂತ್ರ / ಸಲಹೆ ಕಳುಹಿಸಿ",
+        next: "Next → ಮುಖ್ಯ ಆಪ್‌ಗೆ ಹೋಗಿ",
+        back: "← Back"
+      },
+      ml: {
+        qt: "✨ ഇന്നത്തെ ചിന്ത",
+        help: "💛 ഈ ആപ്പ് സേവനം തുടരുന്നതിന് നിങ്ങളുടെ സ്വമേധയാ ഉള്ള പിന്തുണ (Optional Support)",
+        nh: "🙏 നിങ്ങളുടെ സഹകരണം ആവശ്യമാണ്!",
+        nb: "നിങ്ങൾക്ക് ആവശ്യമുള്ള ഏത് മന്ത്രവും ലൈബ്രറിയിൽ ചേർക്കണമെങ്കിൽ, അതിന്റെ ഓഡിയോ, ഗുണങ്ങൾ, നിയമങ്ങൾ, ജപിക്കേണ്ട സമയം എന്നിവ ഞങ്ങളുടെ WhatsApp-ലേക്ക് അയയ്ക്കുക. ഇത് പലർക്കും ഉപകാരപ്പെടും. മാറ്റങ്ങളും നിർദ്ദേശങ്ങളും അയയ്ക്കാവുന്നതാണ്.",
+        wa: "💬 WhatsApp-ൽ മന്ത്രം / നിർദ്ദേശം അയയ്ക്കുക",
+        next: "Next → പ്രധാന ആപ്പിലേക്ക് പോകുക",
+        back: "← Back"
+      },
+      mr: {
+        qt: "✨ आजचा सुविचार",
+        help: "💛 ही अॅप सेवा सुरू ठेवण्यासाठी तुमचे ऐच्छिक सहकार्य (Optional Support)",
+        nh: "🙏 तुमच्या सहकार्याची गरज आहे!",
+        nb: "तुम्हाला कोणताही मंत्र लायब्ररीमध्ये जोडायचा असल्यास, त्याचा ऑडिओ, त्याचे फायदे, नियम आणि जपाची योग्य वेळ आम्हाला WhatsApp करा, जेणेकरून तो इतरांनाही उपयुक्त ठरेल. अॅपमधील बदल किंवा सूचनाही पाठवा.",
+        wa: "💬 WhatsApp वर मंत्र / सूचना पाठवा",
+        next: "Next → मुख्य अॅपमध्ये जा",
+        back: "← Back"
+      },
+      gu: {
+        qt: "✨ આજનો સુવિચાર",
+        help: "💛 આ એપ સેવા ચાલુ રાખવા માટે તમારો સ્વૈચ્છિક સહયોગ (Optional Support)",
+        nh: "🙏 તમારા સહયોગની જરૂર છે!",
+        nb: "જો તમે કોઈપણ મંત્ર લાયબ્રેરીમાં ઉમેરવા માંગતા હો, તો તેનો ઓડિયો, તેના ફાયદા, નિયમો અને જપ કરવાનો સમય અમને WhatsApp કરો જેથી તે ઘણા લોકોને ઉપયોગી થાય. ફેરફારો અથવા સૂચનો પણ મોકલો.",
+        wa: "💬 WhatsApp પર મંત્ર / સૂચન મોકલો",
+        next: "Next → મુખ્ય એપમાં જાઓ",
+        back: "← Back"
+      },
+      bn: {
+        qt: "✨ আজকের বাণী",
+        help: "💛 এই অ্যাপ পরিষেবা চালিয়ে যেতে আপনার স্বেচ্ছামূলক সহায়তা (Optional Support)",
+        nh: "🙏 আপনার সহযোগিতা প্রয়োজন!",
+        nb: "আপনি যদি লাইব্রেরিতে কোনো মন্ত্র যোগ করতে চান, তবে তার অডিও, উপকারিতা, নিয়ম এবং জপের সময় আমাদের WhatsApp করুন যাতে তা অনেকের কাজে লাগে। কোনো পরিবর্তন বা পরামর্শ থাকলে তাও পাঠান।",
+        wa: "💬 WhatsApp-এ মন্ত্র / পরামর্শ পাঠান",
+        next: "Next → মূল অ্যাপে যান",
+        back: "← Back"
+      },
+      or: {
+        qt: "✨ ଆଜିର ସୁବିଚାର",
+        help: "💛 ଏହି ଆପ୍ ସେବାକୁ ଜାରି ରଖିବା ପାଇଁ ଆପଣଙ୍କ ସ୍ୱେଚ୍ଛାକୃତ ସହାୟତା (Optional Support)",
+        nh: "🙏 ଆପଣଙ୍କ ସହଯୋଗ ଆବଶ୍ୟକ!",
+        nb: "ଯଦି ଆପଣ କୌଣସି ମନ୍ତ୍ର ଲାଇବ୍ରେରୀରେ ଯୋଡ଼ିବାକୁ ଚାହୁଁଛନ୍ତି, ତେବେ ତାହାର ଅଡିଓ, ଉପକାରିତା, ନିୟମ ଏବଂ ଜପ କରିବାର ସମୟ ଆମ WhatsApp କୁ ପଠାନ୍ତୁ, ଯାହା ଅନେକଙ୍କ କାମରେ ଆସିବ। କିଛି ପରିବର୍ତ୍ତନ କିମ୍ବା ପରାମର୍ଶ ଥିଲେ ମଧ୍ୟ ପଠାନ୍ତୁ।",
+        wa: "💬 WhatsApp ରେ ମନ୍ତ୍ର / ପରାମର୍ଶ ପଠାନ୍ତୁ",
+        next: "Next → ମୁଖ୍ୟ ଆପ୍ କୁ ଯାଆନ୍ତୁ",
+        back: "← Back"
+      },
+      pa: {
+        qt: "✨ ਅੱਜ ਦਾ ਵਿਚਾਰ",
+        help: "💛 ਇਸ ਐਪ ਸੇਵਾ ਨੂੰ ਜਾਰੀ ਰੱਖਣ ਲਈ ਤੁਹਾਡਾ ਸਵੈ-ਇੱਛਤ ਸਹਿਯੋਗ (Optional Support)",
+        nh: "🙏 ਤੁਹਾਡੇ ਸਹਿਯੋਗ ਦੀ ਲੋੜ ਹੈ!",
+        nb: "ਜੇਕਰ ਤੁਸੀਂ ਕੋਈ ਵੀ ਮੰਤਰ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਜੋੜਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਉਸ ਦਾ ਆਡੀਓ, ਫਾਇਦੇ, ਨਿਯਮ ਅਤੇ ਜਾਪ ਕਰਨ ਦਾ ਸਹੀ ਸਮਾਂ ਸਾਨੂੰ WhatsApp ਕਰੋ ਤਾਂ ਜੋ ਇਹ ਹੋਰਾਂ ਦੇ ਵੀ ਕੰਮ ਆ ਸਕੇ। ਆਪਣੇ ਸੁਝਾਅ ਅਤੇ ਬਦਲਾਅ ਦੇ ਵਿਚਾਰ ਵੀ ਭੇਜੋ।",
+        wa: "💬 WhatsApp ਤੇ ਮੰਤਰ / ਸੁਝਾਅ ਭੇਜੋ",
+        next: "Next → ਮੁੱਖ ਐਪ ਵਿੱਚ ਜਾਓ",
+        back: "← Back"
+      },
+      sa: {
+        qt: "✨ अद्यतनं सुभाषितम्",
+        help: "💛 अस्याः अनुप्रयोगसेवायाः निरन्तरतायै भवतां स्वैच्छिकं साहाय्यम् (Optional Support)",
+        nh: "🙏 भवतां सहयोगः अपेक्षितः!",
+        nb: "यदि भवान् कमपि मन्त्रं पुस्तकालये (Library) योजयितुम् इच्छति, तर्हि तस्य श्राव्यं, लाभाः, नियमाः, जपसमयः च अस्माकं WhatsApp मध्ये प्रेषयतु, येन बहूनाम् उपकारः भवेत्। परिवर्तनार्थं परामर्शान् अपि प्रेषयतु।",
+        wa: "💬 WhatsApp मध्ये मन्त्रं / परामर्शं प्रेषयतु",
+        next: "Next → मुख्य-अनुप्रयोगं गच्छतु",
+        back: "← Back"
+      }
+    };
+
+    let supportOpenedFrom = "flow"; // "flow" లేదా "button"
+
+    function openGaneshScreen() {
+      document.getElementById("ganeshModalBackdrop")?.classList.add("open");
+    }
+
+    function goFromGaneshToSupport() {
+      document.getElementById("ganeshModalBackdrop")?.classList.remove("open");
+      openSupportScreen("flow");
+    }
+
+    function openSupportScreen(source = "flow") {
+      supportOpenedFrom = source;
+      // లాగిన్ అయ్యేటప్పుడు (flow) ఎప్పుడూ ఇంగ్లీష్‌లోనే చూపిస్తుంది;
+      // లోపల Support బటన్ నొక్కినప్పుడు యూజర్ సెలెక్ట్ చేసుకున్న భాషలో చూపిస్తుంది.
+      const lang = (source === "flow") ? "en" : (state.settings.languageCode || "te");
+      const t = SUPPORT_TEXTS[lang] || SUPPORT_TEXTS["en"];
+
+      const qtEl = document.getElementById("supQuoteTitle");
+      const helpEl = document.getElementById("supHelpLine");
+      const nhEl = document.getElementById("supNoteHeading");
+      const nbEl = document.getElementById("supNoteBody");
+      const waEl = document.getElementById("supWhatsappBtn");
+      const nextBtn = document.getElementById("supNextBtn");
+
+      if (qtEl) qtEl.textContent = t.qt;
+      if (helpEl) helpEl.textContent = t.help;
+      if (nhEl) nhEl.textContent = t.nh;
+      if (nbEl) nbEl.textContent = t.nb;
+      if (waEl) waEl.textContent = t.wa;
+      if (nextBtn) nextBtn.textContent = (source === "button") ? t.back : t.next;
+
+      const list = (remoteQuotes && remoteQuotes[lang] && remoteQuotes[lang].length)
+        ? remoteQuotes[lang]
+        : (QUOTES[lang] || QUOTES["te"]);
+      const dayIdx = Math.floor(Date.now() / 86400000) % list.length;
+      const qTxtEl = document.getElementById("supQuoteText");
+      if (qTxtEl && list[dayIdx]) qTxtEl.textContent = `“${list[dayIdx].text}”`;
+
+      document.getElementById("supportModalBackdrop")?.classList.add("open");
+    }
+
+    function closeSupportScreen() {
+      document.getElementById("supportModalBackdrop")?.classList.remove("open");
+      if (supportOpenedFrom === "flow") {
+        switchTab("home");
+      }
+    }
+
     const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyzpOuynKHh2aybWDyQ1kqDfCs1PQG4r1fpwir81G3VD0e9-L47wvPRTQsnaSO9DVJKEg/exec";
 
     function submitUserLogin() {
@@ -1006,7 +1235,7 @@
       document.body.classList.remove("not-logged-in");
       loadUserProfileAndStats();
       closeLoginModal();
-      switchTab('home');
+      openGaneshScreen();
     }
 
     function logoutUser() {
@@ -1724,7 +1953,6 @@
       const lang = state.settings.languageCode || "te";
       const dict = I18N[lang] || I18N["en"] || I18N["te"];
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
-      setTxt("btnNewPage", dict.new_page);
       setTxt("nav-home", dict.tab_home);
       setTxt("nav-library", dict.tab_library);
       setTxt("nav-setup", dict.tab_setup);
