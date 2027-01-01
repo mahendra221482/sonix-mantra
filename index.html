@@ -627,11 +627,11 @@
 
         <div class="time-strip">
           <div class="time-box">
-            <div class="time-title" id="setupTotalLabel">మొత్తం సమయం (Total Time)</div>
+            <div class="time-title" id="setupTotalLabel">మొత్తం సమయం<br><span style="font-size:10px; opacity:0.85;">(Total Time)</span></div>
             <div class="time-val" id="calcTotalTime">00h 00m 00s</div>
           </div>
           <div class="time-box">
-            <div class="time-title" id="setupBalLabel">బ్యాలెన్స్ టైం (Balance Time)</div>
+            <div class="time-title" id="setupBalLabel">బ్యాలెన్స్ టైం<br><span style="font-size:10px; opacity:0.85;">(Balance Time)</span></div>
             <div class="time-val bal" id="calcBalanceTime">00h 00m 00s</div>
           </div>
         </div>
@@ -665,11 +665,11 @@
 
         <div class="time-strip">
           <div class="time-box">
-            <div class="time-title" id="playerTotalLbl">మొత్తం సమయం<br>(Total Time)</div>
+            <div class="time-title" id="playerTotalLbl">మొత్తం సమయం<br><span style="font-size:10px; opacity:0.85;">(Total Time)</span></div>
             <div class="time-val" id="playerTotalTime">00h 00m 00s</div>
           </div>
           <div class="time-box">
-            <div class="time-title" id="playerBalLbl">బ్యాలెన్స్ టైం<br>(Balance Time)</div>
+            <div class="time-title" id="playerBalLbl">బ్యాలెన్స్ టైం<br><span style="font-size:10px; opacity:0.85;">(Balance Time)</span></div>
             <div class="time-val bal" id="playerBalanceTime">00h 00m 00s</div>
           </div>
         </div>
@@ -1275,9 +1275,32 @@
       document.getElementById("completionModalBackdrop")?.classList.remove("open");
     }
 
+
     function shareCompletionWhatsApp() {
-      const nameTxt = (currentUser && currentUser.name) ? currentUser.name : "నేను";
-      const msg = `🎉 అభినందనలు! ${nameTxt} ఈరోజు SONIX MANTRA AI యాప్‌లో "${lastCompletedSummary.title}" (${lastCompletedSummary.reps} సార్లు) పూర్తి చేశాను! 🔥 Streak: ${userStats.streakDays} రోజులు | మొత్తం జపాలు: ${userStats.totalLifetimeChants}.`;
+      const lang = state.settings.languageCode || "te";
+      const nameTxt = (currentUser && currentUser.name) ? currentUser.name : "";
+      const title = lastCompletedSummary.title || "Mantra";
+      const reps = lastCompletedSummary.reps || 0;
+      const streak = userStats.streakDays || 0;
+      const total = userStats.totalLifetimeChants || 0;
+      const url = "https://mahendra221482.github.io/sonix-mantra/";
+
+      const MSGS = {
+        te: `🎉 అభినందనలు! ${nameTxt || "నేను"} ఈరోజు SONIX MANTRA AI యాప్‌లో "${title}" (${reps} సార్లు) పూర్తి చేశారు!\n🔥 Streak: ${streak} ${streak === 1 ? "రోజు" : "రోజులు"} | మొత్తం జపాలు: ${total}\n\nనాలాగే మీరు కూడా నిత్య మంత్ర జపం చేసి మనశ్శాంతి & ఆత్మశక్తిని పొందాలంటే ప్రయత్నించండి.\n\n🌐 App / Web Link:\n${url}`,
+        en: `🎉 Congratulations! ${nameTxt || "I"} completed "${title}" (${reps} times) today on SONIX MANTRA AI!\n🔥 Streak: ${streak} ${streak === 1 ? "Day" : "Days"} | Total Chants: ${total}\n\nTry daily mantra chanting for inner peace and focus like me.\n\n🌐 App / Web Link:\n${url}`,
+        hi: `🎉 बधाई हो! ${nameTxt || "मैंने"} आज SONIX MANTRA AI ऐप में "${title}" (${reps} बार) पूरा किया!\n🔥 Streak: ${streak} दिन | कुल जप: ${total}\n\nमेरी तरह आप भी मन की शांति और आत्मशक्ति के लिए रोज़ मंत्र जप करें।\n\n🌐 App / Web Link:\n${url}`,
+        ta: `🎉 வாழ்த்துக்கள்! ${nameTxt || "நான்"} இன்று SONIX MANTRA AI செயலியில் "${title}" (${reps} முறை) நிறைவு செய்துள்ளேன்!\n🔥 Streak: ${streak} ${streak === 1 ? "நாள்" : "நாட்கள்"} | மொத்த ஜபம்: ${total}\n\nமன அமைதி மற்றும் ஒருமுகப்பாட்டிற்கு நீங்களும் முயற்சிக்கவும்.\n\n🌐 App / Web Link:\n${url}`,
+        kn: `🎉 ಅಭಿನಂದನೆಗಳು! ${nameTxt || "ನಾನು"} ಇಂದು SONIX MANTRA AI ಆಪ್‌ನಲ್ಲಿ "${title}" (${reps} ಬಾರಿ) ಪೂರ್ಣಗೊಳಿಸಿದ್ದೇನೆ!\n🔥 Streak: ${streak} ${streak === 1 ? "ದಿನ" : "ದಿನಗಳು"} | ಒಟ್ಟು ಜಪಗಳು: ${total}\n\nಮನಃಶಾಂತಿ ಮತ್ತು ಏಕಾಗ್ರತೆಗಾಗಿ ನೀವೂ ಪ್ರಯತ್ನಿಸಿ.\n\n🌐 App / Web Link:\n${url}`,
+        ml: `🎉 അഭിനന്ദനങ്ങൾ! ${nameTxt || "ഞാൻ"} ഇന്ന് SONIX MANTRA AI ആപ്പിൽ "${title}" (${reps} തവണ) പൂർത്തിയാക്കി!\n🔥 Streak: ${streak} ദിവസം | ആകെ ജപങ്ങൾ: ${total}\n\nമനസ്സമാധാനത്തിനും ഏകാഗ്രതയ്ക്കും നിങ്ങളും ശ്രമിക്കൂ.\n\n🌐 App / Web Link:\n${url}`,
+        mr: `🎉 अभिनंदन! ${nameTxt || "मी"} आज SONIX MANTRA AI अॅपमध्ये "${title}" (${reps} वेळा) पूर्ण केले!\n🔥 Streak: ${streak} दिवस | एकूण जप: ${total}\n\nमनःशांती आणि एकाग्रतेसाठी तुम्हीही प्रयत्न करा.\n\n🌐 App / Web Link:\n${url}`,
+        gu: `🎉 અભિનંદન! ${nameTxt || "મેં"} આજે SONIX MANTRA AI એપમાં "${title}" (${reps} વાર) પૂર્ણ કર્યું!\n🔥 Streak: ${streak} દિવસ | કુલ જપ: ${total}\n\nમાનસિક શાંતિ અને એકાગ્રતા માટે તમે પણ પ્રયાસ કરો.\n\n🌐 App / Web Link:\n${url}`,
+        bn: `🎉 অভিনন্দন! ${nameTxt || "আমি"} আজ SONIX MANTRA AI অ্যাপে "${title}" (${reps} বার) সম্পন্ন করেছি!\n🔥 Streak: ${streak} দিন | মোট জপ: ${total}\n\nমনের শান্তি ও একাগ্রতার জন্য আপনিও চেষ্টা করুন।\n\n🌐 App / Web Link:\n${url}`,
+        or: `🎉 ଅଭିନନ୍ଦନ! ${nameTxt || "ମୁଁ"} ଆଜି SONIX MANTRA AI ଆପ୍‌ରେ "${title}" (${reps} ଥର) ସମ୍ପୂର୍ଣ୍ଣ କରିଛି!\n🔥 Streak: ${streak} ଦିନ | ମୋଟ ଜପ: ${total}\n\nମାନସିକ ଶାନ୍ତି ଓ ଏକାଗ୍ରତା ପାଇଁ ଆପଣ ମଧ୍ୟ ଚେଷ୍ଟା କରନ୍ତୁ।\n\n🌐 App / Web Link:\n${url}`,
+        pa: `🎉 ਵਧਾਈਆਂ! ${nameTxt || "ਮੈਂ"} ਅੱਜ SONIX MANTRA AI ਐਪ ਵਿੱਚ "${title}" (${reps} ਵਾਰ) ਪੂਰਾ ਕੀਤਾ!\n🔥 Streak: ${streak} ਦਿਨ | ਕੁੱਲ ਜਾਪ: ${total}\n\nਮਾਨਸਿਕ ਸ਼ਾਂਤੀ ਅਤੇ ਇਕਾਗਰਤਾ ਲਈ ਤੁਸੀਂ ਵੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।\n\n🌐 App / Web Link:\n${url}`,
+        sa: `🎉 अभिनन्दनम्! ${nameTxt || "अहम्"} अद्य SONIX MANTRA AI अनुप्रयोगे "${title}" (${reps} वारम्) पूर्णं कृतवान्!\n🔥 Streak: ${streak} दिनानि | कुल-जपाः: ${total}\n\nमनःशान्तये एकाग्रतायै च भवान् अपि प्रयतताम्।\n\n🌐 App / Web Link:\n${url}`
+      };
+
+      const msg = MSGS[lang] || MSGS["en"];
       const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, "_blank");
     }
@@ -1972,8 +1995,16 @@
       setTxt("setupHeadingTitle", dict.setup_heading);
       setTxt("setupSlotsTitle", dict.setup_slots);
       setTxt("setupMainTitle", dict.setup_main);
-      setTxt("setupTotalLabel", dict.setup_total);
-      setTxt("setupBalLabel", dict.setup_bal);
+      const splitTimeLabel = (txt, fallbackEn) => {
+        if (!txt) return fallbackEn;
+        const m = txt.match(/^(.+?)\s*\((.+?)\)$/);
+        if (m) return `${m[1].trim()}<br><span style="font-size:10px; opacity:0.85;">(${m[2].trim()})</span>`;
+        return `${txt}<br><span style="font-size:10px; opacity:0.85;">(${fallbackEn})</span>`;
+      };
+      const stEl = document.getElementById("setupTotalLabel");
+      if (stEl) stEl.innerHTML = splitTimeLabel(dict.setup_total, "Total Time");
+      const sbEl = document.getElementById("setupBalLabel");
+      if (sbEl) sbEl.innerHTML = splitTimeLabel(dict.setup_bal, "Balance Time");
       setTxt("btnSavePage", dict.save_page);
       setTxt("btnSaveStart", dict.save_start);
       setTxt("themeTitle", dict.theme_title);
@@ -2018,8 +2049,10 @@
       const nIn = document.getElementById("pageNoteInput");
       if (nIn && dict.ph_note) nIn.placeholder = dict.ph_note;
       setTxt("playerTargetLbl", dict.player_target);
-      setTxt("playerTotalLbl", dict.setup_total);
-      setTxt("playerBalLbl", dict.setup_bal);
+      const ptEl = document.getElementById("playerTotalLbl");
+      if (ptEl) ptEl.innerHTML = splitTimeLabel(dict.setup_total, "Total Time");
+      const pbEl = document.getElementById("playerBalLbl");
+      if (pbEl) pbEl.innerHTML = splitTimeLabel(dict.setup_bal, "Balance Time");
       setTxt("japamalaTitle", dict.japamala_title);
       setTxt("japamalaSub", dict.japamala_sub);
       setTxt("tanpuraTitle", dict.tanpura_title);
@@ -2189,6 +2222,46 @@
       renderLibrary();
     }
 
+    function getAudioDurationFromUrl(url, fallbackSec = 5) {
+      return new Promise((resolve) => {
+        const a = new Audio();
+        a.preload = "metadata";
+        const timer = setTimeout(() => resolve(fallbackSec), 4000);
+        a.onloadedmetadata = () => {
+          clearTimeout(timer);
+          if (isFinite(a.duration) && a.duration > 0) {
+            resolve(Math.max(1, Math.round(a.duration)));
+          } else {
+            resolve(fallbackSec);
+          }
+        };
+        a.onerror = () => { clearTimeout(timer); resolve(fallbackSec); };
+        a.src = url;
+      });
+    }
+
+    async function syncPageAudioDurations(page) {
+      if (!page) return;
+      page.durations = page.durations || {};
+      let changed = false;
+      for (const slot of ["start", "middle", "last", "mantra"]) {
+        const url = audioFilesMap[`${page.id}_${slot}`];
+        if (url) {
+          const def = slot === "mantra" ? (page.fallbackSec || 15) : 5;
+          const dur = await getAudioDurationFromUrl(url, page.durations[slot] || def);
+          if (page.durations[slot] !== dur) {
+            page.durations[slot] = dur;
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        persistState();
+        updateSetupTimeDisplay(page);
+        renderPlayer();
+      }
+    }
+
     async function downloadWebPack(packId) {
       const pack = webPacks.find(p => p.packId === packId);
       if (!pack) return;
@@ -2237,6 +2310,8 @@
             const key = `${newPageId}_${item.slot}`;
             audioFilesMap[key] = URL.createObjectURL(blob);
             await saveBlobToDB(key, blob);
+            const dur = await getAudioDurationFromUrl(audioFilesMap[key], item.slot === "mantra" ? (pack.fallbackSec || 15) : 5);
+            newPage.durations[item.slot] = dur;
           } catch (e) {}
         }
         doneCount += 1;
@@ -2888,6 +2963,7 @@
 
     function startOrResumePlayback() {
       const page = getCurrentPage();
+      syncPageAudioDurations(page);
       document.getElementById("playerWarningMsg").textContent = "";
 
       if (state.session.pageId !== page.id) {
