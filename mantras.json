@@ -15,7 +15,7 @@
       "breakSec": 60,
       "fallbackSec": 12,
       "silenceGapSec": 1,
-      "startAudioName": "1_Shankha_Start.wav",
+      "startAudioName": "1_om_320.mp3",
       "middleAudioName": "2_Temple_Bell_50pct.wav",
       "lastAudioName": "3_Om_Shanti_End.wav",
       "mantraAudioName": "Om_Namah_Shivaya_Main.wav",
